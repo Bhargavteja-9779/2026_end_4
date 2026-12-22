@@ -38,7 +38,7 @@ The full run takes about 20 minutes on 4 CPU cores. Settings, seeds and threshol
 | `src/risk.py` | conformal risk control |
 | `src/stats.py` | metrics, cluster bootstrap, Holm correction |
 | `src/figures.py` | figures and tables, read only from `results/` |
-| `experiments/suite.py` | experiments e1 to e12 |
+| `experiments/suite.py` | experiments e1 to e13 |
 
 | Stage | Question | Output |
 |---|---|---|
@@ -54,5 +54,6 @@ The full run takes about 20 minutes on 4 CPU cores. Settings, seeds and threshol
 | e10 | run time | `e10_runtime.json` |
 | e11 | matched workload (added after the protocol) | `e11_*` |
 | e12 | any-PFAS rule against random follow-up, subgroups (added after the protocol) | `e12_rule_checks.json` |
+| e13 | why surface water exceedances are confirmed less often (added after the protocol) | `e13_source_water.json` |
 
 The protocol, committed before any model was fitted, is `../supplementary/PROTOCOL.md`.

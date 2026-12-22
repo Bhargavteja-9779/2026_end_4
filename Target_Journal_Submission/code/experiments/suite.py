@@ -186,3 +186,22 @@ def e12(S, cfg, out):
         r['nd_base_rate'] = float(base); O[a] = r
     wj(O, out, 'e12_rule_checks.json')
 STAGES['e12'] = e12
+
+def e13(S, cfg, out):
+    """Why first exceedances are confirmed less often in surface water: crude, with one later sample per entry point, and standardised to the pooled index concentrations. Exploratory."""
+    O = {}
+    for a, (x, y, m, Y) in S.items():
+        f = x.y1.values >= cfg['exceed_at']; w = m.water.values; W = np.array(list(stats.boot_weights(m.PWSID.values, cfg['boot']))); D = y.D.values == 1
+        L = np.where(np.isfinite(Y[:, 1:]), np.nan_to_num(Y[:, 1:]) < cfg['exceed_at'], np.nan); one = np.nanmean(L, axis=1)
+        band = np.digitize(x.y1.values, [5, 6, 8, 12]); G = (f&(w == 'GW'), f&(w == 'SW')); wm = lambda V, v, i: V[:, i]@v[i]/np.maximum(V[:, i].sum(1), 1e-12)
+        def std(V, v, i):
+            r = 0; tot = V[:, f].sum(1)
+            for b in range(5): r = r+V[:, f&(band == b)].sum(1)/tot*wm(V, v, i&(band == b))
+            return r
+        r = dict(n_gw=int(G[0].sum()), n_sw=int(G[1].sum()), median_index_gw=float(np.median(x.y1.values[G[0]])), median_index_sw=float(np.median(x.y1.values[G[1]])), min_cell=int(min((i&(band == b)).sum() for i in G for b in range(5))))
+        I = np.ones((1, len(D)))
+        for k, fn, v in [('mean_outcome', wm, (~D).astype(float)), ('single_later', wm, one), ('single_later_standardised', std, one)]:
+            p = [float(fn(I, v, i)[0]) for i in G]; B = [fn(W, v, i) for i in G]; r[k] = dict(gw=p[0], gw_ci=stats.ci(B[0]), sw=p[1], sw_ci=stats.ci(B[1]), diff=p[1]-p[0], diff_ci=stats.ci(B[1]-B[0]))
+        O[a] = r
+    wj(O, out, 'e13_source_water.json')
+STAGES['e13'] = e13

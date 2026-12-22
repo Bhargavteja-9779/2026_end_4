@@ -16,7 +16,7 @@ Per- and polyfluoroalkyl substances (PFAS) are found in drinking water across th
 
 Decisions made from so few samples can be wrong in two ways. A high first result can fall back below the limit, as expected from regression to the mean^10^, and a low one can precede an exceedance. Repeated sampling elsewhere shows that the concern is real. In a North Carolina community, PFAS concentrations changed between two sampling times and the authors warned that infrequent sampling may miss contamination^11^. In two rivers, monthly grab samples failed to represent PFAS and other variable contaminants^12^. For finished drinking water, national evidence on how often the first decision is overturned has been lacking.
 
-Several lines of work come close to this question. National and state models predict where PFAS occur^13–17^. EPA's hierarchical Bayesian occurrence model represents variation within systems, but it was built to estimate national occurrence, not to test decisions at individual entry points^18,19^. Recent preprints and data deposits using the Fifth Unregulated Contaminant Monitoring Rule (UCMR 5) examine how non-detects are handled^20^, eligibility for reduced monitoring under censored reporting^21^ and monitoring designs across two national surveys^22^. A registered analysis plan will ask how certain each UCMR 5 flag is^23^. To our knowledge, none reports a held-out test in which information available at the first sample is used to predict the decision that later samples produce, or a follow-up rule whose miss rate is controlled and then checked in unseen states and later periods.
+Several lines of work come close to this question. National and state studies predict or explain where PFAS occur^13–17^. EPA's hierarchical Bayesian occurrence model represents variation within systems, but it was built to estimate national occurrence, not to test decisions at individual entry points^18,19^. Recent preprints and data deposits using the Fifth Unregulated Contaminant Monitoring Rule (UCMR 5) examine how non-detects are handled^20^, eligibility for reduced monitoring under censored reporting^21^ and how monitoring designs differ in sampling frequency and site-level disagreement across two national surveys^22^. A registered analysis plan will ask how certain each UCMR 5 flag is^23^. To our knowledge, none reports a held-out test in which information available at the first sample is used to predict the decision that later samples produce, or a follow-up rule whose miss rate is controlled and then checked in unseen states and later periods.
 
 The question has become more pressing. In May 2026 EPA proposed a two-year exemption from the PFOA and PFOS deadline, with interim control measures for systems that have results at or above 12 ng/L^24^. A trigger that responds to any single high result may depend on how many samples a system happens to take.
 
@@ -32,7 +32,9 @@ For PFOS, 1,677 entry points were above the MCL in the index sample, and 22% of 
 
 Disagreement was greatest near the limit (Fig. 1b). Index results above 4 and up to 6 ng/L were followed by an exceedance in 59% of cases for PFOS and 62% for PFOA, compared with 93% and 87% above 12 ng/L. After a non-detect only 1.2% exceeded later, but non-detects are so common that they preceded 296 PFOS and 304 PFOA exceedances. Proximity to the limit was not the whole explanation. In 72% of unconfirmed PFOS cases and 71% of unconfirmed PFOA cases, no later sample contained a reportable amount. When the index and next samples both had reportable values, the median change was a factor of 1.15 for PFOS and 1.14 for PFOA.
 
-The pattern did not depend on which sample came first. In entry points with four samples, treating the first, second, third or fourth as the index left 34–39% of PFOS and 34–43% of PFOA exceedances unconfirmed. It also persisted when the limit was moved from 4 to 5, 6, 8 or 12 ng/L (unconfirmed share 20–28% for PFOS and 24–36% for PFOA).
+Confirmation also depended on source water. In surface water, 35% of first PFOS exceedances and 34% of first PFOA exceedances were not confirmed, against 17% and 22% in groundwater (Supplementary Table 8). Surface water supplies usually had three later samples and groundwater supplies one, and a mean over a year smooths a single peak. With one later sample and the same index concentrations, the difference shrank to 7.2 percentage points for PFOS (95% CI 3.1 to 11.1) and 1.7 for PFOA (−2.8 to 6.0).
+
+The pattern did not depend on which sample came first. In entry points with four samples, which are mostly surface water, treating the first, second, third or fourth as the index left 34–39% of PFOS and 34–43% of PFOA exceedances unconfirmed. It also persisted when the limit was moved from 4 to 5, 6, 8 or 12 ng/L (unconfirmed share 20–28% for PFOS and 24–36% for PFOA).
 
 ![**Fig. 1 Index samples and later outcomes.** a) Decision tested. Only information dated on or before the index sample is used to clear an entry point or to follow it up; the outcome comes from later samples alone. b) Share of entry points whose later mean exceeded 4.0 ng/L, by index concentration. Not detected means below the reporting limit of 4 ng/L; 4.0 includes results below 4.05 ng/L.](../figures/Figure_1.png){width=6.5in}
 
@@ -97,7 +99,7 @@ At a threshold that misses 10% of later exceedances, every missed entry point ha
 
 # Discussion
 
-A single PFAS result is an uncertain guide to the decision that later samples will support. Between a fifth and a quarter of first results above the MCL were not confirmed, and a similar share of later exceedances was missed. The pattern did not depend on sample order, which points to fluctuation around a stable level more than to a trend. This is what regression to the mean predicts^10^, and it is consistent with the within-system variability already built into EPA's national model^18,19^. What the held-out test adds is its size at the scale where decisions are made.
+A single PFAS result is an uncertain guide to the decision that later samples will support. Between a fifth and a quarter of first results above the MCL were not confirmed, and a similar share of later exceedances was missed. In surface water, where a year of samples was usually available, more than a third were not confirmed, so the overall figure may understate how often a running annual average would overturn a first result. The pattern did not depend on sample order, which points to fluctuation around a stable level more than to a trend. This is what regression to the mean predicts^10^, and it is consistent with the within-system variability already built into EPA's national model^18,19^. What the held-out test adds is its size at the scale where decisions are made.
 
 The most useful result for utilities is also the simplest. PFAS are known to occur together^18,19^, and several have lower reporting limits than PFOS and PFOA in UCMR 5. A detection of any of them is therefore a warning even when the regulated compounds are not reported. Following up on that signal roughly halved missed exceedances, clearly outperformed random follow-up of the same size and needs no model. It does triple the number of entry points revisited compared with acting on MCL exceedances alone, and whether that is worthwhile depends on sampling budgets that we did not cost. Gradient boosting improved on it by about three percentage points at equal effort, which may justify its use by a state agency that manages thousands of entry points but probably not by a single small utility. The absence of any gain from our censored model is informative too: tree ensembles recovered the same information from the raw predictors, in line with their strong record on tabular data^27^.
 
@@ -161,7 +163,7 @@ Each rule was compared with the model by following up the same number of entry p
 
 ## Departures from the protocol
 
-The protocol was committed to the repository before any model was fitted; counts of agreement between the first sample and the four-sample mean had been seen by then and are listed in it. The matched-workload and random follow-up comparisons, the subgroup results and the sensitivity checks on sample order and limit were added later and are exploratory.
+The protocol was committed to the repository before any model was fitted; counts of agreement between the first sample and the four-sample mean had been seen by then and are listed in it. The matched-workload and random follow-up comparisons, the subgroup results, the adjusted source water comparison and the sensitivity checks on sample order and limit were added later and are exploratory.
 
 ## Use of a large language model
 
@@ -229,11 +231,11 @@ Code, tests and the protocol are in the same repository [URL and DOI to be added
 
 20\. Lin, H. Y. When Nondetects Decide the Verdict: Left-Censored Data Handling and Compliance Decision Errors under Extreme Censoring. Preprint at https://doi.org/10.26434/chemrxiv.15012734/v1 (2026).
 
-21\. Seyed Ali, G. & Saeedeh, H. Hidden eligibility below a public reporting limit: PFOA/PFOS triennial monitoring and the censored UCMR 5 record (code and data). *Zenodo* https://doi.org/10.5281/zenodo.25014673 (2026).
+21\. Ghassemi, S. A. & Hajizadegan, S. Hidden eligibility below a public reporting limit: PFOA/PFOS triennial monitoring and the censored UCMR 5 record (code and data). *Zenodo* https://doi.org/10.5281/zenodo.25014673 (2026).
 
 22\. Mashhout, H. O. Data and code for Similar counts, different sites: paired evaluation of PFAS monitoring designs across UCMR 3 and UCMR 5. *Zenodo* https://doi.org/10.5281/zenodo.25413179 (2026).
 
-23\. Analysis plan: purchased water, how sure a flag is, and agreement with state data (EPA UCMR 5 PFAS results). *Open Science Framework* https://doi.org/10.17605/osf.io/3kx7q (2026).
+23\. Jogiya, D. Analysis plan: purchased water, how sure a flag is, and agreement with state data (EPA UCMR 5 PFAS results). *Open Science Framework* https://doi.org/10.17605/osf.io/3kx7q (2026).
 
 24\. US Environmental Protection Agency. Extending the Compliance Deadline for the PFOA and PFOS Maximum Contaminant Levels. *Fed. Regist.* **91**, 29425–29448 (2026). https://www.federalregister.gov/documents/2026/05/20/2026-10086/extending-the-compliance-deadline-for-the-pfoa-and-pfos-maximum-contaminant-levels.
 

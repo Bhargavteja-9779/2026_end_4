@@ -93,10 +93,15 @@ def table_s7():
     for t, r in J('e12_rule_checks.json').items():
         for g, v in r['groups'].items(): O.append({'Target': t, 'Subgroup': g, 'Entry points': v['n'], 'Later exceedances': v['pos'], 'Followed up (%)': f"{100*v['followup']:.1f}", 'Missed, any-PFAS rule': f"{100*v['miss_any']:.1f}", 'Missed, random': f"{100*v['miss_random']:.1f}", 'Difference': f"{100*v['diff']:.1f} ({100*v['diff_ci'][0]:.1f} to {100*v['diff_ci'][1]:.1f})"})
     pd.DataFrame(O).to_csv(TAB/'Table_S7.csv', index=False)
+def table_s8():
+    O = []; N = {'mean_outcome': 'Mean of later samples', 'single_later': 'One later sample', 'single_later_standardised': 'One later sample, same index concentrations'}; f = lambda v, c: f'{100*v:.1f} ({100*c[0]:.1f} to {100*c[1]:.1f})'
+    for t, r in J('e13_source_water.json').items():
+        for k, n in N.items(): v = r[k]; O.append({'Target': t, 'Comparison': n, 'Groundwater (%)': f(v['gw'], v['gw_ci']), 'Surface water (%)': f(v['sw'], v['sw_ci']), 'Difference (points)': f(v['diff'], v['diff_ci'])})
+    pd.DataFrame(O).to_csv(TAB/'Table_S8.csv', index=False)
 def summaries():
     r = pd.read_csv(RES/'raw_results.csv'); m = {f'{t}|{o}|{k}': {c: dict(mean=float(g[c].mean()), sd=float(g[c].std())) for c in ('ap','auroc','brier') } for (t, o, k), g in r.groupby(['target','outcome','model'])}
-    (RES/'metrics.json').write_text(json.dumps(m, indent=1)); (RES/'statistics.json').write_text(json.dumps({'method_comparison': J('e2_statistics.json'), 'ablation': J('e3_ablation.json'), 'matched_workload': J('e11_matched_workload.json'), 'random_follow_up': J('e12_rule_checks.json'), 'trigger': J('e8_trigger.json')}, indent=1))
+    (RES/'metrics.json').write_text(json.dumps(m, indent=1)); (RES/'statistics.json').write_text(json.dumps({'method_comparison': J('e2_statistics.json'), 'ablation': J('e3_ablation.json'), 'matched_workload': J('e11_matched_workload.json'), 'random_follow_up': J('e12_rule_checks.json'), 'source_water': J('e13_source_water.json'), 'trigger': J('e8_trigger.json')}, indent=1))
 def main():
     FIG.mkdir(exist_ok=True); TAB.mkdir(exist_ok=True)
-    for g in (fig1, fig2, fig3, fig4, fig5, figS, tables, table_s7, summaries): g()
+    for g in (fig1, fig2, fig3, fig4, fig5, figS, tables, table_s7, table_s8, summaries): g()
 if __name__ == '__main__': main()
