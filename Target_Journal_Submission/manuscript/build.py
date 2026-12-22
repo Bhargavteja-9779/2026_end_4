@@ -56,7 +56,7 @@ def cite(s):
         return '^'+','.join(str(a) if a == b else (f'{a},{b}' if b == a+1 else f'{a}–{b}') for a, b in g)+'^'
     s = re.sub(r' ?\[(@[^\]]+)\]', f, s); assert not set(O)-set(B); return s.replace('{{REFS}}', '\n\n'.join(f'{i+1}. '.replace('. ', '\\. ')+B[k].replace('?. *', '? *') for i, k in enumerate(O))), O, set(B)-set(O)
 def md_table(csv, cols=None, names=None):
-    d = pd.read_csv(csv, dtype=str, keep_default_na=False); d = d[cols] if cols else d; d.columns = names or d.columns; return '\n'.join(['| '+' | '.join(d.columns)+' |', '|'+'---|'*len(d.columns)]+['| '+' | '.join(r)+' |' for r in d.values.astype(str)])
+    d = pd.read_csv(csv, dtype=str, keep_default_na=False); d = d[cols] if cols else d; d.columns = names or d.columns; return '\n'.join(['| '+' | '.join(d.columns)+' |', '|'+'---|'*len(d.columns)]+['| '+re.sub(r'(?<!\w)-(?=\d)', '−', ' | '.join(r))+' |' for r in d.values.astype(str)])
 def border(c, **k):
     b = c._tc.get_or_add_tcPr(); e = OxmlElement('w:tcBorders')
     for s in ('top','bottom'):
