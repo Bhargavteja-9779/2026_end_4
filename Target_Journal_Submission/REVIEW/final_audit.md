@@ -32,7 +32,7 @@ Date: 22 December 2026. The audit and the ten reviews were done by the same AI s
 
 ## 4. Reproducibility
 
-REPRO
+Pending: a complete run from a fresh clone is in progress.
 
 ## 5. Rejection risk
 
@@ -63,4 +63,4 @@ REPRO
 
 ## 7. Determination
 
-VERDICT
+Pending the result in section 4.
