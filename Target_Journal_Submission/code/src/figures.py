@@ -36,7 +36,7 @@ def fig3():
         for m, k in mk.items(): v = e[t][m]; a.errorbar(100*v['followup'], 100*v['miss'], yerr=100*np.abs(np.array(v['miss_ci'])-v['miss'])[:, None], fmt=k, color=INK, ms=5, mec='white', mew=.7, lw=1, label=N[m])
         a.set_xlim(0, 60); a.set_ylim(0, 40); a.set_xlabel('Entry points followed up (%)'); a.set_ylabel('Later exceedances missed (%)'); a.set_title(f'{l}) {t}'); a.grid(color='#eeeeee')
     h, L = ax[0].get_legend_handles_labels(); f.legend(h, L, loc='lower center', ncol=3, fontsize=6.6, bbox_to_anchor=(.5, -.13)); a = ax[2]; g = r[r.model == 'gbm'].groupby(['target','alpha','seed'])[['miss_unit','followup']].mean().groupby(['target','alpha']).agg(['mean','std'])
-    a.plot([0, 25], [0, 25], ':', color=MUT, lw=1); a.text(15.5, 18.6, 'target', color=MUT, fontsize=6.5, rotation=45)
+    a.plot([0, 25], [0, 25], ':', color=MUT, lw=1); a.text(14.2, 12.6, 'target', color=MUT, fontsize=6.5, rotation=45)
     for i, t in enumerate(C):
         for al in (.05, .1, .2): q = g.loc[(t, al)]; a.errorbar(100*al+(i-.5)*.9, 100*q['miss_unit','mean'], yerr=100*q['miss_unit','std'], fmt='o', color=C[t], ms=5.5, mec='white', label=t if al == .05 else None); a.annotate(f"{100*q['followup','mean']:.0f}%", (100*al+(i-.5)*.9, 100*q['miss_unit','mean']), xytext=(-4 if i == 0 else 5, 6 if i == 0 else -9), textcoords='offset points', fontsize=6, ha='right' if i == 0 else 'left')
     a.set_xlim(0, 25); a.set_ylim(0, 25); a.set_xlabel('Target miss rate (%)'); a.set_ylabel('Achieved miss rate (%)'); a.legend(loc='upper left'); a.set_title('c) Risk control'); a.grid(color='#eeeeee'); f.tight_layout(); save(f, 'Figure_3')
@@ -51,7 +51,7 @@ def fig4():
     a = ax[1]; a.plot([0, 25], [0, 25], ':', color=MUT, lw=1)
     for un, mfc in (('system', None), ('state', 'white')):
         for i, t in enumerate(C): z = [(100*l[2], 100*l[3]) for l in L if l[:2] == (un, t)]; a.plot(*zip(*z), 'o-', color=C[t], mfc=mfc or C[t], ms=5, lw=.8, label=f'{t}, {un} units')
-    a.set_xlim(0, 25); a.set_ylim(0, 25); a.set_xlabel('Target miss rate (%)'); a.set_ylabel('State-averaged miss rate (%)'); a.set_title('b) Held-out states'); a.legend(fontsize=6); a.grid(color='#eeeeee')
+    a.set_xlim(0, 25); a.set_ylim(0, 52); a.set_xlabel('Target miss rate (%)'); a.set_ylabel('State-averaged miss rate (%)'); a.set_title('b) Held-out states'); a.legend(fontsize=6, loc='upper left'); a.grid(color='#eeeeee')
     a = ax[2]; a.plot([0, 25], [0, 25], ':', color=MUT, lw=1)
     for t in C: z = t6[(t6.target == t)&(t6.model == 'gbm')]; m = [100*z[f'miss_{v}'].mean() for v in (.05, .1, .2)]; e = [100*z[f'miss_{v}'].std() for v in (.05, .1, .2)]; a.errorbar([5, 10, 20], m, yerr=e, fmt='o-', color=C[t], ms=5, lw=.8, label=t)
     a.set_xlim(0, 25); a.set_ylim(0, 25); a.set_xlabel('Target miss rate (%)'); a.set_ylabel('Achieved miss rate (%)'); a.set_title('c) Later period'); a.legend(fontsize=6); a.grid(color='#eeeeee'); f.tight_layout(); save(f, 'Figure_4')
@@ -60,7 +60,7 @@ def fig5():
     for a, t, l in zip(ax, C, 'ab'):
         for r, (k, n) in S.items(): q = d[(d.target == t)&(d.rule == r)]; ci = np.array(q.ratio_ci.tolist()); a.fill_between(q.samples, ci[:, 0], ci[:, 1], color=C[t], alpha=.12, lw=0); a.plot(q.samples, q.ratio, 'o'+k, color=C[t], ms=5, lw=1.6, mfc=C[t] if k == '-' else 'white'); a.text(4, q.ratio.iloc[-1]+(.08 if r == 'any>=12' else -.26), n, ha='right', fontsize=6.6)
         a.axhline(1, color=MUT, lw=.8, ls=':'); a.set_xticks([1, 2, 3, 4]); a.set_xlabel('Samples per entry point'); a.set_title(f'{l}) {t}'); a.set_ylim(0, 2.4)
-    ax[0].set_ylabel('Entry points triggered, relative to one sample'); f.tight_layout(); save(f, 'Figure_5')
+    ax[0].set_ylabel('Triggered, relative to one sample'); f.tight_layout(); save(f, 'Figure_5')
 def figS():
     d = J('e3_ablation.json'); f, ax = plt.subplots(1, 2, figsize=(7.2, 3), sharey=True); o = [k for k in d['PFOS'] if k != 'full']
     for a, t, l in zip(ax, C, 'ab'):
@@ -88,7 +88,15 @@ def tables():
     pd.DataFrame(O).to_csv(TAB/'Table_S1.csv', index=False); r = pd.read_csv(RES/'raw_results.csv').groupby(['target','outcome','model'])[['ap','auroc','brier','cal_slope']].agg(['mean','std']).round(4); r.columns = ['_'.join(c) for c in r.columns]; r.reset_index().to_csv(TAB/'Table_S2.csv', index=False)
     pd.read_csv(RES/'e4_risk_control.csv').groupby(['target','model','alpha'], dropna=False)[['miss_unit','miss_ep','followup']].mean().round(4).reset_index().to_csv(TAB/'Table_S3.csv', index=False)
     pd.read_csv(RES/'e6_temporal.csv').groupby(['target','model'])[['ap','auroc','brier','miss_0.05','follow_0.05','miss_0.1','follow_0.1','miss_0.2','follow_0.2']].mean().round(4).reset_index().to_csv(TAB/'Table_S4.csv', index=False); pd.read_csv(RES/'e5_region.csv').round(4).to_csv(TAB/'Table_S5.csv', index=False); pd.read_csv(RES/'e1_disagreement.csv', keep_default_na=False).to_csv(TAB/'Table_S6.csv', index=False)
+def table_s7():
+    O = []
+    for t, r in J('e12_rule_checks.json').items():
+        for g, v in r['groups'].items(): O.append({'Target': t, 'Subgroup': g, 'Entry points': v['n'], 'Later exceedances': v['pos'], 'Followed up (%)': f"{100*v['followup']:.1f}", 'Missed, any-PFAS rule': f"{100*v['miss_any']:.1f}", 'Missed, random': f"{100*v['miss_random']:.1f}", 'Difference': f"{100*v['diff']:.1f} ({100*v['diff_ci'][0]:.1f} to {100*v['diff_ci'][1]:.1f})"})
+    pd.DataFrame(O).to_csv(TAB/'Table_S7.csv', index=False)
+def summaries():
+    r = pd.read_csv(RES/'raw_results.csv'); m = {f'{t}|{o}|{k}': {c: dict(mean=float(g[c].mean()), sd=float(g[c].std())) for c in ('ap','auroc','brier') } for (t, o, k), g in r.groupby(['target','outcome','model'])}
+    (RES/'metrics.json').write_text(json.dumps(m, indent=1)); (RES/'statistics.json').write_text(json.dumps({'method_comparison': J('e2_statistics.json'), 'ablation': J('e3_ablation.json'), 'matched_workload': J('e11_matched_workload.json'), 'random_follow_up': J('e12_rule_checks.json'), 'trigger': J('e8_trigger.json')}, indent=1))
 def main():
     FIG.mkdir(exist_ok=True); TAB.mkdir(exist_ok=True)
-    for g in (fig1, fig2, fig3, fig4, fig5, figS, tables): g()
+    for g in (fig1, fig2, fig3, fig4, fig5, figS, tables, table_s7, summaries): g()
 if __name__ == '__main__': main()

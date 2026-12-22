@@ -168,3 +168,21 @@ def e11(S, cfg, out):
             for w in np.r_[np.arange(.02, .1, .005), np.arange(.1, .61, .02)]: Cv.append(dict(target=a, model=g, followup=w, miss=c[int(w*N)-1]))
     wj(O, out, 'e11_matched_workload.json'); pd.DataFrame(Cv).to_csv(out/'e11_curves.csv', index=False)
 STAGES['e11'] = e11
+def e12(S, cfg, out):
+    """Reviewer-driven checks of the any-PFAS rule: random extra follow-up, subgroups, less noisy outcomes, single co-occurring PFAS. Exploratory."""
+    O = {}
+    for a, (x, y, m, Y) in S.items():
+        D = y.D.values == 1; tgt = x.y1.values > 0; any_ = tgt|(x.co_n.values > 0); W = np.array(list(stats.boot_weights(m.PWSID.values, cfg['boot']))); r = {}
+        def cmp(i):
+            """Any-PFAS rule against target-detected plus the same number of extra entry points drawn at random (expected value)."""
+            w = W[:, i]; d, t, f = D[i], tgt[i], any_[i]; g = lambda v: (np.atleast_2d(v)@(d&~f)/(np.atleast_2d(v)@d), np.atleast_2d(v)@(d&~t)/(np.atleast_2d(v)@d)*(1-(np.atleast_2d(v)@(f&~t))/(np.atleast_2d(v)@~t)))
+            p, q = g(np.ones(i.sum())); P_, Q_ = g(w); ok = np.isfinite(P_)&np.isfinite(Q_); return dict(n=int(i.sum()), pos=int(d.sum()), followup=float(f.mean()), miss_target_only=float((d&~t).sum()/d.sum()), miss_any=float(p[0]), miss_any_ci=stats.ci(P_[ok]), miss_random=float(q[0]), diff=float(p[0]-q[0]), diff_ci=stats.ci((P_-Q_)[ok]))
+        G = {'all': np.ones(len(D), bool), 'three later samples': m.n_later.values == 3, 'one later sample': m.n_later.values == 1, 'groundwater': (m.water == 'GW').values, 'surface water': (m.water == 'SW').values, 'small systems': (m.Size == 'S').values, 'large systems': (m.Size == 'L').values, 'first sampled 2023': (m.date.dt.year == 2023).values, 'first sampled 2024 or later': (m.date.dt.year >= 2024).values}
+        r['groups'] = {k: cmp(i) for k, i in G.items()}; nd = ~tgt; base = D[nd].mean(); r['single'] = {}
+        for p in data.PFAS:
+            if p == a: continue
+            c = x[f'c_{p}'].values > 0; k = c&nd
+            if k.sum() >= 20: r['single'][p] = dict(n_nd_with=int(k.sum()), later_rate=float(D[k].mean()), relative=float(D[k].mean()/D[nd&~c].mean()), miss_if_added=float((D&~(tgt|c)).sum()/D.sum()), followup_if_added=float((tgt|c).mean()))
+        r['nd_base_rate'] = float(base); O[a] = r
+    wj(O, out, 'e12_rule_checks.json')
+STAGES['e12'] = e12

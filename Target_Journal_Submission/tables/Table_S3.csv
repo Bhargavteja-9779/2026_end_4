@@ -1,0 +1,41 @@
+target,model,alpha,miss_unit,miss_ep,followup
+PFOA,any_pfas,0.05,0.0,0.0,1.0
+PFOA,any_pfas,0.1,0.0435,0.0363,0.6724
+PFOA,any_pfas,0.2,0.102,0.0872,0.1846
+PFOA,cre,0.05,0.0356,0.0222,0.7469
+PFOA,cre,0.1,0.0945,0.0695,0.2617
+PFOA,cre,0.2,0.1965,0.1578,0.0861
+PFOA,cre_gb,0.05,0.0466,0.0305,0.3392
+PFOA,cre_gb,0.1,0.0971,0.0697,0.174
+PFOA,cre_gb,0.2,0.2009,0.1663,0.0751
+PFOA,gbm,0.05,0.046,0.0313,0.3478
+PFOA,gbm,0.1,0.0971,0.0711,0.1671
+PFOA,gbm,0.2,0.1978,0.1627,0.0776
+PFOA,logit_full,0.05,0.0461,0.0327,0.3526
+PFOA,logit_full,0.1,0.0923,0.0687,0.189
+PFOA,logit_full,0.2,0.1966,0.1578,0.0807
+PFOA,logit_index,0.05,0.0,0.0,1.0
+PFOA,logit_index,0.1,0.0,0.0,1.0
+PFOA,logit_index,0.2,0.0299,0.0263,0.8872
+PFOA,rule: any target detection,,0.2316,0.198,0.0636
+PFOA,rule: index > 4,,0.2495,0.217,0.0613
+PFOS,any_pfas,0.05,0.0,0.0,1.0
+PFOS,any_pfas,0.1,0.0379,0.0339,0.7391
+PFOS,any_pfas,0.2,0.107,0.0987,0.1846
+PFOS,cre,0.05,0.0296,0.0203,0.743
+PFOS,cre,0.1,0.0928,0.0719,0.2588
+PFOS,cre,0.2,0.1976,0.1755,0.0752
+PFOS,cre_gb,0.05,0.0458,0.0324,0.4028
+PFOS,cre_gb,0.1,0.0964,0.0784,0.1954
+PFOS,cre_gb,0.2,0.2002,0.1792,0.0717
+PFOS,gbm,0.05,0.042,0.0304,0.4156
+PFOS,gbm,0.1,0.096,0.0772,0.1969
+PFOS,gbm,0.2,0.1976,0.177,0.0726
+PFOS,logit_full,0.05,0.0475,0.0389,0.4212
+PFOS,logit_full,0.1,0.0947,0.079,0.2154
+PFOS,logit_full,0.2,0.1966,0.1781,0.0732
+PFOS,logit_index,0.05,0.0,0.0,1.0
+PFOS,logit_index,0.1,0.0,0.0,1.0
+PFOS,logit_index,0.2,0.1163,0.1097,0.4763
+PFOS,rule: any target detection,,0.1995,0.1825,0.0666
+PFOS,rule: index > 4,,0.2187,0.1998,0.0642

@@ -1,0 +1,16 @@
+"""Consistency of the manuscript with results and journal limits."""
+import json, re
+from pathlib import Path
+M = Path(__file__).resolve().parents[2]/'manuscript'; T = (M/'Final_Manuscript_text.md').read_text()
+def test_no_unfilled_values(): assert '{{' not in T and 'nan' not in T.lower().split()
+def test_no_typed_results():
+    """Decimals in the Results template must come from result files, apart from the regulatory limit and the stated error size."""
+    t = (M/'manuscript.md').read_text(); r = t[t.index('# Results'):t.index('# Discussion')]; r = re.sub(r'\{\{\w+\}\}|width=[\d.]+in', '', r); assert set(re.findall(r'\d+\.\d+', r)) <= {'4.0', '4.05', '0.2'}
+def test_limits():
+    a = re.search(r'# Abstract\n\n(.*?)\n\n#', T, re.S).group(1); assert len(a.split()) <= 150; assert len(re.search(r'# (.*?) \{', T).group(1).split()) <= 15; assert len(re.findall(r'^\d+\\\. ', T, re.M)) <= 60
+def test_figures_cited():
+    for i in range(1, 6): assert f'(Fig. {i}' in T or f', Fig. {i}' in T or f'Fig. {i}' in T.split('**Fig. ')[0] or T.count(f'Fig. {i}') >= 2
+    assert 'Table 1' in T
+def test_headline_values():
+    v = json.loads((M/'values.json').read_text()); e = json.loads((M.parent/'results/e1_summary.json').read_text())
+    for a in ('PFOS', 'PFOA'): assert v[f'unc_{a}'] == f"{100*e[a]['unconfirmed']:.0f}" and v[f'mis_{a}'] == f"{100*e[a]['missed']:.0f}"
