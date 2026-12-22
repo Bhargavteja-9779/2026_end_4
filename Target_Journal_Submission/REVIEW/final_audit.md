@@ -32,7 +32,11 @@ Date: 22 December 2026. The audit and the ten reviews were done by the same AI s
 
 ## 4. Reproducibility
 
-Pending: a complete run from a fresh clone is in progress.
+- `run_all.py --mode full` was run once from start to finish (all 13 stages, 20 minutes, 4 CPU cores) in a fresh clone of the repository.
+- **Every result file, prediction, table and PNG figure matched the committed version exactly** (largest numerical difference 0). Only run times and file timestamps differed. Log: `results/experiment_logs/full_run.log`.
+- Quick mode ran without errors in a fresh clone for stages e1 to e12; e13 was added afterwards and ran in full mode.
+- 11 tests pass. The run used the same machine and installed packages, so a different computer or package version could give small differences.
+- Not tested: a new installation from `requirements.txt` on another computer.
 
 ## 5. Rejection risk
 
@@ -63,4 +67,6 @@ Pending: a complete run from a fresh clone is in progress.
 
 ## 7. Determination
 
-Pending the result in section 4.
+**READY FOR SUBMISSION**, once the authors complete items 1 to 4 of section 6. No further experiment is needed to support the claims as they are worded.
+
+This is not a prediction of acceptance. Rejection remains possible, most likely on scope (risk 1) or novelty (risk 2), and the 72-day limit is not met by the publisher's 2025 median (risk 13).
