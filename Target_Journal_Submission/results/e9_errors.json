@@ -1,0 +1,170 @@
+{
+ "PFOS": {
+  "followup": 0.1449153191815465,
+  "n_miss": 162,
+  "n_caught": 1464,
+  "share_missed": {
+   "index non-detect": 1.0,
+   "no PFAS detected in index sample": 0.8024691358024691,
+   "no detecting sibling": 0.7407407407407407,
+   "later mean 4-6 ng/L": 0.6049382716049383,
+   "single later sample": 0.7716049382716049,
+   "groundwater": 0.7716049382716049,
+   "small system": 0.3271604938271605
+  },
+  "share_caught": {
+   "index non-detect": 0.09153005464480875,
+   "no PFAS detected in index sample": 0.020491803278688523,
+   "no detecting sibling": 0.4077868852459016,
+   "later mean 4-6 ng/L": 0.3224043715846995,
+   "single later sample": 0.7991803278688525,
+   "groundwater": 0.7923497267759563,
+   "small system": 0.3244535519125683
+  },
+  "unconfirmed_later_zero": 0.72,
+  "unconfirmed_n": 375,
+  "threshold_sensitivity": {
+   "4.05": {
+    "index_over": 1677,
+    "later_over": 1626,
+    "unconfirmed": 0.22361359570661896,
+    "missed": 0.1992619926199262
+   },
+   "5": {
+    "index_over": 1323,
+    "later_over": 1313,
+    "unconfirmed": 0.20256991685563114,
+    "missed": 0.1964965727341965
+   },
+   "6": {
+    "index_over": 1034,
+    "later_over": 1056,
+    "unconfirmed": 0.20502901353965183,
+    "missed": 0.2215909090909091
+   },
+   "8": {
+    "index_over": 711,
+    "later_over": 708,
+    "unconfirmed": 0.22925457102672292,
+    "missed": 0.22598870056497175
+   },
+   "12": {
+    "index_over": 385,
+    "later_over": 384,
+    "unconfirmed": 0.2805194805194805,
+    "missed": 0.2786458333333333
+   }
+  },
+  "four_sample_symmetry": {
+   "sample 1 as index": {
+    "unconfirmed": 0.3772609819121447,
+    "missed": 0.18027210884353742
+   },
+   "sample 2 as index": {
+    "unconfirmed": 0.3721518987341772,
+    "missed": 0.17333333333333334
+   },
+   "sample 3 as index": {
+    "unconfirmed": 0.38995215311004783,
+    "missed": 0.13559322033898305
+   },
+   "sample 4 as index": {
+    "unconfirmed": 0.33602150537634407,
+    "missed": 0.17940199335548174
+   }
+  },
+  "pairs_both_detected": 1371,
+  "median_abs_fold_change": 1.1461187214611874,
+  "share_change_over_30pct": 0.2100656455142232,
+  "system_level": {
+   "index_over": 1014,
+   "later_over": 963,
+   "unconfirmed": 0.19625246548323472,
+   "missed": 0.1536863966770509
+  }
+ },
+ "PFOA": {
+  "followup": 0.11238839713377016,
+  "n_miss": 153,
+  "n_caught": 1382,
+  "share_missed": {
+   "index non-detect": 1.0,
+   "no PFAS detected in index sample": 0.6862745098039216,
+   "no detecting sibling": 0.6862745098039216,
+   "later mean 4-6 ng/L": 0.6143790849673203,
+   "single later sample": 0.7581699346405228,
+   "groundwater": 0.7581699346405228,
+   "small system": 0.28104575163398693
+  },
+  "share_caught": {
+   "index non-detect": 0.10926193921852388,
+   "no PFAS detected in index sample": 0.020984081041968163,
+   "no detecting sibling": 0.3842257597684515,
+   "later mean 4-6 ng/L": 0.3979739507959479,
+   "single later sample": 0.7800289435600579,
+   "groundwater": 0.7735166425470333,
+   "small system": 0.3219971056439942
+  },
+  "unconfirmed_later_zero": 0.7052896725440806,
+  "unconfirmed_n": 397,
+  "threshold_sensitivity": {
+   "4.05": {
+    "index_over": 1599,
+    "later_over": 1535,
+    "unconfirmed": 0.2482801751094434,
+    "missed": 0.21693811074918568
+   },
+   "5": {
+    "index_over": 1234,
+    "later_over": 1211,
+    "unconfirmed": 0.24473257698541329,
+    "missed": 0.23038810900082576
+   },
+   "6": {
+    "index_over": 908,
+    "later_over": 891,
+    "unconfirmed": 0.27312775330396477,
+    "missed": 0.25925925925925924
+   },
+   "8": {
+    "index_over": 526,
+    "later_over": 543,
+    "unconfirmed": 0.2661596958174905,
+    "missed": 0.289134438305709
+   },
+   "12": {
+    "index_over": 219,
+    "later_over": 215,
+    "unconfirmed": 0.3607305936073059,
+    "missed": 0.3488372093023256
+   }
+  },
+  "four_sample_symmetry": {
+   "sample 1 as index": {
+    "unconfirmed": 0.3449197860962567,
+    "missed": 0.19407894736842105
+   },
+   "sample 2 as index": {
+    "unconfirmed": 0.33676092544987146,
+    "missed": 0.1568627450980392
+   },
+   "sample 3 as index": {
+    "unconfirmed": 0.428246013667426,
+    "missed": 0.1404109589041096
+   },
+   "sample 4 as index": {
+    "unconfirmed": 0.4105011933174224,
+    "missed": 0.16835016835016836
+   }
+  },
+  "pairs_both_detected": 1282,
+  "median_abs_fold_change": 1.1420804814403216,
+  "share_change_over_30pct": 0.19734789391575663,
+  "system_level": {
+   "index_over": 930,
+   "later_over": 878,
+   "unconfirmed": 0.22795698924731184,
+   "missed": 0.18223234624145787
+  }
+ }
+}

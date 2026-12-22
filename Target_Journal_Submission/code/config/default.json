@@ -1,0 +1,5 @@
+{"targets":["PFOS","PFOA"],"mcl":4.0,"exceed_at":4.05,"trigger":12.0,"min_gap_days":30,
+ "seeds":[0,1,2,3,4],"folds":5,"alphas":[0.05,0.1,0.2],"boot":2000,
+ "lgbm":{"n_estimators":300,"learning_rate":0.03,"num_leaves":15,"min_child_samples":40,"subsample":0.8,"subsample_freq":1,"colsample_bytree":0.7,"reg_lambda":5.0},
+ "rf":{"n_estimators":300,"min_samples_leaf":5,"max_features":"sqrt"},
+ "quick":{"seeds":[0],"boot":200}}
