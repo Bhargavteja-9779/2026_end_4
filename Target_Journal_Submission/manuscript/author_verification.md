@@ -11,6 +11,7 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | 3 | Any-PFAS rule misses 10% and 9% | same | 9.8% and 8.9% | | |
 | 4 | California: rule 6.0% and 4.6%, random 8.5% and 10.6% | `python code/independent_check_states.py` | same values | | |
 | 5 | France: rule 13.1% and 8.2%, random 22.0% and 14.3% | `python code/independent_check_france.py` | same values | | |
+| 5a | California: federal trigger misses 3.3% and 2.9%, our rule 7.4% and 5.1% (Table 2) | `python code/independent_check_trigger.py` | same values | | |
 | 6 | Changes in PFAS follow changes in nitrate (0.29 and 0.27) | `python code/independent_check_states.py` | 0.290 and 0.270 | | |
 
 ## B. Judgements (these need your expertise)
@@ -20,7 +21,7 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | 7 | Is the mean of later samples a fair stand-in for the compliance decision? | Methods, index sample and outcomes | | |
 | 8 | Is random follow-up the right comparison for the rule? | Results, "A simple follow-up rule" | | |
 | 9 | Is a shift in the water drawn by the well the best explanation, and is the wording cautious enough? | Discussion, second paragraph | | |
-| 10 | Would a utility act on Table 2 as intended? | Table 2 | | |
+| 10 | Would a utility act on Table 3 as intended? | Table 3 | | |
 | 11 | Is the reading of EPA's 12 ng/L proposal correct? | Discussion, trigger paragraph; reference 34 | | |
 | 12 | Are the five states and France described fairly? | Results, "The rule holds"; Discussion, limits | | |
 
@@ -28,11 +29,12 @@ Fill in this record while you check the paper. It gives you what you need to wri
 
 | # | Reference | Claim to confirm | Agrees? | Name, date |
 |---|---|---|---|---|
-| 13 | 1, 11, 12, 13, 14 | How PFAS results vary over time | | |
-| 14 | 26 to 30 | What other work on UCMR 5 has and has not done; this carries the novelty claim | | |
-| 15 | 31, 32 | The two figures of 18% | | |
+| 13 | 1, 9, 10, 11, 12 | How PFAS results vary over time | | |
+| 14 | 24 to 29 | What other work on UCMR 5 has and has not done; this carries the novelty claim | | |
+| 15 | 30, 31 | The two figures of 18% | | |
 | 16 | 34 | Date and content of the EPA proposal | | |
 | 17 | 43 | Pumping and water mixing in Modesto and Albuquerque | | |
+| 18 | 40 CFR 141.902(a)(5) to (b)(2), and reference 7 | Trigger levels, and that results reported down to the MCL are accepted as initial monitoring | | |
 
 ## D. Changes made by the authors
 

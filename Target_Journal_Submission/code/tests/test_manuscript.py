@@ -19,6 +19,12 @@ def test_headline_values():
 
 
 def test_every_planned_test_is_listed():
-    t = pd.read_csv(R/'tables/Table_S18.csv'); assert len(t) == 24 and t['Adjusted P'].between(0, 1).all()
+    t = pd.read_csv(R/'tables/Table_S18.csv'); assert len(t) == 28 and t['Adjusted P'].between(0, 1).all()
     x = json.loads((R/'results/x_confirmatory.json').read_text()); q = t[(t.Data == 'California')&t.Comparison.str.startswith('Any-PFAS')].set_index('Compound')['Adjusted P']
     assert all(abs(q[a]-x[a]['wells']['C1']['p_holm']) < 6e-4 for a in ('PFOS','PFOA')) and '## Statistics and reproducibility' in (R/'manuscript/Final_Manuscript_text.md').read_text()
+
+
+def test_federal_trigger_is_reported():
+    """The rule in force does better where laboratories report lower; the paper must say so in the abstract and discussion."""
+    x = json.loads((R/'results/x_trigger.json').read_text()); a = T[T.index('# Abstract'):T.index('# Introduction')]; d = T[T.index('# Discussion'):T.index('# Methods')]
+    assert all(x['california'][t]['u5_minus_trigger']['ci'][0] > 0 and x[g][t]['G1']['p_holm'] > .05 for t in ('PFOS','PFOA') for g in ('california','france')); assert 'trigger levels missed fewer' in a and 'no confirmed benefit' in a and 'could not confirm that other PFAS add' in d

@@ -1,6 +1,6 @@
 # Final audit
 
-Date: 23 December 2026 (replaces the audit of 22 December). The audit and the fifteen reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
+Date: 23 December 2026 (replaces the audit of 22 December). The audit and the sixteen reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
 
 ## 1. Claims and evidence
 
@@ -13,9 +13,11 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the fi
 | Any-PFAS follow-up halves misses and beats equal random effort | `e11_matched_workload.json`, `e12_rule_checks.json` | Strong in size and in all subgroups, exploratory nationally, **confirmed** in California under a protocol fixed in advance |
 | The rule also beats random follow-up in 6,252 California wells and in five other states pooled | `x_confirmatory.json`, `x_states.json` | Strong in California; modest in size in the five states (2.3 and 1.1 points) and clear on its own only in Massachusetts |
 | The rule beats random follow-up at 6,005 French sampling points (8.9 and 6.0 points) | `x_france.json` | Strong; fixed in advance; holds with weighting and at French reporting limits |
-| The US model ranks French points better than the first result | `x_france.json` | PFOS yes; **PFOA not confirmed** (p = 0.17) |
+| Federal trigger levels (2 ng/L) miss fewer exceedances than the any-PFAS rule where laboratories report that low | `x_trigger.json`, Table 2 | Strong in California and the five states (there at a higher workload); not clear in France. **Limits the use of our rule** to results that stop at about 4 ng/L |
+| Other PFAS add to the federal trigger | `x_trigger.json` | **Not confirmed** (adjusted p 0.06 to 0.76) |
+| The US model ranks French points better than the first result | `x_france.json` | PFOS yes; **PFOA not confirmed** (p = 0.14) |
 | The model's gain over the rule does not transfer | same files | Strong in California, where intervals exclude gains above about one point; in France a gain for PFOA of up to five points cannot be excluded |
-| Table 2 ranks points better than the first result alone in independent data | `x_practice.json` | PFOS yes, in both places; **PFOA no**. Predicts 36% too many PFOA exceedances in France |
+| Table 3 ranks points better than the first result alone in independent data | `x_practice.json` | PFOS yes, in both places; **PFOA no**. Predicts about a third too many PFOA exceedances in France |
 | Local calibration restores average risk control in France | `x_practice.json` | Holds on average; single draws of 20 units range widely and the workload is high |
 | Nitrate shows when to test again | `x_practice.json` | **Not confirmed** (adjusted p = 0.10); the earlier suggestion was withdrawn |
 | Changes in PFAS go with changes in nitrate and conductivity | `x_mechanism.json` | Fixed in advance and clear, but moderate in size (0.19 to 0.29). It points to changing water and does not prove a cause |
@@ -48,7 +50,7 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the fi
 - The California point table was rebuilt from the state's raw files and matched. The five-state table can be rebuilt only after exporting the file by hand from EPA's website.
 - Stages x5 and x6: run in a third fresh clone on 23 December 2026 together with x1 to x4, all from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. The French table was built once from the raw files, whose checksums the script prints; it has not been rebuilt on another day, and the ministry replaces the current year's file every month.
 - Stage x7: run in a fourth fresh clone on 23 December 2026 with x5 and x6; every result file, table and PNG figure matched exactly.
-- 22 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
+- 23 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
 - Not tested: a new installation from `requirements.txt` on another computer.
 
 ## 4a. Error found and corrected
@@ -86,7 +88,7 @@ Effect: 105 of 342 numbers in the text changed, nearly all in the last digit. Tw
 3. Archive the repository (for example on Zenodo) and add the URL and DOI.
 4. The charge is US$4,090 / £2,990 / €3,290 plus tax; ask for any waiver when submitting. The journal is Q1 in SCImago; confirm JCR if your institution needs it. See `manuscript/submission_guide.md`.
 5. Complete the reporting summary and editorial policy checklist when asked.
-6. Check that the DOI in the data and code statements points to the archived version that includes all four protocols.
+6. Check that the DOI in the data and code statements points to the archived version that includes all five protocols.
 7. Search once more for new papers on UCMR 5 follow-up.
 
 ## 7. Determination

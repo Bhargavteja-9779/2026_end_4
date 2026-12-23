@@ -17,9 +17,13 @@ Rank correlation of change in PFAS with change in nitrate,California,PFOS,"3,665
 Rank correlation of change in PFAS with change in nitrate,California,PFOA,"3,341 pairs (110)",0.270 (0.187 to 0.337),0.004
 Rank correlation of change in PFAS with change in conductivity,California,PFOS,938 pairs (44),0.223 (0.134 to 0.296),0.004
 Rank correlation of change in PFAS with change in conductivity,California,PFOA,772 pairs (38),0.187 (0.096 to 0.259),0.004
-Table 2 minus index result (average precision),California,PFOS,"6,252 (2,079)",0.014 (0.004 to 0.023),0.016
-Table 2 minus index result (average precision),California,PFOA,"6,252 (2,079)",0.002 (−0.020 to 0.023),0.823
-Table 2 minus index result (average precision),France,PFOS,"6,005 (2,821)",0.038 (0.010 to 0.065),0.021
-Table 2 minus index result (average precision),France,PFOA,"6,005 (2,821)",−0.015 (−0.045 to 0.016),0.676
+Table 3 minus index result (average precision),California,PFOS,"6,252 (2,079)",0.014 (0.004 to 0.023),0.016
+Table 3 minus index result (average precision),California,PFOA,"6,252 (2,079)",0.002 (−0.020 to 0.023),0.823
+Table 3 minus index result (average precision),France,PFOS,"6,005 (2,821)",0.038 (0.010 to 0.065),0.021
+Table 3 minus index result (average precision),France,PFOA,"6,005 (2,821)",−0.015 (−0.045 to 0.016),0.676
 "Reversed decisions, with minus without nitrate (average precision)",California,PFOS,"4,653 pairs (171)",0.060 (−0.004 to 0.118),0.102
 "Reversed decisions, with minus without nitrate (average precision)",California,PFOA,"4,564 pairs (171)",0.050 (0.001 to 0.093),0.102
+"Any PFAS added to federal trigger, minus random addition (points missed, %)",California,PFOS,"6,252 (2,079)",−0.1 (−0.6 to 0.2),0.760
+"Any PFAS added to federal trigger, minus random addition (points missed, %)",California,PFOA,"6,252 (2,079)",−0.4 (−1.0 to 0.1),0.408
+"Any PFAS added to federal trigger, minus random addition (points missed, %)",France,PFOS,"6,005 (2,821)",−2.1 (−3.9 to −0.4),0.064
+"Any PFAS added to federal trigger, minus random addition (points missed, %)",France,PFOA,"6,005 (2,821)",−0.8 (−2.6 to 0.9),0.760

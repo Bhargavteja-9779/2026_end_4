@@ -142,9 +142,12 @@ def practice_tables():
     O = J('x_practice.json'); R = []; e = lambda v, k=3: f"{v['est']:.{k}f} [{v['ci'][0]:.{k}f}, {v['ci'][1]:.{k}f}]"; sh = lambda k, n: f'{100*k/n:.0f} ({n:,})' if n >= 20 else f'– ({n})'
     for i, b in enumerate(O['cells']['first']):
         for j, o in enumerate(O['cells']['others']): c = 3*i+j; R.append([b.replace('Up to 6', '4 to 6'), o]+[v for t in C for v in (f"{100*O[t]['national']['rate'][c]:.{1 if i == 0 else 0}f} ({O[t]['national']['n'][c]:,})", *[sh(O[t][g]['later'][c], O[t][g]['n'][c]) for g in ('california','france')])])
-    pd.DataFrame(R, columns=['First result (ng/L)','Other PFAS','PFOS, US','PFOS, California','PFOS, France','PFOA, US','PFOA, California','PFOA, France']).to_csv(TAB/'Table_2.csv', index=False); N = {'california': 'California wells', 'france': 'France'}
+    pd.DataFrame(R, columns=['First result (ng/L)','Other PFAS','PFOS, US','PFOS, California','PFOS, France','PFOA, US','PFOA, California','PFOA, France']).to_csv(TAB/'Table_3.csv', index=False); N = {'california': 'California wells', 'france': 'France'}
     pd.DataFrame([[t, N[g], r['systems'], f"{100*r['target']:.0f}", f"{100*r['miss']:.1f}", f"{100*r['miss_range'][0]:.0f} to {100*r['miss_range'][1]:.0f}", f"{100*r['workload']:.0f}"] for t in C for g in N for r in O[t][g]['local']['results']], columns=['Compound','Data','Local systems','Target (%)','Mean miss rate (%)','5th to 95th percentile','Followed up (%)']).to_csv(TAB/'Table_S15.csv', index=False)
     pd.DataFrame([[t, N[g], e(O[t][g]['ap_table']), f"{O[t][g]['ap_index']:.3f}", f"{O[t][g]['ap_model']:.3f}", e(O[t][g]['T1']), f"{O[t][g]['T1']['p_holm']:.3f}", e(O[t][g]['minus_model']), e(O[t][g]['observed_expected'], 2)] for t in C for g in N], columns=['Compound','Data','AP, table','AP, index only','AP, model','Table minus index','P','Table minus model','Observed/expected']).to_csv(TAB/'Table_S16.csv', index=False)
+def trigger_table():
+    O = J('x_trigger.json'); G = {'california': 'California wells', 'france': 'France', 'states': 'Five states'}; N = {'PFOA or PFOS at UCMR 5 limits': ('PFOA or PFOS detected', '4'), 'any PFAS at UCMR 5 limits': ('Any PFAS detected (this study)', '3–5'), 'federal trigger': ('Federal trigger levels', '2'), 'trigger or any PFAS': ('Federal trigger or any PFAS detected', '2 or lower')}
+    pd.DataFrame([[G[g], n, l, f"{100*O[g]['followup'][k]:.0f}", *[f"{100*v['est']:.1f} ({100*v['ci'][0]:.1f}–{100*v['ci'][1]:.1f})" for t in C for v in [O[g][t]['miss'][k]]]] for g in G for k, (n, l) in N.items()], columns=['Data','Followed up when','Reporting limit needed (ng/L)','Followed up (%)','PFOS exceedances missed (%)','PFOA exceedances missed (%)']).to_csv(TAB/'Table_2.csv', index=False)
 def test_tables():
     D = J('x_describe.json'); N = {'national': 'United States, national', 'california': 'California wells', 'states': 'Five states', 'france': 'France'}; g = lambda v: f'{v:.1f}' if v < 100 else f'{v:,.0f}'
     pd.DataFrame([[N[k], t, f"{q['points']:,}", f"{q['systems']:,}", f"{q['first_from'][:4]}–{q['first_to'][:4]}", f"{q['later_median']:.0f} ({q['later_min']}–{q['later_max']})", f"{100*q['detected']/q['points']:.1f}", f"{g(q['median'])} ({g(q['q1'])}–{g(q['q3'])})", g(q['max'])] for k in N for t in C for q in [D[k][t]]], columns=['Data','Compound','Points','Systems','First samples','Later dates, median (range)','Detected in first sample (%)','Detected results, median (interquartile range), ng/L','Maximum, ng/L']).to_csv(TAB/'Table_S17.csv', index=False)
@@ -157,8 +160,11 @@ def test_tables():
     for c in ('nitrate','conductivity'):
         for t in C: q = M[t]['M1'][c]; add(f'Rank correlation of change in PFAS with change in {c}', 'California', t, f"{q['pairs']:,} pairs ({q['systems']})", q)
     for d in ('california','france'):
-        for t in C: o = X[t]['wells'] if d == 'california' else F[t]['censored']; add('Table 2 minus index result (average precision)', d.capitalize(), t, f"{o['n']:,} ({o['systems']:,})", P[t][d]['T1'])
+        for t in C: o = X[t]['wells'] if d == 'california' else F[t]['censored']; add('Table 3 minus index result (average precision)', d.capitalize(), t, f"{o['n']:,} ({o['systems']:,})", P[t][d]['T1'])
     for t in C: q = P[t]['nitrate']; add('Reversed decisions, with minus without nitrate (average precision)', 'California', t, f"{q['pairs']:,} pairs ({q['systems']})", q['N1'])
+    G5 = J('x_trigger.json')
+    for d in ('california','france'):
+        for t in C: add('Any PFAS added to federal trigger, minus random addition (points missed, %)', d.capitalize(), t, f"{G5[d]['points']:,} ({G5[d]['systems']:,})", G5[d][t]['G1'], 1, 100)
     pd.DataFrame(R, columns=['Comparison','Data','Compound','n (systems)','Estimate (95% CI)','Adjusted P']).to_csv(TAB/'Table_S18.csv', index=False)
 def figS():
     d = J('e3_ablation.json'); f, ax = plt.subplots(1, 2, figsize=(7.2, 3), sharey=True); o = [k for k in d['PFOS'] if k != 'full']
@@ -202,5 +208,5 @@ def summaries():
     (RES/'metrics.json').write_text(json.dumps(m, indent=1)); (RES/'statistics.json').write_text(json.dumps({'method_comparison': J('e2_statistics.json'), 'ablation': J('e3_ablation.json'), 'matched_workload': J('e11_matched_workload.json'), 'random_follow_up': J('e12_rule_checks.json'), 'source_water': J('e13_source_water.json'), 'trigger': J('e8_trigger.json'), 'external_tests': J('x_confirmatory.json'), 'five_states': J('x_states.json'), 'external_estimates': J('x_estimates.json'), 'france': J('x_france.json'), 'mechanism': J('x_mechanism.json'), 'practice': J('x_practice.json')}, indent=1))
 def main():
     FIG.mkdir(exist_ok=True); TAB.mkdir(exist_ok=True)
-    for g in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, figS, ext_tables, mech_table, practice_tables, test_tables, tables, table_s7, table_s8, summaries): g()
+    for g in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, figS, ext_tables, mech_table, practice_tables, trigger_table, test_tables, tables, table_s7, table_s8, summaries): g()
 if __name__ == '__main__': main()

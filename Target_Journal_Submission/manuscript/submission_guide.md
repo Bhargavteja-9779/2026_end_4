@@ -16,7 +16,7 @@ The publisher's AI policy (nature.com/nature-portfolio/editorial-policies/ai, re
 
 ## Checks that take little time and matter most
 
-- Open five references that carry an argument: 11 to 14 (variation over time) and the 2026 works on the same data.
+- Open five references that carry an argument: 1 and 9 to 12 (variation over time) and the 2026 works on the same data.
 - Look for new papers on repeat sampling in UCMR 5 on the day you submit.
 - Check whether EPA has finalised its proposal of May 2026.
 
@@ -30,9 +30,10 @@ The article charge is £2,990 / US$4,090 / €3,290 plus tax (publisher page, 23
 |---|---|
 | What is new compared with other 2026 work on UCMR 5? | Introduction, second and third paragraphs; the test on later samples and on three other programmes |
 | Is this only regression to the mean? | Discussion, second paragraph; Fig. 7; Supplementary Table 14 |
+| Why not simply use the federal trigger levels? | They are better where laboratories report to 2 ng/L, and the paper says so (Table 2). Our rule is for results that stop at 4 ng/L, such as all of UCMR 5 |
 | Why does the machine learning model not help? | It ranks better but misses no fewer exceedances at equal workload; Fig. 6b |
 | Most points have one later sample. Is the outcome reliable? | Limits paragraph; points with three later samples give the same result (Supplementary Table 7) |
 | Were points with detections sampled again more often? | Yes outside the US; weighted analyses agree (Supplementary Table 9) |
-| Were the tests chosen after seeing the data? | Protocols 1 to 4 with their commits; section "Departures from the protocols" |
+| Were the tests chosen after seeing the data? | Protocols 1 to 5 with their commits; section "Departures from the protocols" |
 
 Fast, complete answers are the part of the review time that you control.

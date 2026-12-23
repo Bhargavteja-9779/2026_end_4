@@ -11,3 +11,5 @@ Date: 23 December 2026. Perspective: a water utility manager and a handling edit
 | These tests reuse data | Major | Protocol 4, the Methods and the audit say that they are weaker than the earlier tests |
 
 Risks that no experiment can remove: the editor's judgement of novelty and scope, the reviewers chosen, the journal's speed, and doubts about extensive use of AI.
+
+Note: the table called Table 2 here became Table 3 when the comparison with the federal trigger levels was added (review 16).
