@@ -47,7 +47,7 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the th
 - External stages x1 to x4: run in a second fresh clone on 23 December 2026 from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. Supplementary Tables 9 to 11 were rearranged afterwards from the same result files.
 - The California point table was rebuilt from the state's raw files and matched. The five-state table can be rebuilt only after exporting the file by hand from EPA's website.
 - Stages x5 and x6: run in a third fresh clone on 23 December 2026 together with x1 to x4, all from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. The French table was built once from the raw files, whose checksums the script prints; it has not been rebuilt on another day, and the ministry replaces the current year's file every month.
-- Stage x7: {{REPRO}}
+- Stage x7: run in a fourth fresh clone on 23 December 2026 with x5 and x6; every result file, table and PNG figure matched exactly.
 - 20 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
 - Not tested: a new installation from `requirements.txt` on another computer.
 
