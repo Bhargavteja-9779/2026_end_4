@@ -104,10 +104,11 @@ def estimate(W, dup, cfg, out):
         o['X3'] = {'same_day': dict(pairs=len(pr), identical=int((pr.d == 0).sum()), wells=int(pr.ps.nunique()), sd_log=sd(pr.d), sd_log_excluding_identical=sd(nz.d), median_abs_pct=float(100*np.median(np.exp(np.abs(nz.d))-1)))}; L = []
         for (pw, ps), z in w[w.ps.isin(hi)&(w[a] > 0)].groupby(['PWSID','ps']):
             if len(z) < 2: continue
-            v, t = np.log(z[a].values), z.date.values.astype('datetime64[D]').astype(int); i, j = np.triu_indices(len(v), 1); L.append(pd.DataFrame({'pw': pw, 'ps': ps, 'lag': np.abs(t[j]-t[i]), 's': (v[j]-v[i])**2/2}))
+            v, t = np.log(z[a].values), z.date.values.astype('datetime64[D]').astype(int); i, j = np.triu_indices(len(v), 1); L.append(pd.DataFrame({'pw': pw, 'ps': ps, 'lag': np.abs(t[j]-t[i]), 's': (v[j]-v[i])**2/2, 'same': (z.lab.values[i] == z.lab.values[j])&(z.lab.values[i] > 0)}))
         L = pd.concat(L); L['bin'] = pd.cut(L.lag, [0, 45, 135, 270, 450, 900, 1500, 4000]); c = L.groupby(['bin','pw','ps'], observed=True).s.mean().reset_index()
         def bs(z): e = np.array(list(stats.boot_weights(z.pw.values, min(B, 1000)))); return stats.ci(np.sqrt(e@z.s.values/e.sum(1)))
         o['X3']['by_lag'] = [dict(lag=[int(b.left), int(b.right)], wells=len(z), sd_log=float(np.sqrt(z.s.mean())), ci=bs(z)) for b, z in c.groupby('bin', observed=True)]
+        c = L[L.same].groupby(['bin','pw','ps'], observed=True).s.mean().reset_index(); o['X3']['by_lag_same_lab'] = [dict(lag=[int(b.left), int(b.right)], wells=len(z), sd_log=float(np.sqrt(z.s.mean())), ci=bs(z)) for b, z in c.groupby('bin', observed=True)]; o['X3']['share_pairs_same_lab'] = float(L.same.mean())
         # X4: decisions from the last k of the first four sampled quarters against the mean of the next four
         n = q.groupby('ps').size(); z = q[q.ps.isin(n[n >= 8].index)]; V = z[z.k < 8].pivot(index='ps', columns='k', values=a); pu = z.drop_duplicates('ps').set_index('ps').PWSID.reindex(V.index).values; V = V.values; T = V[:, 4:].mean(1) >= AT; E = np.array(list(stats.boot_weights(pu, B))); o['X4'] = dict(n=len(V), systems=int(len(set(pu))), pos=int(T.sum()), by_k={})
         near = (V[:, 4:].mean(1) >= 2)&(V[:, 4:].mean(1) <= 8)
@@ -180,4 +181,6 @@ def population(t, h, cfg, out):
     z = pd.concat(R); both = z.groupby('PWSID').apply(lambda g: pd.Series({'later': g.D.any(), 'seen_mcl': (g.D&g.tg).any(), 'seen_any': (g.D&g.an).any()}), include_groups=False); pop = P[c].reindex(both.index)
     f = lambda i: dict(systems=int(i.sum()), people=float(pop[i].sum())); O = dict(matched=float(pop.notna().mean()), all=f(both.later|True), later=f(both.later), missed_mcl=f(both.later&~both.seen_mcl), missed_any=f(both.later&~both.seen_any))
     s = z.groupby(['State','ep']).agg(D=('D','max'), miss=('D', 'size')).reset_index()[['State','ep','D']]; k = z.assign(miss=z.D&~z.tg, ma=z.D&~z.an).groupby(['State','ep'])[['miss','ma']].max().reset_index(); s = s.merge(k); g = s.groupby('State').agg(n=('ep','size'), later=('D','sum'), missed=('miss','sum'), missed_any=('ma','sum')).reset_index(); g.to_csv(out/'x_states_map.csv', index=False)
+    e = z.groupby('ep').agg(PWSID=('PWSID','first'), D=('D','max'), tg=('tg','max'), an=('an','max')); q = e.an&~e.tg; f2 = q&e.D; w = np.array(list(stats.boot_weights(e.PWSID.values, cfg['boot'])))      # one visit serves both compounds
+    O['visits_either'] = dict(first_over=int(e.tg.sum()), extra=int(q.sum()), found=int(f2.sum()), per_found=float(q.sum()/f2.sum()), ci=stats.ci((w@q.values.astype(float))/np.maximum(w@f2.values.astype(float), 1e-9)), random_per_found=float((~e.tg).sum()/(~e.tg&e.D).sum()), lab_cost=309)
     (out/'x_population.json').write_text(json.dumps(O, indent=1))

@@ -1,6 +1,6 @@
 # Final audit
 
-Date: 22 December 2026. The audit and the ten reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
+Date: 23 December 2026 (replaces the audit of 22 December). The audit and the eleven reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
 
 ## 1. Claims and evidence
 
@@ -10,8 +10,13 @@ Date: 22 December 2026. The audit and the ten reviews were done by the same AI s
 | Surface water: 35% and 34% not confirmed; groundwater: 17% and 22% | `e13_source_water.json`, Supplementary Table 8 | Strong as description. Adjusted gap clear for PFOS only |
 | Co-occurring PFAS, siblings and location improve prediction over the index result | `e2_statistics.json`, `e3_ablation.json` | Strong |
 | The proposed CRE-informed boosting brings no gain | `e2_statistics.json` | Strong negative result |
-| Any-PFAS follow-up halves misses and beats equal random effort | `e11_matched_workload.json`, `e12_rule_checks.json` | Strong in size and in all subgroups, but **exploratory** |
-| Boosting misses about three points fewer at equal effort | `e11_matched_workload.json` | Moderate; exploratory |
+| Any-PFAS follow-up halves misses and beats equal random effort | `e11_matched_workload.json`, `e12_rule_checks.json` | Strong in size and in all subgroups, exploratory nationally, **confirmed** in California under a protocol fixed in advance |
+| The rule also beats random follow-up in 6,252 California wells and in five other states pooled | `x_confirmatory.json`, `x_states.json` | Strong in California; modest in size in the five states (2.3 and 1.1 points) and clear on its own only in Massachusetts |
+| The model's gain over the rule does not transfer | same files | Strong; intervals exclude gains above about one point in California |
+| Between-date change exceeds same-day variation by about three times | `x_estimates.json` | Strong for California wells near or above the limit; laboratory drift cannot be excluded |
+| Averaging more recent samples does not improve decisions in regularly monitored wells | `x_estimates.json`, `x_extra.json` | Moderate; the national data show a small gain, also reported |
+| Systems where all later exceedances were missed serve 9.2 million people | `x_population.json` | Descriptive; whole-system populations |
+| Boosting misses about three points fewer at equal effort | `e11_matched_workload.json` | Moderate nationally; **not confirmed** on independent data |
 | Miss rates can be set for new systems | `e4_risk_control.csv` | Strong on average, not for each system |
 | Control is close to target in a later period | `e6_temporal.csv` | Moderate; single splits range from 4 to 14% at a 10% target |
 | Control fails on average over unseen states | `e5_state_risk.csv` | Strong |
@@ -19,7 +24,7 @@ Date: 22 December 2026. The audit and the ten reviews were done by the same AI s
 
 ## 2. Citations
 
-- 42 references, all cited. 31 were built from Crossref records. The other 11 are official documents, registry deposits, preprints or proceedings without a Crossref record, entered by hand.
+- 60 references, all cited. 45 were built from Crossref records. The other 15 are official documents, registry deposits, preprints or proceedings without a Crossref record, entered by hand.
 - Confirmed in this audit: Federal Register 89, 32532-32757 (Federal Register API); Holm 1979, volume 6, pages 65-70 (OpenAlex); authors of the three 2026 deposits (DataCite).
 - Statements about the nearest studies were compared with abstracts or registry records. The statement about Hall et al. was checked in the full text.
 - Not checked against full text: the remaining background references.
@@ -27,7 +32,7 @@ Date: 22 December 2026. The audit and the ten reviews were done by the same AI s
 ## 3. Consistency
 
 - Results numbers in the manuscript are filled from result files when it is built; a test fails if a decimal result is typed by hand. Build checks enforce the wording of several claims (for example "above the target in 5 of 6 cases").
-- Automatic checks cover the abstract (149 words, limit 150), title length, number of references and figure citations.
+- Automatic checks cover the abstract (144 words, limit 150), title length, number of references and figure citations.
 - Every page of the manuscript, supplement and cover letter was viewed after rendering.
 
 ## 4. Reproducibility
@@ -43,13 +48,13 @@ Date: 22 December 2026. The audit and the ten reviews were done by the same AI s
 | # | Risk | Evidence | Severity | Mitigation | Fixed? |
 |---|---|---|---|---|---|
 | 1 | Scope: read as a US policy study | One country, one rule | High | General relevance stated in the letter and Discussion | Partly |
-| 2 | Novelty | Four 2026 works on the same data; one plans to ask how sure a flag is | High | All cited; claim narrowed; see `supplementary/literature_matrix.md` | Partly |
+| 2 | Novelty | Five 2026 works on the same data; one plans to ask how sure a flag is | Medium to high | All cited; claim narrowed; see `supplementary/literature_matrix.md` | Partly |
 | 3 | Technical contribution | The proposed model gave no gain | Medium | Contribution moved to the decision analysis | Reported, cannot be removed |
-| 4 | Data set | Reporting limit equals the MCL; 74% have one later sample | Medium | Stated; repeated on points with three later samples | Partly |
+| 4 | Data set | Reporting limit equals the MCL; 74% have one later sample | Low to medium | California data with a limit near 2 ng/L and many later samples | Mostly |
 | 5 | Baselines | Risk of weak comparison | Low | Random forest, boosting, two logistic models, random-effects model and three rules, with the same data and folds | Yes |
 | 6 | Statistics | Clustered data, several tests | Low | Cluster bootstrap, Holm correction, limits stated | Yes |
-| 7 | External validity | No independent data set | Medium | Left-out regions, states and later period | No |
-| 8 | Exploratory main message | The any-PFAS comparison came after the protocol | Medium | Labelled in Results, Methods and Discussion | Disclosed |
+| 7 | External validity | Six states tested, all in the US | Low | California under a fixed protocol; five other states | Yes, within the US |
+| 8 | Exploratory main message | The any-PFAS comparison came after the first protocol | Low | Confirmed under the second protocol | Yes |
 | 9 | Reproducibility | See section 4 | Low | Code, data, seeds, checksums, tests | Yes |
 | 10 | Writing and format | Journal limits | Low | Checked automatically | Yes |
 | 11 | Ethics and AI use | Very extensive use of a language model | Medium to high | Disclosed in Methods and the letter. The authors must verify the work and say so | Authors |

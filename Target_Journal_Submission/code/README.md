@@ -1,6 +1,6 @@
 # PFAS follow-up from first samples: code
 
-Reproduces every number, table and figure in "Repeat sampling and chemical co-occurrence guide PFAS compliance follow up in drinking water".
+Reproduces every number, table and figure in "Co-occurring PFAS flag drinking water exceedances that a first sample misses".
 
 ## Install
 
@@ -10,9 +10,11 @@ Python 3.13; CPU only (no GPU is needed or used).
 
 ## Data
 
-Compact tables built from EPA files are included in `data/processed/`, so nothing needs downloading. To rebuild them from the EPA source (about 22 MB):
+Compact tables built from EPA files are included in `data/processed/`, so nothing needs downloading. To rebuild them from the public sources:
 
-    python -m src.data
+    python -m src.data                       # UCMR 5 and UCMR 3 (about 22 MB)
+    python -m src.california                 # California results (several hundred MB unzipped, about 2 minutes)
+    python -m src.states <export.csv>        # other states: export "Drinking Water (State) Data" by hand from EPA PFAS Analytic Tools
 
 EPA replaces the UCMR 5 file from time to time. The script checks the SHA-256 of the release analysed (October 2026) and warns if yours differs; results may then change.
 UCMR data are US Government works.
@@ -25,7 +27,7 @@ UCMR data are US Government works.
     python run_all.py --mode full --stages e8,e11    # selected stages (e9 and e11 need e2 first)
     python ../manuscript/build.py            # needs pandoc and LibreOffice
 
-The full run takes about 20 minutes on 4 CPU cores. Settings, seeds and thresholds are in `config/default.json`.
+The full run takes about 23 minutes on 4 CPU cores. Settings, seeds and thresholds are in `config/default.json`.
 
 ## Layout
 
@@ -38,7 +40,9 @@ The full run takes about 20 minutes on 4 CPU cores. Settings, seeds and threshol
 | `src/risk.py` | conformal risk control |
 | `src/stats.py` | metrics, cluster bootstrap, Holm correction |
 | `src/figures.py` | figures and tables, read only from `results/` |
-| `experiments/suite.py` | experiments e1 to e13 |
+| `experiments/suite.py` | experiments e1 to e13 and external stages x1 to x4 |
+| `experiments/external.py` | external validation and the analyses of state data |
+| `src/california.py`, `src/states.py` | tables of state results |
 
 | Stage | Question | Output |
 |---|---|---|
@@ -55,5 +59,10 @@ The full run takes about 20 minutes on 4 CPU cores. Settings, seeds and threshol
 | e11 | matched workload (added after the protocol) | `e11_*` |
 | e12 | any-PFAS rule against random follow-up, subgroups (added after the protocol) | `e12_rule_checks.json` |
 | e13 | why surface water exceedances are confirmed less often (added after the protocol) | `e13_source_water.json` |
+| x1 | external tests in California (protocol 2) | `x_confirmatory.json`, `x_risk_transport.csv` |
+| x2 | variation, reporting limits, number of samples, decision bands (protocol 2) | `x_estimates.json` |
+| x3 | five other states | `x_states.json` |
+| x4 | additional analyses: contributions, trigger in wells, population, visits (added later) | `x_extra.json`, `x_population.json`, `x_states_map.csv` |
 
+The protocol for the external part, committed before any California result was tabulated, is `../supplementary/PROTOCOL_2_external.md`.
 The protocol, committed before any model was fitted, is `../supplementary/PROTOCOL.md`.

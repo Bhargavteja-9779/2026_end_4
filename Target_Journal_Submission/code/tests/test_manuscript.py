@@ -9,7 +9,7 @@ def test_no_typed_results():
 def test_limits():
     a = re.search(r'# Abstract\n\n(.*?)\n\n#', T, re.S).group(1); assert len(a.split()) <= 150; assert len(re.search(r'# (.*?) \{', T).group(1).split()) <= 15; assert len(re.findall(r'^\d+\\\. ', T, re.M)) <= 60
 def test_figures_cited():
-    for i in range(1, 6): assert f'(Fig. {i}' in T or f', Fig. {i}' in T or f'Fig. {i}' in T.split('**Fig. ')[0] or T.count(f'Fig. {i}') >= 2
+    for i in range(1, 9): assert f'(Fig. {i}' in T or f', Fig. {i}' in T or f'Fig. {i}' in T.split('**Fig. ')[0] or T.count(f'Fig. {i}') >= 2
     assert 'Table 1' in T
 def test_headline_values():
     v = json.loads((M/'values.json').read_text()); e = json.loads((M.parent/'results/e1_summary.json').read_text())

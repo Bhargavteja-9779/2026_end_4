@@ -1,6 +1,6 @@
 # Literature matrix and novelty map
 
-Compiled on 22 December 2026. "Basis" says what was read. Searches covered Crossref, OpenAlex, DataCite, OSF and the web. No patent search was made, and work that is not indexed could have been missed.
+Compiled on 22 December 2026, extended on 23 December 2026. "Basis" says what was read. Searches covered Crossref, OpenAlex, DataCite, OSF and the web. No patent search was made, and work that is not indexed could have been missed.
 
 | Work | Data | What it does | Relation to this study | Basis |
 |---|---|---|---|---|
@@ -17,13 +17,19 @@ Compiled on 22 December 2026. "Basis" says what was read. Searches covered Cross
 | Ghassemi & Hajizadegan 2026, Zenodo | UCMR 5 and SDWIS | Eligibility for triennial monitoring under censoring | **Close.** Same data, different decision | Registry record |
 | Mashhout 2026, Zenodo | UCMR 3 and UCMR 5 | Sampling frequency, detection retention, site-level disagreement between designs | **Closest.** Describes designs; the record mentions no held-out prediction or risk control | Registry record |
 | Jogiya 2026, OSF plan | UCMR 5, SDWIS, seven states | Question 6: how sure a flag is with 2 or 4 samples | **Close.** Planned; no results seen | Registry record |
+| Singer, Sankary & Pagilla 2026, Environ. Monit. Assess. | UCMR 5 and earlier rounds, 10,777 systems | Counts exceedances and people served; says many exceedances stay undetected because sampling is infrequent | **Close.** States the problem; no repeat-sample test, follow-up rule or external data | Abstract |
+| Gao et al. 2026, Water | California public supply wells | Occurrence model with spatial and temporal validation, aware of reporting limits | Same wells, different question (where PFAS occur) | Title and record |
+| Smalling et al. 2023; Bradley et al. 2025 | US tap water; one island community | Report limited variation over time at the few sites revisited | Contrary evidence, cited and discussed | Abstract |
+| Steele et al. 2018, Toxics | Two military sites | Wide monthly scatter in groundwater | Supports the variation result | Abstract |
 
 ## What is claimed as new, and what is not
 
 | Element | Claimed as new? |
 |---|---|
 | Held-out test of whether the first sample predicts the later-sample decision, nationally | Yes, "to our knowledge" |
-| Any-PFAS follow-up rule measured against equal random effort | Yes, as an exploratory result |
+| Any-PFAS follow-up rule measured against equal random effort, then confirmed on independent data | Yes; exploratory nationally, confirmatory in California |
+| Evidence that a model gain over a simple rule does not transfer | Yes, for this decision |
+| Split between same-day and between-date variation at the scale of the limit | Yes, "to our knowledge"; wide scatter over time was already reported (Steele et al. 2018) |
 | Conformal risk control applied to follow-up, checked in unseen states and later periods | Yes, as an application; the method is not ours |
 | Size of the sampling-frequency effect on the proposed 12 ng/L trigger | Yes; its direction follows from the definition |
 | Regression to the mean, PFAS co-occurrence, censored random effects, boosting | No |

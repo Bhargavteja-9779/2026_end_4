@@ -15,5 +15,17 @@
  "missed_any": {
   "systems": 122,
   "people": 3409193.0
+ },
+ "visits_either": {
+  "first_over": 2274,
+  "extra": 2546,
+  "found": 182,
+  "per_found": 13.989010989010989,
+  "ci": [
+   12.155492669533235,
+   16.351250801110872
+  ],
+  "random_per_found": 57.54830917874396,
+  "lab_cost": 309
  }
 }

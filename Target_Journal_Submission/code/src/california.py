@@ -25,7 +25,8 @@ def build(raw=RAW, out=PROC):
     t['v'] = pd.to_numeric(t.Result, errors='coerce'); t.loc[nd, 'v'] = 0.; t['rl'] = pd.to_numeric(t['Reporting Level'], errors='coerce').replace(0, np.nan); t = t[t.v.notna()&(t.v >= 0)]
     t = t[~(t.a.isin(['PFOS','PFOA'])&nd.reindex(t.index)&(t.rl > 4))] if not t.index.has_duplicates else t.reset_index(drop=True).pipe(lambda q: q[~(q.a.isin(['PFOS','PFOA'])&(q['Less Than Reporting Level'] == 'Y')&(q.rl > 4))])
     k = ['PS Code','date']; dup = t[t.a.isin(['PFOS','PFOA'])]; dup = dup[dup.duplicated(k+['a'], keep=False)][k+['a','v','rl','Lab Name','Facility Type']]
-    m = t.groupby(k).agg(PWSID=('Water System Number','first'), cls=('Federal Water System Classification','first'), pop=('Population Served','first'), name=('Sampling Point Name','first'), typ=('Facility Type','first'))
+    m = t.groupby(k).agg(PWSID=('Water System Number','first'), cls=('Federal Water System Classification','first'), pop=('Population Served','first'), name=('Sampling Point Name','first'), typ=('Facility Type','first'), lab=('Lab Name', lambda z: z.iloc[0] if z.nunique() == 1 else ''))
+    m['lab'] = m.lab.fillna('').map({v: i for i, v in enumerate(sorted(set(m.lab.fillna(''))-{''}), 1)}).fillna(0).astype(int)      # laboratory code, 0 when unknown or mixed
     w = t.pivot_table(index=k, columns='a', values='v', aggfunc='mean').reindex(columns=PFAS); w = m.join(w.round(4)).reset_index().rename(columns={'PS Code': 'ps'}); w['process'] = w.name.fillna('').str.upper().str.contains(PROCESS).astype(int)
     w.to_csv(out/'california_points.csv.gz', index=False); dup.rename(columns={'PS Code': 'ps','Lab Name': 'lab','Facility Type': 'typ'}).to_csv(out/'california_duplicates.csv.gz', index=False); return w, dup
 def load(out=PROC):
