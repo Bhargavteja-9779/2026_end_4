@@ -205,3 +205,12 @@ def e13(S, cfg, out):
         O[a] = r
     wj(O, out, 'e13_source_water.json')
 STAGES['e13'] = e13
+
+def _ext():
+    from src import california, states; from experiments import external as X
+    w, d = california.load(); return X, X.frames(w), d, states.load(), data.load()
+def x1(S, cfg, out): X, W, d, s, (t, h) = _ext(); X.confirm(W, t, h, cfg, out)          # tests C1 to C4, California
+def x2(S, cfg, out): X, W, d, s, (t, h) = _ext(); X.estimate(W, d, cfg, out)             # estimates X1 to X5, California
+def x3(S, cfg, out): X, W, d, s, (t, h) = _ext(); X.states(s, t, h, cfg, out)            # five other states
+def x4(S, cfg, out): X, W, d, s, (t, h) = _ext(); X.extra(W, s, t, h, cfg, out); X.population(t, h, cfg, out)
+STAGES.update(x1=x1, x2=x2, x3=x3, x4=x4)

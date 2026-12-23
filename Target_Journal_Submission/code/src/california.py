@@ -1,0 +1,34 @@
+"""California drinking-water PFAS results (State Water Board, Division of Drinking Water): compact point-by-date table."""
+import hashlib, io, re, urllib.request, zipfile
+import numpy as np, pandas as pd
+from .data import RAW, PROC, PFAS
+BASE = 'https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/documents/edtlibrary/'
+SHA = {'SDWIS3': 'a7ef7913fa70d12bfd0559dccd6f144d64df63b8e0e601abaf9c381b6e6b748a', 'SDWIS4': '14a2f83751fa771fd4577a7d1a3964a52c7d392618a4ca66151f910225db2378', 'SDWIS5': '3fc0b16c8e06b46a314d5b4a429b23208c61629fbf9afcf81e61703ef9d12a1c'}
+NAME = {'PERFLUOROCTANE SULFONIC ACID (PFOS)': 'PFOS', 'PERFLUOROCTANOIC ACID (PFOA)': 'PFOA', 'PERFLUOROHEXANE SULFONIC ACID (PFHxS)': 'PFHxS', 'PERFLUOROBUTANE SULFONIC ACID (PFBS)': 'PFBS', 'PERFLUOROHEXANOIC ACID (PFHXA)': 'PFHxA', 'PERFLUOROPENTANOIC ACID (PFPEA)': 'PFPeA', 'PERFLUOROBUTANOIC ACID (PFBA)': 'PFBA', 'PERFLUOROHEPTANOIC ACID (PFHPA)': 'PFHpA', 'PERFLUORONONANOIC ACID (PFNA)': 'PFNA', 'PERFLUOROOCTANE SULFONIC ACID 6:2 FTS': '6:2 FTS', 'HFPO-DA': 'HFPO-DA', 'PERFLUOROPENTANESULFONIC ACID (PFPES)': 'PFPeS', 'PERFLUORODECANOIC ACID (PFDA)': 'PFDA'}
+MRL = {'PFOS': 4, 'PFOA': 4, 'PFHxS': 3, 'PFBS': 3, 'PFHxA': 3, 'PFPeA': 3, 'PFBA': 5, 'PFHpA': 3, 'PFNA': 4, '6:2 FTS': 5, 'HFPO-DA': 5, 'PFPeS': 4, 'PFDA': 3}      # UCMR 5 minimum reporting levels, ng/L
+PROCESS = r'EFF|INF|VESSEL|LEAD|\bLAG\b|GAC|\bIX|MIDP|PORT|TRAIN|COMB|TREAT|TRT|BLEND|\bRO\b|\bPRE\b|\bPOST\b|\bBED\b|%|PFAS|AFTER|TANK|PLANT'
+USE = ['Water System Number','Federal Water System Classification','Population Served','PS Code','Sampling Point Name','Facility Type','Sample Date','Lab Name','Analyte Name','Units of Measure','Less Than Reporting Level','Reporting Level','Result']
+
+def _lines(z):
+    keep = tuple(k.encode() for k in NAME); f = z.open(z.namelist()[0]); yield next(f)
+    for l in f:
+        if any(k in l for k in keep): yield l
+def build(raw=RAW, out=PROC):
+    raw.mkdir(parents=True, exist_ok=True); D = []
+    for n, sha in SHA.items():
+        p = raw/f'{n}.zip'
+        if not p.exists(): urllib.request.urlretrieve(BASE+n+'.zip', p)
+        if hashlib.sha256(p.read_bytes()).hexdigest() != sha: print(f'WARNING {n}: checksum differs from the analysed release; the State updates this file')
+        D.append(pd.read_csv(io.BytesIO(b''.join(_lines(zipfile.ZipFile(p)))), sep='\t', dtype=str, quoting=3, encoding='latin1', usecols=USE))
+    t = pd.concat(D); t = t.apply(lambda s: s.str.strip()); t = t[t['Analyte Name'].isin(NAME)]; t = t[t['Units of Measure'].str.upper().isin(['NG/L'])]
+    t['a'] = t['Analyte Name'].map(NAME); t['date'] = pd.to_datetime(t['Sample Date'], format='%m-%d-%Y'); nd = t['Less Than Reporting Level'] == 'Y'
+    t['v'] = pd.to_numeric(t.Result, errors='coerce'); t.loc[nd, 'v'] = 0.; t['rl'] = pd.to_numeric(t['Reporting Level'], errors='coerce').replace(0, np.nan); t = t[t.v.notna()&(t.v >= 0)]
+    t = t[~(t.a.isin(['PFOS','PFOA'])&nd.reindex(t.index)&(t.rl > 4))] if not t.index.has_duplicates else t.reset_index(drop=True).pipe(lambda q: q[~(q.a.isin(['PFOS','PFOA'])&(q['Less Than Reporting Level'] == 'Y')&(q.rl > 4))])
+    k = ['PS Code','date']; dup = t[t.a.isin(['PFOS','PFOA'])]; dup = dup[dup.duplicated(k+['a'], keep=False)][k+['a','v','rl','Lab Name','Facility Type']]
+    m = t.groupby(k).agg(PWSID=('Water System Number','first'), cls=('Federal Water System Classification','first'), pop=('Population Served','first'), name=('Sampling Point Name','first'), typ=('Facility Type','first'))
+    w = t.pivot_table(index=k, columns='a', values='v', aggfunc='mean').reindex(columns=PFAS); w = m.join(w.round(4)).reset_index().rename(columns={'PS Code': 'ps'}); w['process'] = w.name.fillna('').str.upper().str.contains(PROCESS).astype(int)
+    w.to_csv(out/'california_points.csv.gz', index=False); dup.rename(columns={'PS Code': 'ps','Lab Name': 'lab','Facility Type': 'typ'}).to_csv(out/'california_duplicates.csv.gz', index=False); return w, dup
+def load(out=PROC):
+    if not (out/'california_points.csv.gz').exists(): build()
+    return pd.read_csv(out/'california_points.csv.gz', parse_dates=['date'], dtype={'PWSID': str, 'ps': str}), pd.read_csv(out/'california_duplicates.csv.gz', parse_dates=['date'])
+if __name__ == '__main__': w, d = build(); print(w.shape, d.shape, w.typ.value_counts().head(4).to_dict(), 'wells kept', w[(w.typ == 'WL')&(w.process == 0)].ps.nunique())
