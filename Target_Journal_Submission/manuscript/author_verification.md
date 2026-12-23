@@ -1,0 +1,41 @@
+# Verification record for the authors
+
+Fill in this record while you check the paper. It gives you what you need to write an honest AI-use statement. Nothing here has been filled in or confirmed for you. Change anything you do not agree with.
+
+## A. Numbers (run the command, compare with the paper)
+
+| # | Statement in the paper | How to check | Expected | Agrees? | Name, date |
+|---|---|---|---|---|---|
+| 1 | 22% and 25% of first exceedances not confirmed | `python code/independent_check_us.py` | 22.3% and 24.9% | | |
+| 2 | First sample misses 20% and 22% of later exceedances | same | 19.8% and 21.7% | | |
+| 3 | Any-PFAS rule misses 10% and 9% | same | 9.8% and 8.9% | | |
+| 4 | California: rule 6.0% and 4.6%, random 8.5% and 10.6% | `python code/independent_check_states.py` | same values | | |
+| 5 | France: rule 13.1% and 8.2%, random 22.0% and 14.3% | `python code/independent_check_france.py` | same values | | |
+| 6 | Changes in PFAS follow changes in nitrate (0.29 and 0.27) | `python code/independent_check_states.py` | 0.290 and 0.270 | | |
+
+## B. Judgements (these need your expertise)
+
+| # | Question | Where | Your view | Name, date |
+|---|---|---|---|---|
+| 7 | Is the mean of later samples a fair stand-in for the compliance decision? | Methods, index sample and outcomes | | |
+| 8 | Is random follow-up the right comparison for the rule? | Results, "A simple follow-up rule" | | |
+| 9 | Is a shift in the water drawn by the well the best explanation, and is the wording cautious enough? | Discussion, second paragraph | | |
+| 10 | Would a utility act on Table 2 as intended? | Table 2 | | |
+| 11 | Is the reading of EPA's 12 ng/L proposal correct? | Discussion, trigger paragraph; reference 34 | | |
+| 12 | Are the five states and France described fairly? | Results, "The rule holds"; Discussion, limits | | |
+
+## C. Sources (open and read the passage)
+
+| # | Reference | Claim to confirm | Agrees? | Name, date |
+|---|---|---|---|---|
+| 13 | 1, 11, 12, 13, 14 | How PFAS results vary over time | | |
+| 14 | 26 to 30 | What other work on UCMR 5 has and has not done; this carries the novelty claim | | |
+| 15 | 31, 32 | The two figures of 18% | | |
+| 16 | 34 | Date and content of the EPA proposal | | |
+| 17 | 43 | Pumping and water mixing in Modesto and Albuquerque | | |
+
+## D. Changes made by the authors
+
+| Date | Name | What was changed and why |
+|---|---|---|
+| | | |

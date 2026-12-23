@@ -70,6 +70,6 @@ The full run takes about 23 minutes on 4 CPU cores. Settings, seeds and threshol
 | x7 | table for use by hand, local calibration, nitrate as a prompt (protocol 4) | `x_practice.json` |
 
 Protocols, each committed before the results concerned were tabulated: `../supplementary/PROTOCOL_2_external.md` (California) , `../supplementary/PROTOCOL_3_france_and_mechanism.md` and `../supplementary/PROTOCOL_4_use_in_practice.md` (written after those outcomes had been used for other tests).
-Independent recalculation from the raw files, without project code: `python independent_check_us.py` and `python independent_check_france.py` (about one minute each; the raw files must have been downloaded).
+Independent recalculation from the raw files, without project code: `python independent_check_us.py`, `python independent_check_france.py` and `python independent_check_states.py [EPA export]` (about one minute each; the raw files must have been downloaded).
 
 The protocol, committed before any model was fitted, is `../supplementary/PROTOCOL.md`.

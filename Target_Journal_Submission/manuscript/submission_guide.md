@@ -10,9 +10,12 @@
 6. The AI-use sentence. Do the checks first, then adapt this text to what you did:
    "[Initials] reviewed the analysis code and reran [which parts], compared the reported numbers with the result files, read the cited sources for [which statements], and edited the text. All authors take full responsibility for the content."
 
+## Human review is a condition, not a courtesy
+
+The publisher's AI policy (nature.com/nature-portfolio/editorial-policies/ai, read 23 December 2026) permits AI help with design, analysis and drafting only "with human oversight, verification, and transparency through disclosure". It does not permit work in which author responsibility "has been delegated to AI", even if this is disclosed. As delivered, no person has checked this paper. **Do not submit it until at least one author has worked through `author_verification.md`, changed what they disagree with, and can answer reviewers from their own understanding.** Every author listed must have made a real contribution.
+
 ## Checks that take little time and matter most
 
-- Run `python code/independent_check_us.py` and compare with the first paragraph of the Results.
 - Open five references that carry an argument: 11 to 14 (variation over time) and the 2026 works on the same data.
 - Look for new papers on repeat sampling in UCMR 5 on the day you submit.
 - Check whether EPA has finalised its proposal of May 2026.

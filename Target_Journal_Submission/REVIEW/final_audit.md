@@ -1,6 +1,6 @@
 # Final audit
 
-Date: 23 December 2026 (replaces the audit of 22 December). The audit and the fourteen reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
+Date: 23 December 2026 (replaces the audit of 22 December). The audit and the fifteen reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
 
 ## 1. Claims and evidence
 
@@ -48,7 +48,7 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the fo
 - The California point table was rebuilt from the state's raw files and matched. The five-state table can be rebuilt only after exporting the file by hand from EPA's website.
 - Stages x5 and x6: run in a third fresh clone on 23 December 2026 together with x1 to x4, all from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. The French table was built once from the raw files, whose checksums the script prints; it has not been rebuilt on another day, and the ministry replaces the current year's file every month.
 - Stage x7: run in a fourth fresh clone on 23 December 2026 with x5 and x6; every result file, table and PNG figure matched exactly.
-- 21 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
+- 22 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
 - Not tested: a new installation from `requirements.txt` on another computer.
 
 ## 4a. Error found and corrected
@@ -56,6 +56,10 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the fo
 `code/independent_check_us.py` and `code/independent_check_france.py` recalculate the main counts from the raw files with the standard library only. France agreed. The United States did not: in 150 sampling events some PFAS had been collected on another date, 37 to 1,084 days apart, and the table gave the whole event its earliest date, so some later results entered the first sample. This contradicted the statement in the paper that only information available at the first sample was used. One facility with the identifier "NA" had also been dropped. After correction both calculations agree exactly (PFOS 26,098 points, 1,678 first and 1,625 later exceedances; PFOA 26,095, 1,596 and 1,532).
 
 Effect: 105 of 342 numbers in the text changed, nearly all in the last digit. Two findings changed: the proposed model is now slightly worse than plain boosting for PFOS, and the gain from a second sample is no longer clear for PFOA. All confirmatory tests in California and France kept their outcome. The leakage test had compared rows instead of dates and could not see the error; it now compares dates.
+
+## 4b. Second round of independent checks
+
+`code/independent_check_states.py` recalculates California, the five states and the nitrate test from the original files. All values agree exactly with the paper. A stage x8 was added after the fresh-clone run: it only describes the data sets and gives the intervals in Fig. 1b.
 
 ## 5. Rejection risk
 
@@ -71,14 +75,14 @@ Effect: 105 of 342 numbers in the text changed, nearly all in the last digit. Tw
 | 8 | Exploratory main message | The any-PFAS comparison came after the first protocol | Low | Confirmed under the second (California) and third (France) protocols | Yes |
 | 9 | Reproducibility | See section 4 | Low | Code, data, seeds, checksums, tests | Yes |
 | 10 | Writing and format | Journal limits | Low | Checked automatically | Yes |
-| 11 | Ethics and AI use | Very extensive use of a language model | Medium to high | Disclosed in Methods and the letter. The authors must verify the work and say so | Authors |
+| 11 | Ethics and AI use | The publisher permits AI help with design, analysis and drafting only under human oversight; work whose responsibility "has been delegated to AI" is not permitted, even if disclosed. No person has checked this work yet | **High until done** | Disclosed in Methods and the letter; `manuscript/author_verification.md` lists what to check | **No, authors only** |
 | 12 | Regulation changes | EPA proposals of May 2026 were still proposals in the Federal Register on 22 December 2026 | Medium | Check again on the day of submission | Authors |
 | 13 | Time to acceptance | Publisher median 74 days (2025), above the 72-day limit; 65 days measured for 2026; 88 days for machine-learning titles | Medium | None possible; no measured journal had a median within 72 days | **No** |
 
 ## 6. For the authors before submitting
 
 1. Fill in names, affiliations, corresponding author, funding, contributions and competing interests.
-2. Check the code, results, references and text, then complete the bracketed sentence on language-model use.
+2. Work through `manuscript/author_verification.md`, change what you disagree with, then complete the bracketed sentence on language-model use. The publisher's policy requires this.
 3. Archive the repository (for example on Zenodo) and add the URL and DOI.
 4. The charge is US$4,090 / £2,990 / €3,290 plus tax; ask for any waiver when submitting. The journal is Q1 in SCImago; confirm JCR if your institution needs it. See `manuscript/submission_guide.md`.
 5. Complete the reporting summary and editorial policy checklist when asked.
@@ -87,6 +91,6 @@ Effect: 105 of 342 numbers in the text changed, nearly all in the last digit. Tw
 
 ## 7. Determination
 
-**READY FOR SUBMISSION**, once the authors complete items 1 to 4 of section 6. No further experiment is needed to support the claims as they are worded.
+**READY FOR SUBMISSION only after the authors complete items 1 to 4 of section 6.** Item 2 is a condition set by the publisher: submitted without human review, the paper would breach its AI policy. No further experiment is needed to support the claims as they are worded.
 
 This is not a prediction of acceptance. Rejection remains possible, most likely on novelty (risk 2) or scope (risk 1), and the 72-day limit is not met by the publisher's 2025 median (risk 13).

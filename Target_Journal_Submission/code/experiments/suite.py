@@ -219,3 +219,4 @@ def x6(S, cfg, out): from src import california; from src.data import PROC; from
 STAGES.update(x5=x5, x6=x6)
 def x7(S, cfg, out): from src import france as F; from src.data import PROC; from experiments.practice import practice; X, W, d, s, (t, h) = _ext(); practice(W['wells'], F.load(), pd.read_csv(PROC/'california_chemistry.csv.gz', parse_dates=['date']), t, h, cfg, out)      # protocol 4
 STAGES.update(x7=x7)
+from experiments.describe import x8; STAGES.update(x8=x8)

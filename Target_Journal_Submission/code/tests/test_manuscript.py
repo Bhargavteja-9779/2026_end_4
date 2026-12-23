@@ -1,6 +1,8 @@
 """Consistency of the manuscript with results and journal limits."""
 import json, re
+import pandas as pd
 from pathlib import Path
+R = Path(__file__).resolve().parents[2]
 M = Path(__file__).resolve().parents[2]/'manuscript'; T = (M/'Final_Manuscript_text.md').read_text()
 def test_no_unfilled_values(): assert '{{' not in T and 'nan' not in T.lower().split()
 def test_no_typed_results():
@@ -14,3 +16,9 @@ def test_figures_cited():
 def test_headline_values():
     v = json.loads((M/'values.json').read_text()); e = json.loads((M.parent/'results/e1_summary.json').read_text())
     for a in ('PFOS', 'PFOA'): assert v[f'unc_{a}'] == f"{100*e[a]['unconfirmed']:.0f}" and v[f'mis_{a}'] == f"{100*e[a]['missed']:.0f}"
+
+
+def test_every_planned_test_is_listed():
+    t = pd.read_csv(R/'tables/Table_S18.csv'); assert len(t) == 24 and t['Adjusted P'].between(0, 1).all()
+    x = json.loads((R/'results/x_confirmatory.json').read_text()); q = t[(t.Data == 'California')&t.Comparison.str.startswith('Any-PFAS')].set_index('Compound')['Adjusted P']
+    assert all(abs(q[a]-x[a]['wells']['C1']['p_holm']) < 6e-4 for a in ('PFOS','PFOA')) and '## Statistics and reproducibility' in (R/'manuscript/Final_Manuscript_text.md').read_text()

@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 R = Path(__file__).resolve().parents[2]; RES, FIG, TAB = R/'results', R/'figures', R/'tables'
-C = {'PFOS': '#257de0', 'PFOA': '#f47230'}; MC = {'gbm': '#257de0', 'logit_full': '#f47230', 'logit_index': '#00b894'}; INK, MUT = '#191919', '#666666'
+NM = {'gbm': 'gradient boosting', 'rf': 'random forest'}; C = {'PFOS': '#257de0', 'PFOA': '#f47230'}; MC = {'gbm': '#257de0', 'logit_full': '#f47230', 'logit_index': '#00b894'}; INK, MUT = '#191919', '#666666'
 N = {'index_over_mcl': 'Index result > 4 ng/L', 'target_detect': 'Target detected', 'any_pfas': 'Any PFAS detected', 'any_pfas_or_sibling': 'Any PFAS, or detecting sibling', 'logit_index': 'Logistic, index result only', 'logit_full': 'Logistic, all predictors', 'rf': 'Random forest', 'gbm': 'Gradient boosting', 'cre': 'Censored random effects (CRE)', 'cre_gb': 'CRE-informed boosting'}
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 7.5, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.edgecolor': '#bbbbbb', 'axes.labelcolor': INK, 'text.color': INK, 'xtick.color': MUT, 'ytick.color': INK, 'axes.titlesize': 8, 'axes.titleweight': 'bold', 'axes.titlelocation': 'left', 'legend.frameon': False, 'savefig.dpi': 400, 'savefig.bbox': 'tight', 'pdf.fonttype': 42})
 J = lambda f: json.loads((RES/f).read_text())
@@ -17,11 +17,10 @@ def fig1():
     box(.1, 3.9, 3., 1.6, f"UCMR 5 entry points\nwith repeat samples\n(n = {s['eps']:,})"); box(3.7, 3.9, 2.7, 1.6, 'Index sample\n(first in time)'); box(7., 3.9, 2.9, 1.6, 'Later sample(s)\n≥ 30 days after')
     box(3.7, 1.9, 2.7, 1.3, 'Predictors dated\non or before the\nindex sample'); box(3.7, .1, 2.7, 1.2, 'Clear or follow up', '#fdf1e9'); box(7., .1, 2.9, 1.2, 'Outcome: later mean\nexceeds 4.0 ng/L', '#fdf1e9')
     ar((3.15, 4.7), (3.65, 4.7)); ar((6.45, 4.7), (6.95, 4.7)); ar((5.05, 3.85), (5.05, 3.25)); ar((5.05, 1.85), (5.05, 1.35)); ar((8.45, 3.85), (8.45, 1.35)); a.annotate('', (6.95, .7), (6.45, .7), arrowprops=dict(arrowstyle='<|-|>', color=MUT, lw=.9)); a.text(.1, 1.0, 'Compared on\nheld-out systems,\nstates and dates', fontsize=6.6, color=MUT, va='center')
-    b = ax[1]; d = pd.read_csv(RES/'e1_disagreement.csv', keep_default_na=False); d = d[d.group == 'band']; L = ['ND','4.0','>4-6','>6-8','>8-12','>12']; x = np.arange(6)
-    for i, t in enumerate(C):
-        q = d[d.target == t].set_index('level').loc[L]; v = 100*q.later_over.astype(float)/q.n.astype(float); b.bar(x+(i-.5)*.36, v, .33, color=C[t], label=t)
-        for xi, vi in zip(x, v): b.text(xi+(i-.5)*.36, vi+1.5, f'{vi:.0f}', ha='center', fontsize=6, color=INK)
-    b.set_xticks(x, ['Not\ndetected','4.0','>4–6','>6–8','>8–12','>12']); b.set_xlabel('Index sample concentration (ng/L)'); b.set_ylabel('Later mean > 4.0 ng/L (%)'); b.set_ylim(0, 105); b.legend(loc='upper left'); b.set_title('b) Outcome by index result'); f.tight_layout(); save(f, 'Figure_1')
+    b = ax[1]; B = J('x_describe.json')['bands']; x = np.arange(6)
+    for i, t in enumerate(C): v = np.array([100*q['share'] for q in B[t]]); c = 100*np.array([q['ci'] for q in B[t]]).T; b.errorbar(x+(i-.5)*.3, v, yerr=np.abs(c-v), fmt='os'[i], color=C[t], ms=5, mec='white', mew=.7, lw=1.2, label=t)
+    b.grid(axis='y', color='#eeeeee')
+    b.set_xticks(x, ['Not\ndetected','4.0','>4–6','>6–8','>8–12','>12']); b.set_xlabel('Index sample concentration (ng/L)'); b.set_ylabel('Later mean > 4.0 ng/L (%)'); b.set_ylim(-4, 105); b.legend(loc='upper left'); b.set_title('b) Outcome by index result'); f.tight_layout(); save(f, 'Figure_1')
 def fig3():
     s = J('e2_statistics.json'); X = J('x_extra.json'); f = plt.figure(figsize=(7.2, 4.6)); g = f.add_gridspec(2, 2, height_ratios=[2.3, 1]); ax = [f.add_subplot(g[0, 0])]; ax.append(f.add_subplot(g[0, 1], sharey=ax[0])); o = ['any_pfas','index_over_mcl','target_detect','logit_index','cre','logit_full','cre_gb','gbm','rf']
     for a, t, l in zip(ax, C, 'ab'):
@@ -146,6 +145,21 @@ def practice_tables():
     pd.DataFrame(R, columns=['First result (ng/L)','Other PFAS','PFOS, US','PFOS, California','PFOS, France','PFOA, US','PFOA, California','PFOA, France']).to_csv(TAB/'Table_2.csv', index=False); N = {'california': 'California wells', 'france': 'France'}
     pd.DataFrame([[t, N[g], r['systems'], f"{100*r['target']:.0f}", f"{100*r['miss']:.1f}", f"{100*r['miss_range'][0]:.0f} to {100*r['miss_range'][1]:.0f}", f"{100*r['workload']:.0f}"] for t in C for g in N for r in O[t][g]['local']['results']], columns=['Compound','Data','Local systems','Target (%)','Mean miss rate (%)','5th to 95th percentile','Followed up (%)']).to_csv(TAB/'Table_S15.csv', index=False)
     pd.DataFrame([[t, N[g], e(O[t][g]['ap_table']), f"{O[t][g]['ap_index']:.3f}", f"{O[t][g]['ap_model']:.3f}", e(O[t][g]['T1']), f"{O[t][g]['T1']['p_holm']:.3f}", e(O[t][g]['minus_model']), e(O[t][g]['observed_expected'], 2)] for t in C for g in N], columns=['Compound','Data','AP, table','AP, index only','AP, model','Table minus index','P','Table minus model','Observed/expected']).to_csv(TAB/'Table_S16.csv', index=False)
+def test_tables():
+    D = J('x_describe.json'); N = {'national': 'United States, national', 'california': 'California wells', 'states': 'Five states', 'france': 'France'}; g = lambda v: f'{v:.1f}' if v < 100 else f'{v:,.0f}'
+    pd.DataFrame([[N[k], t, f"{q['points']:,}", f"{q['systems']:,}", f"{q['first_from'][:4]}–{q['first_to'][:4]}", f"{q['later_median']:.0f} ({q['later_min']}–{q['later_max']})", f"{100*q['detected']/q['points']:.1f}", f"{g(q['median'])} ({g(q['q1'])}–{g(q['q3'])})", g(q['max'])] for k in N for t in C for q in [D[k][t]]], columns=['Data','Compound','Points','Systems','First samples','Later dates, median (range)','Detected in first sample (%)','Detected results, median (interquartile range), ng/L','Maximum, ng/L']).to_csv(TAB/'Table_S17.csv', index=False)
+    R = []; pv = lambda p: f'{p:.4f}' if p < .001 else f'{p:.3f}'; e2, X, F, M, P = J('e2_statistics.json'), J('x_confirmatory.json'), J('x_france.json'), J('x_mechanism.json'), J('x_practice.json'); u = J('x_describe.json')['national']
+    def add(c, d, t, n, v, k=3, s=1): R.append([c, d, t, n, f"{s*v['est']:.{k}f} ({s*v['ci'][0]:.{k}f} to {s*v['ci'][1]:.{k}f})".replace('-', '−'), pv(v['p_holm'])])
+    for t in C: b = max((v['ap'], k) for k, v in e2[t+'|D'].items() if k != 'cre_gb')[1]; q = e2[t+'|D'][b]; add(f'CRE-informed boosting minus {NM[b]} (average precision)', 'National', t, f"{u[t]['points']:,} ({u[t]['systems']:,})", dict(est=q['diff'], ci=q['diff_ci'], p_holm=q['p_holm']), 4)
+    for d, o in (('California', {t: X[t]['wells'] for t in C}), ('France', {t: F[t]['censored'] for t in C})):
+        for c, l, k, s in (('C1', 'Any-PFAS rule minus random follow-up (points missed, %)', 1, 100), ('C2', 'Model minus index result (average precision)', 3, 1), ('C3', 'Model minus any-PFAS rule (points missed, %)', 1, 100)):
+            for t in C: add(l, d, t, f"{o[t]['n']:,} ({o[t]['systems']:,})", o[t][c], k, s)
+    for c in ('nitrate','conductivity'):
+        for t in C: q = M[t]['M1'][c]; add(f'Rank correlation of change in PFAS with change in {c}', 'California', t, f"{q['pairs']:,} pairs ({q['systems']})", q)
+    for d in ('california','france'):
+        for t in C: o = X[t]['wells'] if d == 'california' else F[t]['censored']; add('Table 2 minus index result (average precision)', d.capitalize(), t, f"{o['n']:,} ({o['systems']:,})", P[t][d]['T1'])
+    for t in C: q = P[t]['nitrate']; add('Reversed decisions, with minus without nitrate (average precision)', 'California', t, f"{q['pairs']:,} pairs ({q['systems']})", q['N1'])
+    pd.DataFrame(R, columns=['Comparison','Data','Compound','n (systems)','Estimate (95% CI)','Adjusted P']).to_csv(TAB/'Table_S18.csv', index=False)
 def figS():
     d = J('e3_ablation.json'); f, ax = plt.subplots(1, 2, figsize=(7.2, 3), sharey=True); o = [k for k in d['PFOS'] if k != 'full']
     for a, t, l in zip(ax, C, 'ab'):
@@ -188,5 +202,5 @@ def summaries():
     (RES/'metrics.json').write_text(json.dumps(m, indent=1)); (RES/'statistics.json').write_text(json.dumps({'method_comparison': J('e2_statistics.json'), 'ablation': J('e3_ablation.json'), 'matched_workload': J('e11_matched_workload.json'), 'random_follow_up': J('e12_rule_checks.json'), 'source_water': J('e13_source_water.json'), 'trigger': J('e8_trigger.json'), 'external_tests': J('x_confirmatory.json'), 'five_states': J('x_states.json'), 'external_estimates': J('x_estimates.json'), 'france': J('x_france.json'), 'mechanism': J('x_mechanism.json'), 'practice': J('x_practice.json')}, indent=1))
 def main():
     FIG.mkdir(exist_ok=True); TAB.mkdir(exist_ok=True)
-    for g in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, figS, ext_tables, mech_table, practice_tables, tables, table_s7, table_s8, summaries): g()
+    for g in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, figS, ext_tables, mech_table, practice_tables, test_tables, tables, table_s7, table_s8, summaries): g()
 if __name__ == '__main__': main()

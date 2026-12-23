@@ -277,7 +277,7 @@
  "d_n_PFOS": 183,
  "d_pos_PFOS": "9",
  "d_neg_PFOS": "7",
- "d_p_PFOS": "< 0.001",
+ "d_p_PFOS": "0.0005",
  "m_lo_PFOS": "20",
  "m_hi_PFOS": "45",
  "tr_PFOS": "27",
@@ -300,7 +300,7 @@
  "d_n_PFOA": 169,
  "d_pos_PFOA": "8",
  "d_neg_PFOA": "7",
- "d_p_PFOA": "< 0.001",
+ "d_p_PFOA": "0.0005",
  "m_lo_PFOA": "20",
  "m_hi_PFOA": "45",
  "tr_PFOA": "25",
@@ -340,5 +340,6 @@
  "l20w_PFOA": "31",
  "l80_PFOA": "9.5",
  "l80r_PFOA": "2 to 20",
- "l80w_PFOA": "17"
+ "l80w_PFOA": "17",
+ "min_sys": 38
 }
