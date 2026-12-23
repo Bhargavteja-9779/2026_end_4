@@ -25,8 +25,11 @@ def test_crc_controls_risk():
     assert .06 < np.mean(out) <= .105
 def test_no_future_information():
     t, h = data.load(); t = t[t.PWSID.isin(sorted(t.PWSID.unique())[:400])]; x, y, m = features.make(t, h, 'PFOS', CFG)
-    u = t.copy(); u['k'] = u[data.KEY].agg('|'.join, axis=1); d0 = u.sort_values(['k','date','SampleEventCode']).groupby('k').cumcount(); u.loc[d0[d0 > 0].index, data.PFAS+['lithium']] = 999.
+    u = t.copy(); u['k'] = u[data.KEY].agg('|'.join, axis=1); d0 = u.date.where(u.PFOS.notna()).groupby(u.k).transform('min'); c = data.PFAS+['lithium']; late = u.date > d0; u.loc[late, c] = u.loc[late, c].where(u.loc[late, c].isna(), 999.); assert late.sum() > 100      # by date, not by row
     x2, _, _ = features.make(u.drop(columns='k'), h, 'PFOS', CFG); pd.testing.assert_frame_equal(x, x2)
 def test_geo_rates_ignore_test_fold():
     t, h = data.load(); t = t[t.State.isin(['NJ','PA'])]; x, y, m = features.make(t, h, 'PFOS', CFG); tr = np.arange(0, len(x), 2); te = np.setdiff1d(np.arange(len(x)), tr)
     a = features.add_geo(x, m, tr); x2 = x.copy(); x2.iloc[te, x2.columns.get_loc('y1_det')] = 1; b = features.add_geo(x2, m, tr); assert np.allclose(a.state_rate, b.state_rate) and np.allclose(a.zip_rate, b.zip_rate)
+
+def test_results_of_another_date_do_not_enter_the_sample():
+    k = dict(PWSID='A', FacilityID='1', SamplePointID='1', SampleEventCode='SE1', Size='S', FacilityWaterType='GW', Region='1', State='MA'); d = pd.DataFrame([dict(k, Contaminant='PFOS', v=0., date=pd.Timestamp('2024-01-01')), dict(k, Contaminant='PFBS', v=9., date=pd.Timestamp('2024-06-01'))]); t = data.events(d).sort_values('date'); assert len(t) == 2 and np.isnan(t.PFBS.iloc[0]) and t.PFOS.iloc[0] == 0

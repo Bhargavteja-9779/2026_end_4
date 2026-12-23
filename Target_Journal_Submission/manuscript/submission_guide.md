@@ -1,0 +1,35 @@
+# Submission guide for the authors
+
+## Fill in (search the manuscript for square brackets)
+
+1. Names, affiliations, corresponding author, ORCID.
+2. Funding. If there was none: "This research received no specific funding."
+3. Contributions, by initials. List only what each person really did.
+4. Competing interests. Use "The authors declare no competing interests" only if it is true.
+5. Repository URL and DOI. Zenodo can archive a GitHub release and gives a DOI. Choose a licence for the code before the release.
+6. The AI-use sentence. Do the checks first, then adapt this text to what you did:
+   "[Initials] reviewed the analysis code and reran [which parts], compared the reported numbers with the result files, read the cited sources for [which statements], and edited the text. All authors take full responsibility for the content."
+
+## Checks that take little time and matter most
+
+- Run `python code/independent_check_us.py` and compare with the first paragraph of the Results.
+- Open five references that carry an argument: 11 to 14 (variation over time) and the 2026 works on the same data.
+- Look for new papers on repeat sampling in UCMR 5 on the day you submit.
+- Check whether EPA has finalised its proposal of May 2026.
+
+## Money
+
+The article charge is £2,990 / US$4,090 / €3,290 plus tax (publisher page, 23 December 2026). **A waiver or discount must be requested when you submit; it cannot be requested later.** Check whether your institution has an agreement with Springer Nature.
+
+## Questions reviewers are likely to ask
+
+| Question | Answer in the paper |
+|---|---|
+| What is new compared with other 2026 work on UCMR 5? | Introduction, second and third paragraphs; the test on later samples and on three other programmes |
+| Is this only regression to the mean? | Discussion, second paragraph; Fig. 7; Supplementary Table 14 |
+| Why does the machine learning model not help? | It ranks better but misses no fewer exceedances at equal workload; Fig. 6b |
+| Most points have one later sample. Is the outcome reliable? | Limits paragraph; points with three later samples give the same result (Supplementary Table 7) |
+| Were points with detections sampled again more often? | Yes outside the US; weighted analyses agree (Supplementary Table 9) |
+| Were the tests chosen after seeing the data? | Protocols 1 to 4 with their commits; section "Departures from the protocols" |
+
+Fast, complete answers are the part of the review time that you control.

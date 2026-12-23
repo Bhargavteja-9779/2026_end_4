@@ -19,21 +19,20 @@ def fetch(name, raw=RAW):
     return zipfile.ZipFile(p)
 
 def _read(z, member, **k):
-    return pd.read_csv(io.BytesIO(z.read(member)), sep='\t', encoding='latin1', dtype=str, **k)
+    return pd.read_csv(io.BytesIO(z.read(member)), sep='\t', encoding='latin1', dtype=str, keep_default_na=False, na_values=[''], **k)      # one facility is called 'NA'
 
+def events(d):
+    """One row per entry point and collection date; repeated results of one date are averaged. In 150 events some PFAS were collected on another date; they must not share a row, or later results would enter the index sample."""
+    idx = KEY+['date']; w = d.pivot_table(index=idx, columns='Contaminant', values='v', aggfunc='mean').round(6)
+    m = d[d.Contaminant.isin(PFAS)].groupby(idx).agg(SampleEventCode=('SampleEventCode','min'), Size=('Size','first'), water=('FacilityWaterType','first'), Region=('Region','first'), State=('State','first'))
+    return m.join(w, how='inner').reset_index()
 def build(raw=RAW, out=PROC):
     out.mkdir(parents=True, exist_ok=True); z = fetch('ucmr5', raw)
     use = KEY+['Size','FacilityWaterType','CollectionDate','Contaminant','AnalyticalResultValue','SampleEventCode','Region','State']
     d = _read(z, 'UCMR5_All.txt', usecols=use); d = d[d.Contaminant.isin(PFAS+['lithium'])].copy()
     d['v'] = pd.to_numeric(d.AnalyticalResultValue).fillna(0)*1000          # ng/L; non-detect = 0
     d['date'] = pd.to_datetime(d.CollectionDate, format='mixed')
-    idx = KEY+['SampleEventCode']
-    w = d.pivot_table(index=idx, columns='Contaminant', values='v', aggfunc='first')
-    seen = d.assign(o=1).pivot_table(index=idx, columns='Contaminant', values='o', aggfunc='size')
-    w = w.where(seen.notna())
-    pf = d[d.Contaminant.isin(PFAS)]
-    m = pf.groupby(idx).agg(date=('date','min'), Size=('Size','first'), water=('FacilityWaterType','first'), Region=('Region','first'), State=('State','first'))
-    t = m.join(w, how='inner').reset_index()
+    idx = KEY+['SampleEventCode']; t = events(d)
     a = _read(z, 'UCMR5_AddtlDataElem.txt')
     a = a[a.AdditionalDataElement.isin(['PFASOccurrence','PotentialPFASSources','PFASTreatment','TreatmentInformation'])]
     g = a.groupby(idx+['AdditionalDataElement']).Response.agg(lambda s: '|'.join(sorted(set(s.dropna())))).unstack()
@@ -50,7 +49,7 @@ def build(raw=RAW, out=PROC):
 def load(out=PROC):
     k = dict(dtype={c: str for c in KEY+['Region','State','zip3','PWSID']})
     if not (out/'ucmr5_events.csv.gz').exists(): build()
-    t = pd.read_csv(out/'ucmr5_events.csv.gz', parse_dates=['date'], **k)
+    t = pd.read_csv(out/'ucmr5_events.csv.gz', parse_dates=['date'], keep_default_na=False, na_values=[''], **k)
     return t, pd.read_csv(out/'ucmr3_pws.csv.gz', dtype={'PWSID': str})
 if __name__ == '__main__':
     t, h = build(); print(t.shape, h.shape)
