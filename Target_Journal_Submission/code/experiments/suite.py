@@ -214,3 +214,6 @@ def x2(S, cfg, out): X, W, d, s, (t, h) = _ext(); X.estimate(W, d, cfg, out)    
 def x3(S, cfg, out): X, W, d, s, (t, h) = _ext(); X.states(s, t, h, cfg, out)            # five other states
 def x4(S, cfg, out): X, W, d, s, (t, h) = _ext(); X.extra(W, s, t, h, cfg, out); X.population(t, h, cfg, out)
 STAGES.update(x1=x1, x2=x2, x3=x3, x4=x4)
+def x5(S, cfg, out): from src import france as F; from experiments.france import france; t, h = data.load(); france(F.load(), t, h, cfg, out)      # tests F1 to F3, France
+def x6(S, cfg, out): from src import california; from src.data import PROC; from experiments.france import mechanism; X, W, d, s, _ = _ext(); mechanism(W['wells'], pd.read_csv(PROC/'california_chemistry.csv.gz', parse_dates=['date']), d, cfg, out)      # test M1
+STAGES.update(x5=x5, x6=x6)

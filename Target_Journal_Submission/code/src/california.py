@@ -29,6 +29,18 @@ def build(raw=RAW, out=PROC):
     m['lab'] = m.lab.fillna('').map({v: i for i, v in enumerate(sorted(set(m.lab.fillna(''))-{''}), 1)}).fillna(0).astype(int)      # laboratory code, 0 when unknown or mixed
     w = t.pivot_table(index=k, columns='a', values='v', aggfunc='mean').reindex(columns=PFAS); w = m.join(w.round(4)).reset_index().rename(columns={'PS Code': 'ps'}); w['process'] = w.name.fillna('').str.upper().str.contains(PROCESS).astype(int)
     w.to_csv(out/'california_points.csv.gz', index=False); dup.rename(columns={'PS Code': 'ps','Lab Name': 'lab','Facility Type': 'typ'}).to_csv(out/'california_duplicates.csv.gz', index=False); return w, dup
+CHEM = {'NITRATE': 'nitrate', 'CONDUCTIVITY @ 25 C UMHOS/CM': 'conductivity', 'CHLORIDE': 'chloride', 'SULFATE': 'sulfate', 'TDS': 'solids'}
+def _chem(p):
+    z = zipfile.ZipFile(p); f = z.open(z.namelist()[0]); h = [x.strip() for x in next(f).decode('latin1').rstrip().split('\t')]; I = [h.index(k) for k in ('PS Code','Sample Date','Analyte Name','Result','Less Than Reporting Level','Facility Type')]; O = []; keep = {k.encode() for k in CHEM}
+    for l in f:
+        q = l.split(b'\t')
+        if len(q) > max(I) and q[I[2]].strip() in keep and q[I[5]].strip() == b'WL' and q[I[4]].strip() != b'Y': O.append([q[i].decode('latin1').strip() for i in I[:4]])
+    return pd.DataFrame(O, columns=['ps','date','a','v'])
+def build_chemistry(raw=RAW, out=PROC):
+    """Detected nitrate, conductivity, chloride, sulfate and dissolved solids in wells with a PFOS or PFOA mean of at least 4 ng/L (protocol 3, part B)."""
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(3) as e: t = pd.concat(e.map(_chem, [raw/f'{n}.zip' for n in SHA]))
+    w = load(out)[0]; w = w[(w.typ == 'WL')&(w.process == 0)]; g = w.groupby('ps')[['PFOS','PFOA']].mean(); t = t[t.ps.isin(g.index[(g >= 4).any(axis=1)])]; t['a'] = t.a.map(CHEM); t['date'] = pd.to_datetime(t.date, format='%m-%d-%Y'); t['v'] = pd.to_numeric(t.v, errors='coerce'); t = t[t.v > 0]; c = t.groupby(['ps','date','a']).v.mean().unstack().round(4).reset_index(); c.to_csv(out/'california_chemistry.csv.gz', index=False); return c
 def load(out=PROC):
     if not (out/'california_points.csv.gz').exists(): build()
     return pd.read_csv(out/'california_points.csv.gz', parse_dates=['date'], dtype={'PWSID': str, 'ps': str}), pd.read_csv(out/'california_duplicates.csv.gz', parse_dates=['date'])

@@ -14,6 +14,8 @@ Compact tables built from EPA files are included in `data/processed/`, so nothin
 
     python -m src.data                       # UCMR 5 and UCMR 3 (about 22 MB)
     python -m src.california                 # California results (several hundred MB unzipped, about 2 minutes)
+    python -m src.france                     # French results, downloaded from data.gouv.fr (1.8 GB, about 1 minute after download)
+    python -c "from src import california; california.build_chemistry()"   # nitrate, conductivity and salts in California wells
     python -m src.states <export.csv>        # other states: export "Drinking Water (State) Data" by hand from EPA PFAS Analytic Tools
 
 EPA replaces the UCMR 5 file from time to time. The script checks the SHA-256 of the release analysed (October 2026) and warns if yours differs; results may then change.
@@ -40,9 +42,9 @@ The full run takes about 23 minutes on 4 CPU cores. Settings, seeds and threshol
 | `src/risk.py` | conformal risk control |
 | `src/stats.py` | metrics, cluster bootstrap, Holm correction |
 | `src/figures.py` | figures and tables, read only from `results/` |
-| `experiments/suite.py` | experiments e1 to e13 and external stages x1 to x4 |
+| `experiments/suite.py` | experiments e1 to e13 and external stages x1 to x6 |
 | `experiments/external.py` | external validation and the analyses of state data |
-| `src/california.py`, `src/states.py` | tables of state results |
+| `src/california.py`, `src/states.py`, `src/france.py` | tables of state and French results |
 
 | Stage | Question | Output |
 |---|---|---|
@@ -63,6 +65,8 @@ The full run takes about 23 minutes on 4 CPU cores. Settings, seeds and threshol
 | x2 | variation, reporting limits, number of samples, decision bands (protocol 2) | `x_estimates.json` |
 | x3 | five other states | `x_states.json` |
 | x4 | additional analyses: contributions, trigger in wells, population, visits (added later) | `x_extra.json`, `x_population.json`, `x_states_map.csv` |
+| x5 | tests in France (protocol 3, part A) | `x_france.json`, `x_france_risk.csv` |
+| x6 | changes in other constituents (protocol 3, part B; within-well and direction analyses added later) | `x_mechanism.json` |
 
-The protocol for the external part, committed before any California result was tabulated, is `../supplementary/PROTOCOL_2_external.md`.
+Protocols, each committed before the results concerned were tabulated: `../supplementary/PROTOCOL_2_external.md` (California) and `../supplementary/PROTOCOL_3_france_and_mechanism.md`.
 The protocol, committed before any model was fitted, is `../supplementary/PROTOCOL.md`.

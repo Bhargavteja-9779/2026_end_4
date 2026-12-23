@@ -2,6 +2,8 @@ Compound,Data,Points,Systems,Later over,Followed up (%),Missed: target detected,
 PFOS,California wells,"6,252","2,079",894,24,9.5,8.5,6.0,6.6
 PFOS,"California wells, weighted","6,252","2,079",894,20,12.3,11.1,8.5,9.0
 PFOS,"California, other points","1,702",563,106,15,19.8,18.0,10.4,12.3
+PFOS,France,"6,005","2,821",366,17,24.6,22.0,13.1,13.4
+PFOS,"France, weighted","6,005","2,821",366,12,37.8,34.8,22.1,20.5
 PFOS,"Five states, pooled","4,786","2,760",786,34,8.3,6.8,4.5,4.3
 PFOS,Massachusetts,"1,669",700,333,40,10.5,8.2,4.8,6.0
 PFOS,New Jersey,"1,917","1,220",389,37,4.4,3.6,2.6,2.1
@@ -11,6 +13,8 @@ PFOS,Illinois,228,67,25,35,24.0,17.8,16.0,16.0
 PFOA,California wells,"6,252","2,079",714,24,12.2,10.6,4.6,5.0
 PFOA,"California wells, weighted","6,252","2,079",714,20,13.7,12.2,6.0,6.5
 PFOA,"California, other points","1,702",563,91,15,28.6,25.6,15.4,17.6
+PFOA,France,"6,005","2,821",207,17,16.4,14.3,8.2,5.8
+PFOA,"France, weighted","6,005","2,821",207,12,27.4,24.7,16.0,8.1
 PFOA,"Five states, pooled","4,786","2,760",1123,34,7.7,6.9,5.8,4.7
 PFOA,Massachusetts,"1,669",700,464,40,11.2,9.7,8.2,7.5
 PFOA,New Jersey,"1,917","1,220",588,37,3.6,3.4,3.1,3.1

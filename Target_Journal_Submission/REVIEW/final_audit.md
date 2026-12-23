@@ -1,6 +1,6 @@
 # Final audit
 
-Date: 23 December 2026 (replaces the audit of 22 December). The audit and the eleven reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
+Date: 23 December 2026 (replaces the audit of 22 December). The audit and the twelve reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
 
 ## 1. Claims and evidence
 
@@ -12,12 +12,15 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the el
 | The proposed CRE-informed boosting brings no gain | `e2_statistics.json` | Strong negative result |
 | Any-PFAS follow-up halves misses and beats equal random effort | `e11_matched_workload.json`, `e12_rule_checks.json` | Strong in size and in all subgroups, exploratory nationally, **confirmed** in California under a protocol fixed in advance |
 | The rule also beats random follow-up in 6,252 California wells and in five other states pooled | `x_confirmatory.json`, `x_states.json` | Strong in California; modest in size in the five states (2.3 and 1.1 points) and clear on its own only in Massachusetts |
-| The model's gain over the rule does not transfer | same files | Strong; intervals exclude gains above about one point in California |
+| The rule beats random follow-up at 6,005 French sampling points (8.9 and 6.0 points) | `x_france.json` | Strong; fixed in advance; holds with weighting and at French reporting limits |
+| The US model ranks French points better than the first result | `x_france.json` | PFOS yes; **PFOA not confirmed** (p = 0.17) |
+| The model's gain over the rule does not transfer | same files | Strong in California, where intervals exclude gains above about one point; in France a gain for PFOA of up to five points cannot be excluded |
+| Changes in PFAS go with changes in nitrate and conductivity | `x_mechanism.json` | Fixed in advance and clear, but moderate in size (0.19 to 0.29). It points to changing water and does not prove a cause |
 | Between-date change exceeds same-day variation by about three times | `x_estimates.json` | Strong for California wells near or above the limit; laboratory drift cannot be excluded |
 | Averaging more recent samples does not improve decisions in regularly monitored wells | `x_estimates.json`, `x_extra.json` | Moderate; the national data show a small gain, also reported |
 | Systems where all later exceedances were missed serve 9.2 million people | `x_population.json` | Descriptive; whole-system populations |
 | Boosting misses about three points fewer at equal effort | `e11_matched_workload.json` | Moderate nationally; **not confirmed** on independent data |
-| Miss rates can be set for new systems | `e4_risk_control.csv` | Strong on average, not for each system |
+| Miss rates can be set for new systems | `e4_risk_control.csv` | Strong on average, not for each system. Transfers to California; **fails for PFOS in France** (17.6% at a 10% target) |
 | Control is close to target in a later period | `e6_temporal.csv` | Moderate; single splits range from 4 to 14% at a 10% target |
 | Control fails on average over unseen states | `e5_state_risk.csv` | Strong |
 | An any-sample trigger at 12 ng/L rises 1.8 to 1.9 times from one to four samples | `e8_trigger.json` | Strong; direction true by definition |
@@ -32,7 +35,7 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the el
 ## 3. Consistency
 
 - Results numbers in the manuscript are filled from result files when it is built; a test fails if a decimal result is typed by hand. Build checks enforce the wording of several claims (for example "above the target in 5 of 6 cases").
-- Automatic checks cover the abstract (144 words, limit 150), title length, number of references and figure citations.
+- Automatic checks cover the abstract (limit 150 words), title length, number of references and figure citations.
 - Every page of the manuscript, supplement and cover letter was viewed after rendering.
 
 ## 4. Reproducibility
@@ -40,20 +43,21 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the el
 - National stages e1 to e13: run from start to finish in a fresh clone on 22 December 2026; every result, table and PNG figure matched exactly. Their code has not changed since.
 - External stages x1 to x4: run in a second fresh clone on 23 December 2026 from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. Supplementary Tables 9 to 11 were rearranged afterwards from the same result files.
 - The California point table was rebuilt from the state's raw files and matched. The five-state table can be rebuilt only after exporting the file by hand from EPA's website.
-- 15 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
+- Stages x5 and x6: {{REPRO}}
+- 18 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
 - Not tested: a new installation from `requirements.txt` on another computer.
 
 ## 5. Rejection risk
 
 | # | Risk | Evidence | Severity | Mitigation | Fixed? |
 |---|---|---|---|---|---|
-| 1 | Scope: read as a US policy study | One country, one rule | High | General relevance stated in the letter and Discussion | Partly |
-| 2 | Novelty | Five 2026 works on the same data; one plans to ask how sure a flag is | Medium to high | All cited; claim narrowed; see `supplementary/literature_matrix.md` | Partly |
+| 1 | Scope: read as a US policy study | The rule and most data are from the US | Medium (was high) | Main result repeated in France, in distributed water, with a protocol fixed in advance; a cause is examined | Mostly |
+| 2 | Novelty | Five 2026 works on the same data; one plans to ask how sure a flag is | Medium to high | All cited; claim narrowed; we know of none with tests in other programmes or a test of cause; see `supplementary/literature_matrix.md` | Partly |
 | 3 | Technical contribution | The proposed model gave no gain | Medium | Contribution moved to the decision analysis | Reported, cannot be removed |
 | 4 | Data set | Reporting limit equals the MCL; 74% have one later sample | Low to medium | California data with a limit near 2 ng/L and many later samples | Mostly |
 | 5 | Baselines | Risk of weak comparison | Low | Random forest, boosting, two logistic models, random-effects model and three rules, with the same data and folds | Yes |
 | 6 | Statistics | Clustered data, several tests | Low | Cluster bootstrap, Holm correction, limits stated | Yes |
-| 7 | External validity | Six states tested, all in the US | Low | California under a fixed protocol; five other states | Yes, within the US |
+| 7 | External validity | Six states and France | Low | California and France under fixed protocols; five other states | Yes, for high-income countries |
 | 8 | Exploratory main message | The any-PFAS comparison came after the first protocol | Low | Confirmed under the second protocol | Yes |
 | 9 | Reproducibility | See section 4 | Low | Code, data, seeds, checksums, tests | Yes |
 | 10 | Writing and format | Journal limits | Low | Checked automatically | Yes |
@@ -68,11 +72,11 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the el
 3. Archive the repository (for example on Zenodo) and add the URL and DOI.
 4. Confirm the quartile in JCR and the article processing charge on the publisher's site.
 5. Complete the reporting summary and editorial policy checklist when asked.
-6. Check that the DOI in the data and code statements points to the archived version that includes both protocols.
+6. Check that the DOI in the data and code statements points to the archived version that includes all three protocols.
 7. Search once more for new papers on UCMR 5 follow-up.
 
 ## 7. Determination
 
 **READY FOR SUBMISSION**, once the authors complete items 1 to 4 of section 6. No further experiment is needed to support the claims as they are worded.
 
-This is not a prediction of acceptance. Rejection remains possible, most likely on scope (risk 1) or novelty (risk 2), and the 72-day limit is not met by the publisher's 2025 median (risk 13).
+This is not a prediction of acceptance. Rejection remains possible, most likely on novelty (risk 2) or scope (risk 1), and the 72-day limit is not met by the publisher's 2025 median (risk 13).
