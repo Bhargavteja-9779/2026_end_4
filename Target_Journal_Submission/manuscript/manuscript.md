@@ -102,7 +102,7 @@ Records compiled by EPA from Massachusetts, New Jersey, Vermont, Michigan and Il
 
 ![**Fig. 6 External validation.** a) Later exceedances missed by the any-PFAS rule minus those missed by random follow-up of the same size. b) Later exceedances missed by gradient boosting minus those missed by the any-PFAS rule at the same workload. Values below zero favour the first method named; bars are 95% confidence intervals and are cut at the edge of the plot. The shaded row is the US national analysis. All results were censored at the national reporting limits. c) Miss rate achieved in California wells against the target, with thresholds calibrated on national systems or on a random half of California systems.](../figures/Figure_6.png){width=6.5in}
 
-## Decisions change mainly because the water changes
+## Disagreement arises between dates and tracks other changes in the water
 
 The state data explain why a first result can mislead. In California wells with a mean of at least 4 ng/L, two results from the same day differed little: after removing identical pairs, which may be repeated records, the standard deviation of a single result was about {{sd0_PFOS}}% for PFOS and {{sd0_PFOA}}% for PFOA. For samples taken up to 45 days apart it was {{sd1_PFOS}}% for both compounds, and for samples more than four years apart {{sd9_PFOS}}% (Fig. 7a). Changing laboratories was not the reason: for pairs up to 45 days apart analysed by the same laboratory it was also {{sdl_PFOS}}%. Measurement repeatability therefore accounts for a small part of the disagreement. Most of it arises between sampling dates and grows slowly with time.
 

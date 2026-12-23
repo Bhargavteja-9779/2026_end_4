@@ -8,7 +8,7 @@
 | Quartile | Consistent with **Q1**: listed next after Nature Water (30.7) and Water Research (12.8) in Water Resources. **Not confirmed in JCR itself**, which needs a subscription | Check in JCR before submission |
 | First decision | 5 days, median | Journal page |
 | **Submission to acceptance** | **74 days median for 2025 (publisher)**. Measured from Crossref dates: 76 days for 2025 (n = 112), **65 days for 2026 (n = 116)**, 59% of 2026 papers within 72 days | Journal page; own measurement |
-| APC | Charged; amount **not verified** on the publisher's page (a third-party site quotes about US$3,490) | Check before submission |
+| APC | Charged; amount **not verified** on the publisher's page (DOAJ lists up to US$3,590, EUR 2,990 or GBP 2,690 and a waiver policy; Editage lists US$3,490) | Check before submission |
 | Scope fit | "Advances in the measurement and detection of regulated water quality parameters, including ... emerging contaminants"; "Smart water systems for ... monitoring" | Aims & Scope |
 | Comparable papers | PFOA/PFOS exposure review (2023), PFAS exposure (2023), ML soft sensing with leakage checks (2026), ML evidence standards (2026) | Crossref |
 

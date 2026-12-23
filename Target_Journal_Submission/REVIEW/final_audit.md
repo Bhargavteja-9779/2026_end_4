@@ -43,7 +43,7 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the tw
 - National stages e1 to e13: run from start to finish in a fresh clone on 22 December 2026; every result, table and PNG figure matched exactly. Their code has not changed since.
 - External stages x1 to x4: run in a second fresh clone on 23 December 2026 from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. Supplementary Tables 9 to 11 were rearranged afterwards from the same result files.
 - The California point table was rebuilt from the state's raw files and matched. The five-state table can be rebuilt only after exporting the file by hand from EPA's website.
-- Stages x5 and x6: {{REPRO}}
+- Stages x5 and x6: run in a third fresh clone on 23 December 2026 together with x1 to x4, all from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. The French table was built once from the raw files, whose checksums the script prints; it has not been rebuilt on another day, and the ministry replaces the current year's file every month.
 - 18 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
 - Not tested: a new installation from `requirements.txt` on another computer.
 
@@ -58,7 +58,7 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the tw
 | 5 | Baselines | Risk of weak comparison | Low | Random forest, boosting, two logistic models, random-effects model and three rules, with the same data and folds | Yes |
 | 6 | Statistics | Clustered data, several tests | Low | Cluster bootstrap, Holm correction, limits stated | Yes |
 | 7 | External validity | Six states and France | Low | California and France under fixed protocols; five other states | Yes, for high-income countries |
-| 8 | Exploratory main message | The any-PFAS comparison came after the first protocol | Low | Confirmed under the second protocol | Yes |
+| 8 | Exploratory main message | The any-PFAS comparison came after the first protocol | Low | Confirmed under the second (California) and third (France) protocols | Yes |
 | 9 | Reproducibility | See section 4 | Low | Code, data, seeds, checksums, tests | Yes |
 | 10 | Writing and format | Journal limits | Low | Checked automatically | Yes |
 | 11 | Ethics and AI use | Very extensive use of a language model | Medium to high | Disclosed in Methods and the letter. The authors must verify the work and say so | Authors |
