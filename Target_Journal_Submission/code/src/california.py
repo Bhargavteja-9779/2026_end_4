@@ -37,10 +37,10 @@ def _chem(p):
         if len(q) > max(I) and q[I[2]].strip() in keep and q[I[5]].strip() == b'WL' and q[I[4]].strip() != b'Y': O.append([q[i].decode('latin1').strip() for i in I[:4]])
     return pd.DataFrame(O, columns=['ps','date','a','v'])
 def build_chemistry(raw=RAW, out=PROC):
-    """Detected nitrate, conductivity, chloride, sulfate and dissolved solids in wells with a PFOS or PFOA mean of at least 4 ng/L (protocol 3, part B)."""
+    """Detected nitrate, conductivity, chloride, sulfate and dissolved solids in wells with any PFOS or PFOA detection (protocols 3 and 4)."""
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(3) as e: t = pd.concat(e.map(_chem, [raw/f'{n}.zip' for n in SHA]))
-    w = load(out)[0]; w = w[(w.typ == 'WL')&(w.process == 0)]; g = w.groupby('ps')[['PFOS','PFOA']].mean(); t = t[t.ps.isin(g.index[(g >= 4).any(axis=1)])]; t['a'] = t.a.map(CHEM); t['date'] = pd.to_datetime(t.date, format='%m-%d-%Y'); t['v'] = pd.to_numeric(t.v, errors='coerce'); t = t[t.v > 0]; c = t.groupby(['ps','date','a']).v.mean().unstack().round(4).reset_index(); c.to_csv(out/'california_chemistry.csv.gz', index=False); return c
+    w = load(out)[0]; w = w[(w.typ == 'WL')&(w.process == 0)]; g = w.groupby('ps')[['PFOS','PFOA']].max(); t = t[t.ps.isin(g.index[(g > 0).any(axis=1)])]; t['a'] = t.a.map(CHEM); t['date'] = pd.to_datetime(t.date, format='%m-%d-%Y'); t['v'] = pd.to_numeric(t.v, errors='coerce'); t = t[t.v > 0]; c = t.groupby(['ps','date','a']).v.mean().unstack().round(4).reset_index(); c.to_csv(out/'california_chemistry.csv.gz', index=False); return c
 def load(out=PROC):
     if not (out/'california_points.csv.gz').exists(): build()
     return pd.read_csv(out/'california_points.csv.gz', parse_dates=['date'], dtype={'PWSID': str, 'ps': str}), pd.read_csv(out/'california_duplicates.csv.gz', parse_dates=['date'])

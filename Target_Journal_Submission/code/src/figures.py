@@ -139,6 +139,13 @@ def mech_table():
     for t in C:
         for k, n in (('nitrate','Nitrate'),('conductivity','Conductivity'),('chloride','Chloride'),('sulfate','Sulfate'),('solids','Dissolved solids')): m = H[t]['M1'][k]; R.append([t, n, f"{m['pairs']:,}", m['wells'], m['systems'], e(m), f"{m['p_holm']:.3f}" if 'p_holm' in m else '–', e(H[t]['within'][k]), e(H[t]['signed'][k])])
     pd.DataFrame(R, columns=['Compound','Compared with','Pairs','Wells','Systems','Size of change','P','Size, within wells','Signed change']).to_csv(TAB/'Table_S14.csv', index=False)
+def practice_tables():
+    O = J('x_practice.json'); R = []; e = lambda v, k=3: f"{v['est']:.{k}f} [{v['ci'][0]:.{k}f}, {v['ci'][1]:.{k}f}]"; sh = lambda k, n: f'{100*k/n:.0f} ({n:,})' if n >= 20 else f'– ({n})'
+    for i, b in enumerate(O['cells']['first']):
+        for j, o in enumerate(O['cells']['others']): c = 3*i+j; R.append([b.replace('Up to 6', '4 to 6'), o]+[v for t in C for v in (f"{100*O[t]['national']['rate'][c]:.{1 if i == 0 else 0}f} ({O[t]['national']['n'][c]:,})", *[sh(O[t][g]['later'][c], O[t][g]['n'][c]) for g in ('california','france')])])
+    pd.DataFrame(R, columns=['First result (ng/L)','Other PFAS','PFOS, US','PFOS, California','PFOS, France','PFOA, US','PFOA, California','PFOA, France']).to_csv(TAB/'Table_2.csv', index=False); N = {'california': 'California wells', 'france': 'France'}
+    pd.DataFrame([[t, N[g], r['systems'], f"{100*r['target']:.0f}", f"{100*r['miss']:.1f}", f"{100*r['miss_range'][0]:.0f} to {100*r['miss_range'][1]:.0f}", f"{100*r['workload']:.0f}"] for t in C for g in N for r in O[t][g]['local']['results']], columns=['Compound','Data','Local systems','Target (%)','Mean miss rate (%)','5th to 95th percentile','Followed up (%)']).to_csv(TAB/'Table_S15.csv', index=False)
+    pd.DataFrame([[t, N[g], e(O[t][g]['ap_table']), f"{O[t][g]['ap_index']:.3f}", f"{O[t][g]['ap_model']:.3f}", e(O[t][g]['T1']), f"{O[t][g]['T1']['p_holm']:.3f}", e(O[t][g]['minus_model']), e(O[t][g]['observed_expected'], 2)] for t in C for g in N], columns=['Compound','Data','AP, table','AP, index only','AP, model','Table minus index','P','Table minus model','Observed/expected']).to_csv(TAB/'Table_S16.csv', index=False)
 def figS():
     d = J('e3_ablation.json'); f, ax = plt.subplots(1, 2, figsize=(7.2, 3), sharey=True); o = [k for k in d['PFOS'] if k != 'full']
     for a, t, l in zip(ax, C, 'ab'):
@@ -178,8 +185,8 @@ def table_s8():
     pd.DataFrame(O).to_csv(TAB/'Table_S8.csv', index=False)
 def summaries():
     r = pd.read_csv(RES/'raw_results.csv'); m = {f'{t}|{o}|{k}': {c: dict(mean=float(g[c].mean()), sd=float(g[c].std())) for c in ('ap','auroc','brier') } for (t, o, k), g in r.groupby(['target','outcome','model'])}
-    (RES/'metrics.json').write_text(json.dumps(m, indent=1)); (RES/'statistics.json').write_text(json.dumps({'method_comparison': J('e2_statistics.json'), 'ablation': J('e3_ablation.json'), 'matched_workload': J('e11_matched_workload.json'), 'random_follow_up': J('e12_rule_checks.json'), 'source_water': J('e13_source_water.json'), 'trigger': J('e8_trigger.json'), 'external_tests': J('x_confirmatory.json'), 'five_states': J('x_states.json'), 'external_estimates': J('x_estimates.json'), 'france': J('x_france.json'), 'mechanism': J('x_mechanism.json')}, indent=1))
+    (RES/'metrics.json').write_text(json.dumps(m, indent=1)); (RES/'statistics.json').write_text(json.dumps({'method_comparison': J('e2_statistics.json'), 'ablation': J('e3_ablation.json'), 'matched_workload': J('e11_matched_workload.json'), 'random_follow_up': J('e12_rule_checks.json'), 'source_water': J('e13_source_water.json'), 'trigger': J('e8_trigger.json'), 'external_tests': J('x_confirmatory.json'), 'five_states': J('x_states.json'), 'external_estimates': J('x_estimates.json'), 'france': J('x_france.json'), 'mechanism': J('x_mechanism.json'), 'practice': J('x_practice.json')}, indent=1))
 def main():
     FIG.mkdir(exist_ok=True); TAB.mkdir(exist_ok=True)
-    for g in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, figS, ext_tables, mech_table, tables, table_s7, table_s8, summaries): g()
+    for g in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, figS, ext_tables, mech_table, practice_tables, tables, table_s7, table_s8, summaries): g()
 if __name__ == '__main__': main()

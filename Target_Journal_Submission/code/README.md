@@ -42,7 +42,7 @@ The full run takes about 23 minutes on 4 CPU cores. Settings, seeds and threshol
 | `src/risk.py` | conformal risk control |
 | `src/stats.py` | metrics, cluster bootstrap, Holm correction |
 | `src/figures.py` | figures and tables, read only from `results/` |
-| `experiments/suite.py` | experiments e1 to e13 and external stages x1 to x6 |
+| `experiments/suite.py` | experiments e1 to e13 and external stages x1 to x7 |
 | `experiments/external.py` | external validation and the analyses of state data |
 | `src/california.py`, `src/states.py`, `src/france.py` | tables of state and French results |
 
@@ -67,6 +67,7 @@ The full run takes about 23 minutes on 4 CPU cores. Settings, seeds and threshol
 | x4 | additional analyses: contributions, trigger in wells, population, visits (added later) | `x_extra.json`, `x_population.json`, `x_states_map.csv` |
 | x5 | tests in France (protocol 3, part A) | `x_france.json`, `x_france_risk.csv` |
 | x6 | changes in other constituents (protocol 3, part B; within-well and direction analyses added later) | `x_mechanism.json` |
+| x7 | table for use by hand, local calibration, nitrate as a prompt (protocol 4) | `x_practice.json` |
 
-Protocols, each committed before the results concerned were tabulated: `../supplementary/PROTOCOL_2_external.md` (California) and `../supplementary/PROTOCOL_3_france_and_mechanism.md`.
+Protocols, each committed before the results concerned were tabulated: `../supplementary/PROTOCOL_2_external.md` (California) , `../supplementary/PROTOCOL_3_france_and_mechanism.md` and `../supplementary/PROTOCOL_4_use_in_practice.md` (written after those outcomes had been used for other tests).
 The protocol, committed before any model was fitted, is `../supplementary/PROTOCOL.md`.

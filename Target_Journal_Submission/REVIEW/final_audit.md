@@ -1,6 +1,6 @@
 # Final audit
 
-Date: 23 December 2026 (replaces the audit of 22 December). The audit and the twelve reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
+Date: 23 December 2026 (replaces the audit of 22 December). The audit and the thirteen reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
 
 ## 1. Claims and evidence
 
@@ -15,6 +15,9 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the tw
 | The rule beats random follow-up at 6,005 French sampling points (8.9 and 6.0 points) | `x_france.json` | Strong; fixed in advance; holds with weighting and at French reporting limits |
 | The US model ranks French points better than the first result | `x_france.json` | PFOS yes; **PFOA not confirmed** (p = 0.17) |
 | The model's gain over the rule does not transfer | same files | Strong in California, where intervals exclude gains above about one point; in France a gain for PFOA of up to five points cannot be excluded |
+| Table 2 ranks points better than the first result alone in independent data | `x_practice.json` | PFOS yes, in both places; **PFOA no**. Predicts 36% too many PFOA exceedances in France |
+| Local calibration restores average risk control in France | `x_practice.json` | Holds on average; single draws of 20 units range widely and the workload is high |
+| Nitrate shows when to test again | `x_practice.json` | **Not confirmed** (adjusted p = 0.10); the earlier suggestion was withdrawn |
 | Changes in PFAS go with changes in nitrate and conductivity | `x_mechanism.json` | Fixed in advance and clear, but moderate in size (0.19 to 0.29). It points to changing water and does not prove a cause |
 | Between-date change exceeds same-day variation by about three times | `x_estimates.json` | Strong for California wells near or above the limit; laboratory drift cannot be excluded |
 | Averaging more recent samples does not improve decisions in regularly monitored wells | `x_estimates.json`, `x_extra.json` | Moderate; the national data show a small gain, also reported |
@@ -44,7 +47,8 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the tw
 - External stages x1 to x4: run in a second fresh clone on 23 December 2026 from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. Supplementary Tables 9 to 11 were rearranged afterwards from the same result files.
 - The California point table was rebuilt from the state's raw files and matched. The five-state table can be rebuilt only after exporting the file by hand from EPA's website.
 - Stages x5 and x6: run in a third fresh clone on 23 December 2026 together with x1 to x4, all from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. The French table was built once from the raw files, whose checksums the script prints; it has not been rebuilt on another day, and the ministry replaces the current year's file every month.
-- 18 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
+- Stage x7: {{REPRO}}
+- 20 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
 - Not tested: a new installation from `requirements.txt` on another computer.
 
 ## 5. Rejection risk
@@ -72,7 +76,7 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the tw
 3. Archive the repository (for example on Zenodo) and add the URL and DOI.
 4. Confirm the quartile in JCR and the article processing charge on the publisher's site.
 5. Complete the reporting summary and editorial policy checklist when asked.
-6. Check that the DOI in the data and code statements points to the archived version that includes all three protocols.
+6. Check that the DOI in the data and code statements points to the archived version that includes all four protocols.
 7. Search once more for new papers on UCMR 5 follow-up.
 
 ## 7. Determination
