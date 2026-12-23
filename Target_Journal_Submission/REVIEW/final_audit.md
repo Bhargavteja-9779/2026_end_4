@@ -37,10 +37,10 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the el
 
 ## 4. Reproducibility
 
-- `run_all.py --mode full` was run once from start to finish (all 13 stages, 20 minutes, 4 CPU cores) in a fresh clone of the repository.
-- **Every result file, prediction, table and PNG figure matched the committed version exactly** (largest numerical difference 0). Only run times and file timestamps differed. Log: `results/experiment_logs/full_run.log`.
-- Quick mode ran without errors in a fresh clone for stages e1 to e12; e13 was added afterwards and ran in full mode.
-- 11 tests pass. The run used the same machine and installed packages, so a different computer or package version could give small differences.
+- National stages e1 to e13: run from start to finish in a fresh clone on 22 December 2026; every result, table and PNG figure matched exactly. Their code has not changed since.
+- External stages x1 to x4: run in a second fresh clone on 23 December 2026 from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. Supplementary Tables 9 to 11 were rearranged afterwards from the same result files.
+- The California point table was rebuilt from the state's raw files and matched. The five-state table can be rebuilt only after exporting the file by hand from EPA's website.
+- 15 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
 - Not tested: a new installation from `requirements.txt` on another computer.
 
 ## 5. Rejection risk
@@ -68,7 +68,8 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the el
 3. Archive the repository (for example on Zenodo) and add the URL and DOI.
 4. Confirm the quartile in JCR and the article processing charge on the publisher's site.
 5. Complete the reporting summary and editorial policy checklist when asked.
-6. Search once more for new papers on UCMR 5 follow-up.
+6. Check that the DOI in the data and code statements points to the archived version that includes both protocols.
+7. Search once more for new papers on UCMR 5 follow-up.
 
 ## 7. Determination
 

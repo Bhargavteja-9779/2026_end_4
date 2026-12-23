@@ -1,31 +1,19 @@
-Compound,Data and reporting limits,Points,First over,Later over,Not confirmed (%),Missed (%)
-PFOS,"California wells, native","6,252",898,941,"8.6 [6.5, 11.1]","12.8 [9.7, 15.9]"
-PFOS,"California wells, national limits","6,252",898,894,"10.8 [8.5, 13.6]","10.4 [7.9, 13.1]"
-PFOS,"California wells, native, 13 months","5,212",849,861,"8.8 [6.6, 11.5]","10.1 [7.6, 12.9]"
-PFOS,"California wells, native, next four quarters",776,282,276,"8.5 [5.1, 12.5]","6.5 [3.8, 9.5]"
-PFOS,"Massachusetts, native","1,669",384,371,"18.0 [13.7, 22.4]","15.1 [11.1, 19.5]"
-PFOS,"Massachusetts, national limits","1,669",384,333,"23.7 [18.7, 29.2]","12.0 [8.1, 16.2]"
-PFOS,"New Jersey, native","1,917",462,436,"14.1 [10.3, 18.6]","8.9 [5.8, 12.7]"
-PFOS,"New Jersey, national limits","1,917",462,389,"19.7 [14.8, 25.2]","4.6 [2.5, 7.3]"
-PFOS,"Vermont, native",649,18,20,"5.6 [0.0, 18.8]","15.0 [0.0, 33.3]"
-PFOS,"Vermont, national limits",649,18,19,"11.1 [0.0, 27.3]","15.8 [0.0, 33.3]"
-PFOS,"Michigan, native",323,21,22,"33.3 [11.1, 55.6]","36.4 [16.7, 55.0]"
-PFOS,"Michigan, national limits",323,21,20,"33.3 [11.1, 55.6]","30.0 [10.5, 50.0]"
-PFOS,"Illinois, native",228,27,27,"22.2 [7.1, 42.9]","22.2 [7.7, 45.0]"
-PFOS,"Illinois, national limits",228,27,25,"29.6 [14.3, 52.0]","24.0 [8.3, 50.0]"
-PFOS,"Five states, national limits","4,786",912,786,"21.8 [18.3, 25.8]","9.3 [7.1, 11.9]"
-PFOA,"California wells, native","6,252",751,788,"11.7 [9.1, 14.8]","15.9 [12.4, 19.4]"
-PFOA,"California wells, national limits","6,252",751,714,"17.0 [13.5, 20.7]","12.7 [9.8, 16.0]"
-PFOA,"California wells, native, 13 months","5,212",713,719,"12.3 [9.7, 15.6]","13.1 [9.9, 16.5]"
-PFOA,"California wells, native, next four quarters",781,217,218,"10.1 [6.2, 14.8]","10.6 [6.8, 15.3]"
-PFOA,"Massachusetts, native","1,669",504,521,"13.3 [10.3, 16.5]","16.1 [12.7, 19.6]"
-PFOA,"Massachusetts, national limits","1,669",504,464,"19.4 [15.6, 23.8]","12.5 [9.3, 15.7]"
-PFOA,"New Jersey, native","1,917",657,635,"9.7 [7.2, 12.8]","6.6 [4.4, 9.1]"
-PFOA,"New Jersey, national limits","1,917",657,588,"14.3 [11.0, 18.1]","4.3 [2.6, 6.2]"
-PFOA,"Vermont, native",649,23,22,"26.1 [8.7, 45.5]","22.7 [5.6, 41.7]"
-PFOA,"Vermont, national limits",649,23,21,"26.1 [8.7, 45.5]","19.0 [4.3, 37.5]"
-PFOA,"Michigan, native",323,35,37,"22.9 [9.5, 38.7]","27.0 [11.1, 42.4]"
-PFOA,"Michigan, national limits",323,35,33,"25.7 [11.4, 42.4]","21.2 [4.8, 37.9]"
-PFOA,"Illinois, native",228,19,17,"42.1 [18.2, 71.4]","35.3 [7.1, 61.9]"
-PFOA,"Illinois, national limits",228,19,17,"42.1 [18.2, 71.4]","35.3 [7.1, 61.9]"
-PFOA,"Five states, national limits","4,786",1238,1123,"17.4 [14.8, 20.1]","8.9 [7.0, 11.1]"
+Compound,Data,"AP, index only","AP, model",AUROC,Brier,Slope
+PFOS,California wells,"0.894 [0.865, 0.920]","0.923 [0.898, 0.943]",0.966,0.026,1.02
+PFOS,"California wells, weighted","0.864 [0.829, 0.895]","0.898 [0.869, 0.924]",0.966,0.026,1.02
+PFOS,"California, other points","0.751 [0.652, 0.841]","0.748 [0.638, 0.842]",0.935,0.023,0.93
+PFOS,"Five states, pooled","0.842 [0.803, 0.876]","0.873 [0.839, 0.902]",0.964,0.042,0.95
+PFOS,Massachusetts,"0.793 [0.739, 0.841]","0.824 [0.769, 0.867]",0.949,0.060,0.89
+PFOS,New Jersey,"0.901 [0.856, 0.935]","0.924 [0.886, 0.954]",0.976,0.037,1.03
+PFOS,Vermont,"0.820 [0.642, 0.958]","0.840 [0.673, 0.965]",0.957,0.009,1.36
+PFOS,Michigan,"0.585 [0.380, 0.822]","0.750 [0.570, 0.917]",0.897,0.030,0.80
+PFOS,Illinois,"0.676 [0.379, 0.874]","0.707 [0.445, 0.880]",0.900,0.055,0.76
+PFOA,California wells,"0.849 [0.811, 0.883]","0.885 [0.852, 0.914]",0.969,0.028,1.02
+PFOA,"California wells, weighted","0.828 [0.787, 0.867]","0.870 [0.835, 0.901]",0.969,0.028,1.02
+PFOA,"California, other points","0.662 [0.553, 0.763]","0.695 [0.578, 0.790]",0.910,0.024,0.87
+PFOA,"Five states, pooled","0.876 [0.844, 0.903]","0.891 [0.867, 0.916]",0.965,0.051,0.94
+PFOA,Massachusetts,"0.843 [0.806, 0.878]","0.861 [0.823, 0.900]",0.946,0.072,0.83
+PFOA,New Jersey,"0.922 [0.887, 0.949]","0.935 [0.908, 0.959]",0.972,0.049,1.04
+PFOA,Vermont,"0.673 [0.461, 0.914]","0.858 [0.705, 0.968]",0.967,0.011,1.09
+PFOA,Michigan,"0.744 [0.580, 0.891]","0.760 [0.589, 0.919]",0.964,0.038,1.01
+PFOA,Illinois,"0.493 [0.226, 0.839]","0.547 [0.254, 0.790]",0.903,0.048,0.69
