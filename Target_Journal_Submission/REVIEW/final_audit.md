@@ -1,6 +1,6 @@
 # Final audit
 
-Date: 23 December 2026 (replaces the audit of 22 December). The audit and the thirteen reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
+Date: 23 December 2026 (replaces the audit of 22 December). The audit and the fourteen reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
 
 ## 1. Claims and evidence
 
@@ -9,7 +9,7 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the th
 | 22% (PFOS) and 25% (PFOA) of first exceedances are not confirmed; 20% and 22% of later exceedances are missed | `results/e1_summary.json` | Strong for these data. The outcome is itself measured from few samples |
 | Surface water: 35% and 34% not confirmed; groundwater: 17% and 22% | `e13_source_water.json`, Supplementary Table 8 | Strong as description. Adjusted gap clear for PFOS only |
 | Co-occurring PFAS, siblings and location improve prediction over the index result | `e2_statistics.json`, `e3_ablation.json` | Strong |
-| The proposed CRE-informed boosting brings no gain | `e2_statistics.json` | Strong negative result |
+| The proposed CRE-informed boosting brings no gain | `e2_statistics.json` | Strong negative result; slightly worse than plain boosting for PFOS |
 | Any-PFAS follow-up halves misses and beats equal random effort | `e11_matched_workload.json`, `e12_rule_checks.json` | Strong in size and in all subgroups, exploratory nationally, **confirmed** in California under a protocol fixed in advance |
 | The rule also beats random follow-up in 6,252 California wells and in five other states pooled | `x_confirmatory.json`, `x_states.json` | Strong in California; modest in size in the five states (2.3 and 1.1 points) and clear on its own only in Massachusetts |
 | The rule beats random follow-up at 6,005 French sampling points (8.9 and 6.0 points) | `x_france.json` | Strong; fixed in advance; holds with weighting and at French reporting limits |
@@ -20,11 +20,11 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the th
 | Nitrate shows when to test again | `x_practice.json` | **Not confirmed** (adjusted p = 0.10); the earlier suggestion was withdrawn |
 | Changes in PFAS go with changes in nitrate and conductivity | `x_mechanism.json` | Fixed in advance and clear, but moderate in size (0.19 to 0.29). It points to changing water and does not prove a cause |
 | Between-date change exceeds same-day variation by about three times | `x_estimates.json` | Strong for California wells near or above the limit; laboratory drift cannot be excluded |
-| Averaging more recent samples does not improve decisions in regularly monitored wells | `x_estimates.json`, `x_extra.json` | Moderate; the national data show a small gain, also reported |
+| Averaging more recent samples does not improve decisions in regularly monitored wells | `x_estimates.json`, `x_extra.json` | Moderate; the national data show a small gain, clear for PFOS only |
 | Systems where all later exceedances were missed serve 9.2 million people | `x_population.json` | Descriptive; whole-system populations |
 | Boosting misses about three points fewer at equal effort | `e11_matched_workload.json` | Moderate nationally; **not confirmed** on independent data |
-| Miss rates can be set for new systems | `e4_risk_control.csv` | Strong on average, not for each system. Transfers to California; **fails for PFOS in France** (17.6% at a 10% target) |
-| Control is close to target in a later period | `e6_temporal.csv` | Moderate; single splits range from 4 to 14% at a 10% target |
+| Miss rates can be set for new systems | `e4_risk_control.csv` | Strong on average, not for each system. Transfers to California; **fails for PFOS in France** (17.4% at a 10% target) |
+| Control is close to target in a later period | `e6_temporal.csv` | Moderate; single splits range from 5 to 12% at a 10% target |
 | Control fails on average over unseen states | `e5_state_risk.csv` | Strong |
 | An any-sample trigger at 12 ng/L rises 1.8 to 1.9 times from one to four samples | `e8_trigger.json` | Strong; direction true by definition |
 
@@ -33,7 +33,7 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the th
 - 60 references, all cited. 45 were built from Crossref records. The other 15 are official documents, registry deposits, preprints or proceedings without a Crossref record, entered by hand.
 - Confirmed in this audit: Federal Register 89, 32532-32757 (Federal Register API); Holm 1979, volume 6, pages 65-70 (OpenAlex); authors of the three 2026 deposits (DataCite).
 - Statements about the nearest studies were compared with abstracts or registry records. The statement about Hall et al. was checked in the full text.
-- Not checked against full text: the remaining background references.
+- All references with a DOI registered at Crossref were checked for retractions on 23 December 2026: none. One (TRIPOD+AI) has a published correction. Each statement was compared with the abstract, or with the full text for the two npj Clean Water reviews; one citation that did not support its sentence was replaced and two were reworded. Abstracts were not available for some methods references.
 
 ## 3. Consistency
 
@@ -43,13 +43,19 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the th
 
 ## 4. Reproducibility
 
-- National stages e1 to e13: run from start to finish in a fresh clone on 22 December 2026; every result, table and PNG figure matched exactly. Their code has not changed since.
+- National stages e1 to e13: run from start to finish in a fresh clone on 22 December 2026; every result, table and PNG figure matched exactly. **On 23 December an independent recalculation found an error in the national sample table** (see section 4a). All stages were then repeated in the working copy. {{CLONE}}
 - External stages x1 to x4: run in a second fresh clone on 23 December 2026 from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. Supplementary Tables 9 to 11 were rearranged afterwards from the same result files.
 - The California point table was rebuilt from the state's raw files and matched. The five-state table can be rebuilt only after exporting the file by hand from EPA's website.
 - Stages x5 and x6: run in a third fresh clone on 23 December 2026 together with x1 to x4, all from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. The French table was built once from the raw files, whose checksums the script prints; it has not been rebuilt on another day, and the ministry replaces the current year's file every month.
 - Stage x7: run in a fourth fresh clone on 23 December 2026 with x5 and x6; every result file, table and PNG figure matched exactly.
-- 20 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
+- 21 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
 - Not tested: a new installation from `requirements.txt` on another computer.
+
+## 4a. Error found and corrected
+
+`code/independent_check_us.py` and `code/independent_check_france.py` recalculate the main counts from the raw files with the standard library only. France agreed. The United States did not: in 150 sampling events some PFAS had been collected on another date, 37 to 1,084 days apart, and the table gave the whole event its earliest date, so some later results entered the first sample. This contradicted the statement in the paper that only information available at the first sample was used. One facility with the identifier "NA" had also been dropped. After correction both calculations agree exactly (PFOS 26,098 points, 1,678 first and 1,625 later exceedances; PFOA 26,095, 1,596 and 1,532).
+
+Effect: 105 of 342 numbers in the text changed, nearly all in the last digit. Two findings changed: the proposed model is now slightly worse than plain boosting for PFOS, and the gain from a second sample is no longer clear for PFOA. All confirmatory tests in California and France kept their outcome. The leakage test had compared rows instead of dates and could not see the error; it now compares dates.
 
 ## 5. Rejection risk
 
@@ -74,7 +80,7 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the th
 1. Fill in names, affiliations, corresponding author, funding, contributions and competing interests.
 2. Check the code, results, references and text, then complete the bracketed sentence on language-model use.
 3. Archive the repository (for example on Zenodo) and add the URL and DOI.
-4. Confirm the quartile in JCR and the article processing charge on the publisher's site.
+4. The charge is US$4,090 / £2,990 / €3,290 plus tax; ask for any waiver when submitting. The journal is Q1 in SCImago; confirm JCR if your institution needs it. See `manuscript/submission_guide.md`.
 5. Complete the reporting summary and editorial policy checklist when asked.
 6. Check that the DOI in the data and code statements points to the archived version that includes all four protocols.
 7. Search once more for new papers on UCMR 5 follow-up.

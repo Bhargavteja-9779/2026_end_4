@@ -5,27 +5,27 @@
   "people": 304080959.0
  },
  "later": {
-  "systems": 1231,
-  "people": 57903424.0
+  "systems": 1229,
+  "people": 57890173.0
  },
  "missed_mcl": {
-  "systems": 218,
-  "people": 9226798.0
+  "systems": 217,
+  "people": 9225622.0
  },
  "missed_any": {
   "systems": 122,
-  "people": 3409193.0
+  "people": 3412534.0
  },
  "visits_either": {
-  "first_over": 2274,
-  "extra": 2546,
-  "found": 182,
-  "per_found": 13.989010989010989,
+  "first_over": 2273,
+  "extra": 2533,
+  "found": 180,
+  "per_found": 14.072222222222223,
   "ci": [
-   12.155492669533235,
-   16.351250801110872
+   12.208313679245284,
+   16.460679824561403
   ],
-  "random_per_found": 57.54830917874396,
+  "random_per_found": 57.69007263922518,
   "lab_cost": 309
  }
 }
