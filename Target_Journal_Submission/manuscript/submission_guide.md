@@ -37,7 +37,7 @@ The article charge is £2,990 / US$4,090 / €3,290 plus tax (publisher page, 23
 | Why does the machine learning model not help? | It ranks better but misses no fewer exceedances at equal workload. Limiting it to the predictors available elsewhere does not remove its gain in the national data; Fig. 3b, Supplementary Table 16 |
 | Most points have one later sample. Is the outcome reliable? | Limits paragraph; points with three later samples give the same result (Supplementary Table 7) |
 | Were points with detections sampled again more often? | Yes in California and France. Weighting keeps the advantage of the rule but raises the misses (Supplementary Table 9) |
-| Could laboratory batches explain the changes? | Same-day results analysed on different dates agree closely; slower drift is not excluded (Fig. 4a; Supplementary Table 11; exploratory) |
-| Were the tests chosen after seeing the data? | Protocols 1 to 8 with their commits; section "Departures from the protocols" |
+| Could laboratory batches explain the changes? | Partly open. PFAS changed with nitrate and conductivity, measured by other methods (Fig. 4b; planned test). Large changes were rarer within a day than over weeks, but most same-day pairs with two analysis dates also used two methods, and slower drift is not excluded (Supplementary Table 11; exploratory) |
+| Were the tests chosen after seeing the data? | Protocols 1 to 9 with their commits; section "Departures from the protocols" |
 
 Fast, complete answers are the part of the review time that you control.

@@ -1,5 +1,6 @@
 """External validation on California wells (supplementary/PROTOCOL_2_external.md). Models are trained only on national data without California systems."""
-import json, numpy as np, pandas as pd
+import json, os, numpy as np, pandas as pd
+JOBS = int(os.environ.get('JOBS', 4))      # parallel processes; does not change results
 from joblib import Parallel, delayed
 from lightgbm import LGBMClassifier
 from sklearn.linear_model import LogisticRegression
@@ -8,6 +9,7 @@ from sklearn.preprocessing import StandardScaler
 from src import california, features, stats
 from src.data import PFAS
 from src.risk import threshold, evaluate
+from experiments.batches import wmed
 PORT = ['y1','y1_det','co_n','co_max','co_sum']+[f'c_{p}' for p in PFAS]+['sib_n','sib_max','sib_mean','sib_frac','gw','large','sin','cos']
 A = ('PFOS','PFOA'); AT = 4.05; TG = (.05, .1, .2)
 
@@ -36,13 +38,16 @@ lz = lambda x: np.column_stack([np.log1p(x.y1), x.y1_det]).astype(float)
 lr = lambda x, y: make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(lz(x), y)
 def top(s, k, seed=0): f = np.zeros(len(s), bool); f[np.lexsort((np.random.default_rng(seed).random(len(s)), -s))[:k]] = True; return f
 
+def upto(s, w, total, seed=0):
+    """Points in order of score until their summed weight reaches the total; the same as top() for equal weights."""
+    o = np.lexsort((np.random.default_rng(seed).random(len(s)), -s)); f = np.zeros(len(s), bool); f[o[:np.searchsorted(np.cumsum(w[o]), total*(1-1e-12))+1]] = True; return f
 def compare(D, tgt, any_, unit, B, score=None, base=None, wt=None):
     """C1 to C3 on one table with optional sampling weights."""
     wt = np.ones(len(D)) if wt is None else wt; W = np.array(list(stats.boot_weights(unit, B)))*wt; I = wt[None]; o = dict(n=len(D), systems=int(len(set(unit))), pos=int(D.sum()))
     ms = lambda V, f: V@(D&~f)/(V@D); rnd = lambda V: ms(V, tgt)*(1-(V@(any_&~tgt))/(V@~tgt)); q = lambda p, d: dict(est=float(p), ci=stats.ci(d[np.isfinite(d)]), p=stats.boot_p(d[np.isfinite(d)]))
     o.update(followup_target=float((I@tgt)[0]/I.sum()), followup_any=float((I@any_)[0]/I.sum()), miss_target=q(ms(I, tgt)[0], ms(W, tgt)), miss_any=q(ms(I, any_)[0], ms(W, any_)), miss_random=float(rnd(I)[0]), C1=q(ms(I, any_)[0]-rnd(I)[0], ms(W, any_)-rnd(W)))
     if score is not None:
-        g = top(score, int(any_.sum())); o['miss_model'] = q(ms(I, g)[0], ms(W, g)); o['C3'] = q(ms(I, g)[0]-ms(I, any_)[0], ms(W, g)-ms(W, any_)); d = D.astype(float); P = Parallel(n_jobs=4)
+        g = upto(score, wt, wt[any_].sum()); o['followup_model'] = float((I@g)[0]/I.sum()); o['miss_model'] = q(ms(I, g)[0], ms(W, g)); o['C3'] = q(ms(I, g)[0]-ms(I, any_)[0], ms(W, g)-ms(W, any_)); d = D.astype(float); P = Parallel(n_jobs=JOBS)
         a = np.array(P(delayed(lambda w: (stats.wap(d, score, w), stats.wap(d, base, w)))(w) for w in W)); a0, b0 = stats.wap(d, score, wt), stats.wap(d, base, wt); o['ap_model'], o['ap_index'], o['C2'] = q(a0, a[:, 0]), q(b0, a[:, 1]), q(a0-b0, a[:, 0]-a[:, 1])
         r = stats.metrics(d, score); o['auroc_model'], o['brier_model'], o['cal_slope'] = r['auroc'], r['brier'], r['cal_slope']; o['auroc_index'] = stats.metrics(d, base)['auroc']
     return o
@@ -91,7 +96,7 @@ def estimate(W, dup, cfg, out):
     for a in A:
         o = {}; tb = {c: table(w, a, c) for c in (False, True)}; m = tb[False][3]; u = m.PWSID.values
         o['X1'] = {'native': x1(tb[False][0], tb[False][1], u, B), 'national limits': x1(tb[True][0], tb[True][1], u, B)}; z = table(w, a, False, horizon=395); o['X1']['native, 13 months'] = x1(z[0], z[1], u, B)
-        q = quarters(w, a); q['k'] = q.groupby('ps').cumcount(); first = q[q.k == 0].set_index('ps').q; q['l'] = q.q-q.ps.map(first); Q = q[q.l.between(1, 4)].groupby('ps')[a].agg(['mean','size']); r4 = Q[Q['size'] == 4]['mean'].reindex(m.index); o['X1']['native, next four quarters'] = x1(tb[False][0], (r4 >= AT).astype(float).where(r4.notna()).values, u, B)
+        q = quarters(w, a); q['k'] = q.groupby('ps').cumcount(); i0 = w.ps.map(m.date); z = quarters(w[(w.date-i0).dt.days >= 30], a); z['l'] = z.q-z.ps.map(m.date.dt.year*4+m.date.dt.quarter); Q = z[z.l.between(1, 4)].groupby('ps')[a].agg(['mean','size']); r4 = Q[Q['size'] == 4]['mean'].reindex(m.index); o['X1']['native, next four quarters'] = x1(tb[False][0], (r4 >= AT).astype(float).where(r4.notna()).values, u, B)
         # X2: same outcome (native), predictors at native or national limits
         k = np.isfinite(tb[False][1]); D = tb[False][1][k] == 1; uu = u[k]; BW = np.array(list(stats.boot_weights(uu, B))); s = {n: _cv(tb[c][0][k][PORT], D.astype(int), uu, cfg, cfg['seeds'][:3]) for n, c in (('native', False), ('national limits', True))}
         o['X2'] = {n: dict(ap=stats.metrics(D, v)['ap'], auroc=stats.metrics(D, v)['auroc'], miss={str(f): float((D&~top(v, int(f*len(D)))).sum()/D.sum()) for f in (.05, .1, .2, .3, .4)}) for n, v in s.items()}
@@ -107,9 +112,9 @@ def estimate(W, dup, cfg, out):
             if len(z) < 2: continue
             v, t = np.log(z[a].values), z.date.values.astype('datetime64[D]').astype(int); i, j = np.triu_indices(len(v), 1); L.append(pd.DataFrame({'pw': pw, 'ps': ps, 'lag': np.abs(t[j]-t[i]), 's': (v[j]-v[i])**2/2, 'same': (z.lab.values[i] == z.lab.values[j])&(z.lab.values[i] > 0)}))
         L = pd.concat(L); L['bin'] = pd.cut(L.lag, [0, 45, 135, 270, 450, 900, 1500, 4000]); c = L.groupby(['bin','pw','ps'], observed=True).s.mean().reset_index()
-        def bs(z): e = np.array(list(stats.boot_weights(z.pw.values, B))); return stats.ci(np.sqrt(e@z.s.values/e.sum(1)))
-        o['X3']['by_lag'] = [dict(lag=[int(b.left), int(b.right)], wells=len(z), sd_log=float(np.sqrt(z.s.mean())), ci=bs(z)) for b, z in c.groupby('bin', observed=True)]
-        c = L[L.same].groupby(['bin','pw','ps'], observed=True).s.mean().reset_index(); o['X3']['by_lag_same_lab'] = [dict(lag=[int(b.left), int(b.right)], wells=len(z), sd_log=float(np.sqrt(z.s.mean())), ci=bs(z)) for b, z in c.groupby('bin', observed=True)]; o['X3']['share_pairs_same_lab'] = float(L.same.mean())
+        def bs(z): e = np.array(list(stats.boot_weights(z.pw.values, B))); m_ = np.sqrt(wmed(z.s.values, np.vstack([np.ones(len(z)), e]))); return dict(sd_log=float(np.sqrt(z.s.mean())), ci=stats.ci(np.sqrt(e@z.s.values/e.sum(1))), median_sd=float(m_[0]), median_ci=stats.ci(m_[1:]))      # median well: protocol 9
+        o['X3']['by_lag'] = [dict(lag=[int(b.left), int(b.right)], wells=len(z), **bs(z)) for b, z in c.groupby('bin', observed=True)]
+        c = L[L.same].groupby(['bin','pw','ps'], observed=True).s.mean().reset_index(); o['X3']['by_lag_same_lab'] = [dict(lag=[int(b.left), int(b.right)], wells=len(z), **bs(z)) for b, z in c.groupby('bin', observed=True)]; o['X3']['share_pairs_same_lab'] = float(L.same.mean())
         # X4: decisions from the last k of the first four sampled quarters against the mean of the next four
         n = q.groupby('ps').size(); z = q[q.ps.isin(n[n >= 8].index)]; V = z[z.k < 8].pivot(index='ps', columns='k', values=a); sp = _span(z); pu = z.drop_duplicates('ps').set_index('ps').PWSID.reindex(V.index).values; V = V.values; T = V[:, 4:].mean(1) >= AT; E = np.array(list(stats.boot_weights(pu, B))); o['X4'] = dict(n=len(V), systems=int(len(set(pu))), pos=int(T.sum()), span_quarters=sp, by_k={})
         near = (V[:, 4:].mean(1) >= 2)&(V[:, 4:].mean(1) <= 8)
@@ -128,6 +133,7 @@ def estimate(W, dup, cfg, out):
     (out/'x_estimates.json').write_text(json.dumps(O, indent=1, default=float))
 def frames(w): return {'wells': w[(w.typ == 'WL')&(w.process == 0)], 'points': w[~((w.typ == 'WL')&(w.process == 0))&w.typ.isin(['WL','TP','IN','SP','CH','IG'])]}
 
+PS = [c for c in PORT if c != 'gw']      # the source of the water is not recorded in the five states
 def states(w, t, h, cfg, out):
     """C1 to C3 and X1 in five other states (secondary set of the protocol). The national model excludes California and is trained without the systems of the state tested."""
     O = {}; 
@@ -135,8 +141,8 @@ def states(w, t, h, cfg, out):
         xn, yn, mn = features.make(t, h, a, cfg); O[a] = {}; Z = []
         for st in [*sorted(w.State.unique()), 'all']:
             if st != 'all':
-                k = ~mn.State.isin(['CA', st]).values; x, D, late, m, nq = table(w[w.State == st], a, True); r = np.isfinite(D); xr, d, u = x[r], D[r] == 1, m.PWSID.values[r]; X, Y = xn.loc[k, PORT], yn.D.values[k]
-                sc = np.mean([gb(X, Y, s, cfg).predict_proba(xr[PORT].values.astype(float))[:, 1] for s in cfg['seeds']], 0); bs = lr(X, Y).predict_proba(lz(xr))[:, 1]; Z.append((xr, d, u, sc, bs, table(w[w.State == st], a, False)))
+                k = ~mn.State.isin(['CA', st]).values; x, D, late, m, nq = table(w[w.State == st], a, True); r = np.isfinite(D); xr, d, u = x[r], D[r] == 1, m.PWSID.values[r]; X, Y = xn.loc[k, PS], yn.D.values[k]
+                sc = np.mean([gb(X, Y, s, cfg).predict_proba(xr[PS].values.astype(float))[:, 1] for s in cfg['seeds']], 0); bs = lr(X, Y).predict_proba(lz(xr))[:, 1]; Z.append((xr, d, u, sc, bs, table(w[w.State == st], a, False)))
             else: xr = pd.concat([z[0] for z in Z]); d, u, sc, bs = [np.concatenate([z[i] for z in Z]) for i in (1, 2, 3, 4)]
             tg, an = xr.y1.values > 0, (xr.y1.values > 0)|(xr.co_n.values > 0); o = compare(d, tg, an, u, cfg['boot'], sc, bs); o['X1 national limits'] = x1(xr, d.astype(float), u, cfg['boot'])
             if st != 'all': q = Z[-1][5]; o['X1 native'] = x1(q[0], q[1], q[3].PWSID.values, cfg['boot'])

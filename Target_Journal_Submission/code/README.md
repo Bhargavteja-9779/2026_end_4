@@ -19,6 +19,8 @@ Compact tables built from EPA files are included in `data/processed/`, so nothin
     python -c "from src import california; california.build_records()"     # single PFOS and PFOA results with analysis date, laboratory and method
     python -m src.states <export.csv>        # other states: export "Drinking Water (State) Data" by hand from EPA PFAS Analytic Tools
 
+Each reader writes what became of every record (number, non-detect, or left out and why) to `data/processed/reader_counts.json`; unknown text is counted and printed.
+
 EPA replaces the UCMR 5 file from time to time. The script checks the SHA-256 of the release analysed (October 2026) and warns if yours differs; results may then change.
 UCMR data are US Government works.
 
@@ -30,7 +32,7 @@ UCMR data are US Government works.
     python run_all.py --mode full --stages e8,e11    # selected stages (e9, e11 and e14 need e2 first)
     python ../manuscript/build.py            # needs pandoc and LibreOffice
 
-The full run takes about 23 minutes on 4 CPU cores. Settings, seeds and thresholds are in `config/default.json`.
+The full run takes about 55 minutes on 4 CPU cores (sum of `results/experiment_logs`; e3, e5 and e7 take most of it). `JOBS=3` limits the number of parallel processes. Settings, seeds and thresholds are in `config/default.json`.
 
 ## Layout
 
@@ -41,6 +43,7 @@ The full run takes about 23 minutes on 4 CPU cores. Settings, seeds and threshol
 | `src/cre.py` | censored random-effects model |
 | `src/models.py` | all methods compared |
 | `src/risk.py` | conformal risk control |
+| `src/counts.py` | record of values read and left out |
 | `src/stats.py` | metrics, cluster bootstrap, Holm correction |
 | `src/figures.py` | figures and tables, read only from `results/` |
 | `experiments/suite.py` | experiments e1 to e14 and external stages x1 to x12 |
@@ -73,12 +76,12 @@ The full run takes about 23 minutes on 4 CPU cores. Settings, seeds and threshol
 | x9 | any-PFAS rule against the federal trigger levels (protocol 5) | `x_trigger.json` |
 | x10 | disagreement by reported treatment (protocol 6) | `x_treatment.json` |
 | e14 | national models with the predictors of the external models (protocol 8, exploratory; needs e2) | `e14_matched_models.json` |
-| x12 | variation and correlation of same-day results by analysis date (protocol 8, exploratory) | `x_batches.json` |
+| x12 | variation and correlation of same-day results by analysis date (protocols 8 and 9, exploratory) | `x_batches.json` |
 | x11 | any-PFAS rule against detections of PFOA or PFOS plus random points; later results of unconfirmed exceedances (protocol 7, exploratory) | `x_baseline.json` |
 
 Tables are numbered in the order in which the paper cites them: `tables/Table_1.csv` and `Table_2.csv` in the main text, `Table_S1.csv` to `Table_S24.csv` in the supplement. Figures follow the same scheme (`Figure_1` to `Figure_4`, `Figure_S1` to `Figure_S7`).
 
-Protocols, each committed before the results concerned were tabulated: `../supplementary/PROTOCOL_2_external.md` (California), `../supplementary/PROTOCOL_3_france_and_mechanism.md` , `../supplementary/PROTOCOL_4_use_in_practice.md` (written after those outcomes had been used for other tests), `../supplementary/PROTOCOL_5_federal_trigger.md`, `../supplementary/PROTOCOL_6_treatment.md`, `../supplementary/PROTOCOL_7_baseline_and_later_results.md` and `../supplementary/PROTOCOL_8_batches_and_matched_models.md` (both exploratory, written after all other results were known). `../results/correction_before.json` keeps the values from before the corrections described in the Methods.
+Protocols, each committed before the results concerned were tabulated: `../supplementary/PROTOCOL_2_external.md` (California), `../supplementary/PROTOCOL_3_france_and_mechanism.md` , `../supplementary/PROTOCOL_4_use_in_practice.md` (written after those outcomes had been used for other tests), `../supplementary/PROTOCOL_5_federal_trigger.md`, `../supplementary/PROTOCOL_6_treatment.md`, `../supplementary/PROTOCOL_7_baseline_and_later_results.md` and `../supplementary/PROTOCOL_8_batches_and_matched_models.md` (both exploratory, written after all other results were known) and `../supplementary/PROTOCOL_9_corrections_after_review_4.md` (typical and large changes in wells, corrections after an internal review). `../results/correction_before.json` keeps the values from before the corrections described in the Methods.
 Independent recalculation from the raw files, without project code: `python independent_check_us.py`, `python independent_check_france.py` , `python independent_check_states.py [EPA export]`, `python independent_check_trigger.py`, `python independent_check_treatment.py`, `python independent_check_batches.py` and `python independent_check_models.py` (about one minute each, the last several minutes; the raw files must have been downloaded).
 
 The protocol, committed before any model was fitted, is `../supplementary/PROTOCOL.md`.

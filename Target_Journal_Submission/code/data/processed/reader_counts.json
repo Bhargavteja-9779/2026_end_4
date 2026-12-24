@@ -1,0 +1,74 @@
+{
+ "California wells, other constituents (non-detects not used)": {
+  "records": 451845,
+  "became": {
+   "non-detect": 42163,
+   "number": 409682
+  }
+ },
+ "California, PFAS": {
+  "records": 1013650,
+  "became": {
+   "left out: limit above 4 ng/L": 1034,
+   "non-detect": 792835,
+   "number": 219781
+  }
+ },
+ "California, single PFOS and PFOA results": {
+  "records": 177274,
+  "became": {
+   "left out: limit above 4 ng/L": 1034,
+   "non-detect": 118645,
+   "number": 57595
+  }
+ },
+ "Five states": {
+  "records": 273125,
+  "became": {
+   "left out: field blank": 45,
+   "left out: limit above 4 ng/L": 1609,
+   "left out: neither concentration nor limit": 35,
+   "left out: no single sampling point": 2721,
+   "non-detect": 188778,
+   "number": 79937
+  }
+ },
+ "France, single PFAS": {
+  "records": 380704,
+  "became": {
+   "left out: limit above 4 ng/L": 2462,
+   "left out: no value": 13,
+   "left out: not measured": 62,
+   "left out: traces, not quantified": 33,
+   "non-detect": 330864,
+   "number": 47270
+  }
+ },
+ "France, sum of 20 PFAS": {
+  "records": 34588,
+  "became": {
+   "left out: no value": 1,
+   "left out: not measured": 6,
+   "non-detect": 22292,
+   "number": 12289
+  }
+ },
+ "UCMR 3": {
+  "records": 221831,
+  "became": {
+   "non-detect": 220679,
+   "number": 1152
+  }
+ },
+ "UCMR 5": {
+  "records": 929288,
+  "became": {
+   "non-detect": 871842,
+   "number": 57446
+  },
+  "rows_in_file": 1991977,
+  "systems_in_file": 10313,
+  "events_with_several_dates": 150,
+  "points_codes_against_dates": 722
+ }
+}

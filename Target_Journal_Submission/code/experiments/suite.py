@@ -1,11 +1,12 @@
 """All experiments. Every function writes machine-readable output to results/."""
-import json, time, numpy as np, pandas as pd
+import json, os, time, numpy as np, pandas as pd
+JOBS = int(os.environ.get('JOBS', 4))      # parallel processes; does not change results
 from joblib import Parallel, delayed
 from src import data, features, stats
 from src.models import MODELS, fit_predict, cre_scores
 from src.risk import threshold, evaluate
 from src.features import add_geo
-P = Parallel(n_jobs=4)
+P = Parallel(n_jobs=JOBS)
 def setup(cfg):
     t, h = data.load(); S = {}
     for a in cfg['targets']:
@@ -101,7 +102,14 @@ def e6(S, cfg, out, cut='2024-06-30'):
                 for al in cfg['alphas']: e = evaluate(v[n:], yy[te], u[te], threshold(v[:n], yy[ca], u[ca], al)); b[f'miss_{al}'], b[f'follow_{al}'] = e['miss_unit'], e['followup']
                 R.append(b)
     pd.DataFrame(R).to_csv(out/'e6_temporal.csv', index=False)
-def _rob(a, S, cfg, s, k, kind, lv):
+def _sib(x, first, lv):
+    """First results of other entry points of the system dated on or before that of the entry point, censored at lv."""
+    s = first.sort_values('date'); r = {}
+    for _, q in s.groupby('PWSID', sort=False):
+        dt, v, e = q.date.values, np.where(q.y1.values < lv, 0., q.y1.values), q.index; k = np.searchsorted(dt, dt, side='right')
+        for i in range(len(q)): w = np.delete(v[:k[i]], i); r[e[i]] = (len(w), w.max(), w.mean(), (w > 0).mean()) if len(w) else (0, 0., 0., 0.)
+    return pd.DataFrame.from_dict(r, orient='index', columns=['sib_n','sib_max','sib_mean','sib_frac']).reindex(x.index)
+def _rob(a, S, cfg, s, k, kind, lv, first=None):
     x, y, m, Y = S[a]; f = gfolds(m.PWSID.values, cfg['folds'], s); te = np.flatnonzero(f == k); tr = np.flatnonzero(f != k); r = np.random.default_rng(1000*s+k); xt = None; cc = ['y1','co_max','co_sum']+[c for c in x if c.startswith('c_')]
     if kind == 'train_fraction': u = np.unique(m.PWSID.values[tr]); tr = tr[np.isin(m.PWSID.values[tr], r.choice(u, int(lv*len(u)), replace=False))]
     elif kind == 'lab_error_cv':
@@ -111,11 +119,13 @@ def _rob(a, S, cfg, s, k, kind, lv):
     elif kind == 'reporting_limit': 
         xt = x.copy().astype(float); xt.loc[xt.y1 < lv, 'y1'] = 0; xt['y1_det'] = (xt.y1 > 0)*1.
         for c in cc[3:]: xt.loc[xt[c] < lv, c] = 0
+        for c, v in _sib(x, first, lv).items(): xt[c] = v      # protocol 9: earlier first results of the same system are censored too; location rates are not
         C = xt[cc[3:]]; xt['co_max'], xt['co_sum'], xt['co_n'] = C.max(axis=1), C.sum(axis=1), (C > 0).sum(axis=1)
     return a, kind, lv, s, te, fit_predict(['logit_index','logit_full','gbm','cre_gb'], x, m, Y, y.D.values, tr, te, s, cfg, xte=xt)
 def e7(S, cfg, out):
     L = [('train_fraction', v) for v in (.05, .1, .25, .5, 1.)]+[('lab_error_cv', v) for v in (.1, .2, .3)]+[('reporting_limit', v) for v in (5., 6., 8.)]
-    J = P(delayed(_rob)(a, S, cfg, s, k, *l) for a in S for l in L for s in cfg['seeds'][:3] for k in range(cfg['folds'])); O = {}; R = []
+    t, _ = data.load(); F = {a: t[t[a].notna()].sort_values(data.KEY+['date','SampleEventCode']).assign(ep=lambda z: z[data.KEY].agg('|'.join, axis=1), y1=lambda z: z[a]).drop_duplicates('ep').set_index('ep')[['PWSID','date','y1']] for a in S}
+    J = P(delayed(_rob)(a, S, cfg, s, k, *l, F[a]) for a in S for l in L for s in cfg['seeds'][:3] for k in range(cfg['folds'])); O = {}; R = []
     for a, kd, lv, s, te, p in J:
         for q, v in p.items(): O.setdefault((a, kd, lv, s, q), np.empty(len(S[a][0])))[te] = v
     for (a, kd, lv, s, q), v in O.items(): R.append(dict(target=a, kind=kd, level=lv, seed=s, model=q, **stats.metrics(S[a][1].D.values, v)))

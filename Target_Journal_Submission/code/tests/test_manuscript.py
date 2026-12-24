@@ -7,7 +7,8 @@ M = Path(__file__).resolve().parents[2]/'manuscript'; T = (M/'Final_Manuscript_t
 def test_no_unfilled_values(): assert '{{' not in T and 'nan' not in T.lower().split()
 def test_no_typed_results():
     """Decimals in the Results template must come from result files, apart from the regulatory limit and the stated error size."""
-    t = (M/'manuscript.md').read_text(); r = t[t.index('# Results'):t.index('# Discussion')]; r = re.sub(r'\{\{\w+\}\}|width=[\d.]+in', '', r); assert set(re.findall(r'\d+\.\d+', r)) <= {'4.0', '4.05', '0.2'}
+    t = (M/'manuscript.md').read_text(); u = re.sub(r'\{\{\w+\}\}', '', t[t.index('# Abstract'):t.index('# Data availability')]); assert set(re.findall(r'\d+,\d{3}(?:,\d{3})*', u)) <= {'3,300', '10,000', '1,000', '2,000', '3,000', '8,800', '1,534'} and not re.search(r'\b\d+ (?:sampling )?events', u)      # system sizes, settings and numbers of cited studies
+    r = t[t.index('# Results'):t.index('# Discussion')]; r = re.sub(r'\{\{\w+\}\}|width=[\d.]+in', '', r); assert set(re.findall(r'\d+\.\d+', r)) <= {'4.0', '4.05', '0.2'}
 def test_limits():
     a = re.search(r'# Abstract\n\n(.*?)\n\n#', T, re.S).group(1); assert len(a.split()) <= 150; assert len(re.search(r'# (.*?) \{', T).group(1).split()) <= 15; assert len(re.findall(r'^\d+\\\. ', T, re.M)) <= 60
 def test_numbered_in_order_of_citation():
@@ -69,7 +70,7 @@ def test_place_in_the_federal_rule():
     i, d = T[T.index('# Introduction'):T.index('# Results')], T[T.index('# Discussion'):T.index('# Methods')]; assert 'starts with quarterly sampling' in i and 'below the trigger levels' in i and 'does not fill a gap in the federal rule' in d and 'whatever the other PFAS show' in d
 def test_negative_results_stay_in_the_main_text():
     r = T[T.index('# Results'):T.index('# Discussion')]
-    for s in ('brought no improvement', 'This gain did not transfer', 'did not pass its planned test', 'were not clear', 'not confirmed as a prompt', 'Averaging more recent samples did not help', 'No concentration gave a safe lower cut-off', 'clear only in Massachusetts', 'remained hard to foresee', 'but not for PFOA', 'miss rates exceeded the target', 'slower laboratory drift could contribute', 'so this says nothing about the cause', 'it made no difference'): assert s in r, s
+    for s in ('brought no improvement', 'This gain did not transfer', 'did not pass its planned test', 'were not clear', 'not confirmed as a prompt', 'Averaging more recent samples did not help', 'No concentration gave a safe lower cut-off', 'clear only in Massachusetts', 'remained hard to foresee', 'but not for PFOA', 'miss rates exceeded the target', 'slower laboratory drift could contribute', 'date and method cannot be separated', 'so this says nothing about the cause', 'it made no difference'): assert s in r, s
 def test_like_for_like_models_and_weighting():
     """The transfer claim rests on the restricted national models; weighted misses are given for both sources; no result is called 'next year'."""
     m = json.loads((R/'results/e14_matched_models.json').read_text()); c, f = (json.loads((R/f'results/{k}.json').read_text()) for k in ('x_confirmatory','x_france')); r = T[T.index('# Results'):T.index('# Discussion')]
@@ -78,9 +79,13 @@ def test_like_for_like_models_and_weighting():
         for o in (c[t]['wells_ipw'], f[t]['weighted']): assert f"{100*o['miss_any']['est']:.1f}%" in r and f"{100*o['miss_random']:.1f}%" in r
     assert 'the restricted model' in r and 'next year' not in T and 'probably understate the misses' in r and 'weaker random baseline' in T[:T.index('# Introduction')]
 def test_batches():
-    """Same-day results analysed on two dates: variation, share left for changes between dates, and the withdrawn argument on PFOS and PFOA."""
+    """Same-day results against results weeks apart: large changes, median well, the confounding of date and method, and the withdrawn arguments."""
     b = json.loads((R/'results/x_batches.json').read_text()); r = T[T.index('# Results'):T.index('# Discussion')]; assert (R/'supplementary/PROTOCOL_8_batches_and_matched_models.md').exists()
-    for t in ('PFOS','PFOA'): s = b[t]['primary']['share_not_batch']; assert s['ci'][0] > .5 and f"{100*s['est']:.0f}% ({'95% CI ' if t == 'PFOS' else ''}{100*s['ci'][0]:.0f} to {100*s['ci'][1]:.0f}%)" in r
+    K = ('same day, one analysis date','same day, two analysis dates','1 to 45 days apart'); a, d = T[T.index('# Abstract'):T.index('# Introduction')], T[T.index('# Discussion'):T.index('# Methods')]; s2 = (R/'tables/Table_S11.csv').read_text()
+    for t in ('PFOS','PFOA'):
+        q = b[t]['typical']['primary']; assert q['45 days minus two dates']['large_wells']['ci'][0] > 0 and f"{100*q[K[2]]['top5_share']:.0f}%" in r and f"{100*q[K[1]]['two_methods']/b[t]['primary']['n'][K[1]]['pairs']:.0f}%" in r and all(f"{100*q[k]['median_sd']['est']:.1f}%" in r and f"{100*q[k]['large_wells']['est']:.0f}%" in r for k in K)
+    assert b['PFOS']['typical']['primary']['45 days minus two dates']['median_sd']['ci'][0] < 0 and 'date and method cannot be separated' in r and 'varied no more over weeks' in r and 'came from a minority' in r and 'minority of wells' in d and 'Two methods (%)' in s2
+    assert 'ame-day' not in a and 'nitrate changes' in a and 'A plausible cause is' in d and not re.search(r'agreed within about a tenth|suggesting the water', T)
     assert b['together']['same day, two analysis dates']['ci'][0] > 0 and 'but not between same-day results' not in T
 def test_prior_work_and_novelty():
     """The closest precedent, the overlapping deposit and EPA's assumption are stated; the novelty claim does not rest on risk control."""
@@ -88,3 +93,8 @@ def test_prior_work_and_novelty():
     for s in ('closest precedent concerns arsenic', 'overlaps directly with our first question', "EPA's simulations treat entry-point concentrations as constant", 'no study has measured nationally', 'judged monthly sampling of little use'): assert s in i, s
     assert 'miss rate is controlled' not in i and 'variability built into EPA' not in d and 'The idea is not new' in d and '40 CFR 141.24' in d
     assert not pd.read_csv(R/'tables/Table_2.csv').astype(str).apply(lambda c: c.str.contains('this study')).any().any()
+def test_corrections_after_review_4():
+    """French values below the threshold, the weighted comparison and the direction test are reported with their old values."""
+    f, o, m = (json.loads((R/f'results/{k}.json').read_text()) for k in ('x_france','correction_before','x_mechanism')); o = o['before protocol 9']; d = T[T.index('## Departures from the protocols'):T.index('## Use of a large language model')]
+    assert f"from {o['french_limit']['first_over']} to {f['french_limit']['first_over']}" in d and 'SEUIL’' in d and 'counting traces as non-detects changed no conclusion' in T and (R/'supplementary/PROTOCOL_9_corrections_after_review_4.md').exists()
+    assert all(abs(x['weighted']['followup_model']-x['weighted']['followup_any']) < .005 for x in (f['PFOS'], f['PFOA'])) and 'both more often than chance' not in T and all(m[t]['direction']['p'] < .01 for t in ('PFOS','PFOA'))

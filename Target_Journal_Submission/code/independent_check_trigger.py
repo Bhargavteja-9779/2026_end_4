@@ -21,11 +21,11 @@ if __name__ == '__main__':
         f={k:round(mean(v),4) for k,v in d[ds[0]].items()}; g=lambda k:f.get(k,0.)
         trig=g('PFOS')>=2 or g('PFOA')>=2 or any(g(k)>=5 for k in('PFHXS','PFNA','HFPO-DA')) or (g('HFPO-DA')+g('PFHXS')+g('PFNA'))/10+g('PFBS')/2000>=.5-1e-9
         T2.append(g('PFOS')>=2 or g('PFOA')>=2)
-        for t in Q4:          # outcome: mean of the next four calendar quarters, all sampled
+        for t in Q4:          # outcome: mean of the next four calendar quarters, all sampled, without results less than 30 days after the first
             z=C.defaultdict(list)
             for x in d:
-                if t in d[x]: z[x.year*4+(x.month-1)//3].append(round(mean(d[x][t]),4))
-            k=min(z); r=[mean(z[k+i]) for i in range(1,5) if k+i in z]
+                if t in d[x] and (x-ds[0]).days>=30: z[x.year*4+(x.month-1)//3].append(round(mean(d[x][t]),4))
+            k=ds[0].year*4+(ds[0].month-1)//3; r=[mean(z[k+i]) for i in range(1,5) if k+i in z]
             if len(r)==4: Q4[t].append((f[t]>=4.05-1e-9,mean(r)>=4.05-1e-9))
         L.append((trig,any(v>=LIMIT[k]-1e-9 for k,v in f.items()),trig or any(v>0 for v in f.values()),*[mean([mean(v) for v in q[t].values()])>=4.05-1e-9 for t in q]))
     print('points',len(L),'followed up (%): trigger, any PFAS at UCMR 5 limits, trigger or any PFAS',[round(100*mean([x[i] for x in L]),1) for i in range(3)])

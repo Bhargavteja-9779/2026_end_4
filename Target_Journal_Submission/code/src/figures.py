@@ -112,9 +112,10 @@ def fig3():
 def fig4():
     x, q, h, u = J('x_estimates.json'), J('x_extra.json'), J('x_mechanism.json'), J('x_batches.json'); f, ax = plt.subplots(1, 3, figsize=(7.2, 3.), gridspec_kw=dict(width_ratios=[1, 1, .8])); a = ax[0]; lab = ['Day 0, A','Day 0, B','≤1.5','1.5–4.5','4.5–9','9–15','15–30','30–50','>50']
     for i, t in enumerate(C):
-        z = x[t]['X3']; w = [u[t]['primary']['sd'][k] for k in ('same day, one analysis date','same day, two analysis dates')]; v = [k['est'] for k in w]+[b['sd_log'] for b in z['by_lag']]; xx = np.arange(9)+(i-.5)*.16; a.plot(xx[2:], v[2:], '-', color=C[t], lw=1.2); a.plot(xx, v, 'o', color=C[t], ms=4.5, mec='white', mew=.7, label=t)
-        for xi, b in zip(xx, w+z['by_lag']): a.plot([xi, xi], b['ci'], color=C[t], lw=1)
-    a.set_xticks(range(9), lab, fontsize=5.4, rotation=45); a.set_xlabel('Time between samples (months)'); a.set_ylabel('s.d. of one result (log scale)'); a.set_ylim(0, .5); a.set_title('a) Variation by time'); a.legend(loc='lower right'); a.grid(axis='y', color='#eeeeee')
+        z = x[t]['X3']; K = ('same day, one analysis date','same day, two analysis dates'); w = [u[t]['primary']['sd'][k] for k in K]; v = [k['est'] for k in w]+[b['sd_log'] for b in z['by_lag']]; xx = np.arange(9)+(i-.5)*.16; a.plot(xx[2:], v[2:], '-', color=C[t], lw=1.2); a.plot(xx, v, 'o', color=C[t], ms=4.5, mec='white', mew=.7, label=f'{t}, mean'); y = [u[t]['typical']['primary'][k]['median_sd'] for k in K]+[dict(est=b['median_sd'], ci=b['median_ci']) for b in z['by_lag']]; m = [k['est'] for k in y]
+        for xi, b in zip(np.r_[xx, xx], w+z['by_lag']+y): a.plot([xi, xi], b['ci'], color=C[t], lw=1, zorder=1)
+        a.plot(xx[2:], m[2:], '--', color=C[t], lw=1); a.plot(xx, m, 'o', color=C[t], mfc='white', ms=4, mew=1, label=f'{t}, median well')
+    a.set_xticks(range(9), lab, fontsize=5.4, rotation=45); a.set_xlabel('Time between samples (months)'); a.set_ylabel('s.d. of one result (log scale)'); a.set_ylim(0, .56); a.set_title('a) Variation by time'); a.legend(loc='upper left', fontsize=5.2, ncol=2, columnspacing=.5, handletextpad=.1, borderaxespad=.1); a.grid(axis='y', color='#eeeeee')
     a = ax[1]; L = [('nitrate','Nitrate'),('conductivity','Conductivity'),('chloride','Chloride'),('sulfate','Sulfate'),('solids','Dissolved\nsolids')]; y = np.arange(5)[::-1]
     for i, t in enumerate(C):
         for yy, (k, _) in zip(y, L): v = h[t]['M1'][k]; w = yy-(i-.5)*.3; a.plot(v['ci'], [w, w], color=C[t], lw=1.6); a.plot(v['est'], w, 'o', color=C[t], ms=4.5, mec='white', mew=.7)
@@ -147,8 +148,11 @@ def mech_table():
     pd.DataFrame(R, columns=['Compound','Compared with','Pairs','Wells','Systems','Size of change','P','Size, within wells','Signed change']).to_csv(TAB/'Table_S12.csv', index=False)
 def batch_table():
     """Variation between results of one well by sampling and analysis date (protocol 8)."""
-    O = J('x_batches.json'); K = ('same day, one analysis date','same day, two analysis dates','1 to 45 days apart'); N = {'primary': 'One laboratory', 'identical included': 'Identical same-day results included', 'same method': 'Same method', 'analysis dates 7 days apart or more': 'Analysis dates at least 7 days apart', 'any laboratory': 'Any laboratory', 'wells with both': 'Wells with both kinds of pairs'}; e = lambda v: f"{100*v['est']:.0f} ({100*v['ci'][0]:.0f} to {100*v['ci'][1]:.0f})"
-    pd.DataFrame([[t, n, *[f"{e(o['sd'][c])}; {o['n'][c]['pairs']:,}, {o['n'][c]['systems']}" for c in K], e(o['share_not_batch'])] for t in C for k, n in N.items() for o in [O[t][k]]], columns=['Compound','Pairs used','Same day, one analysis date','Same day, two analysis dates','1 to 45 days apart','Variance not explained by analysis date (%)']).to_csv(TAB/'Table_S11.csv', index=False)
+    O = J('x_batches.json'); K = {'same day, one analysis date': 'Same day, one date', 'same day, two analysis dates': 'Same day, two dates', '1 to 45 days apart': '1 to 45 days'}; N = {'primary': 'One laboratory', 'identical included': 'Identical same-day results included', 'same method': 'One method', 'analysis dates 7 days apart or more': 'Analysis dates at least 7 days apart', 'any laboratory': 'Any laboratory', 'wells with both': 'Wells with both kinds of pairs'}; e = lambda v: f"{100*v['est']:.1f} ({100*v['ci'][0]:.1f}–{100*v['ci'][1]:.1f})"; R = []
+    for t in C:
+        for k, n in N.items():
+            for c, l in K.items(): o, q, z = O[t][k], O[t]['typical'][k][c], O[t][k]['n'][c]; R.append([t, n, l, f"{z['pairs']:,}", z['wells'], z['systems'], f"{100*q['two_methods']/z['pairs']:.0f}", e(o['sd'][c]), e(q['median_sd']), e(q['large_wells']), f"{100*q['top5_share']:.0f}"])
+    pd.DataFrame(R, columns=['Compound','Pairs used','Time and analysis','Pairs','Wells','Systems','Two methods (%)','s.d. from mean variance (%)','s.d. of the median well (%)','Changes above 30% (% of pairs)','Variance in top 5% of wells (%)']).to_csv(TAB/'Table_S11.csv', index=False)
 def practice_tables():
     O = J('x_practice.json'); R = []; e = lambda v, k=3: f"{v['est']:.{k}f} [{v['ci'][0]:.{k}f}, {v['ci'][1]:.{k}f}]"; sh = lambda k, n: f'{100*k/n:.0f} ({n:,})' if n >= 20 else f'– ({n})'
     for i, b in enumerate(O['cells']['first']):

@@ -87,10 +87,11 @@ if __name__=='__main__':
             st=r['State'].strip(); a=r['Contaminant'].upper(); pt=r['Sample Point ID']
             if st not in('MA','NJ','VT','MI','IL') or a not in LIMIT or pt in('','MULT','-') or r['Sample Type']=='FB': continue
             v=num(r['Concentration (ng/L)']); m=re.search(r'([\d.]+(?:E-?\d+)?)\s*(UG/L)?',r['Reporting Level'],re.I)
+            if v is None and r['Detected']!='No' and not r['Reporting Level'].strip().startswith('<'): bad['five states, neither concentration nor limit']+=1; continue
             if v is None:
                 rl=float(m[1])*(1000 if m[2] else 1) if m else None; v=0.
                 if a in('PFOS','PFOA') and rl and rl>4.0000001: continue
             try: mo,da,ye=r['Sample Date'].split('/')
             except ValueError: continue
             k=r['PWSID']+'|'+pt; G[k][dt.date(int(ye),int(mo),int(da))][a].append(v); V[k]=r['PWSID']
-        tables(G,V,'Five states')
+        print('five states left out:',bad['five states, neither concentration nor limit']); tables(G,V,'Five states')

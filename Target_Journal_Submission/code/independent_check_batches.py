@@ -22,7 +22,7 @@ if __name__=='__main__':
     for s,p,u,d,a,t,l,m,v in R: D[s,p][d].append((d,a,t,l,m,v)); U[p]=u
     lev={k:mean([round(mean([r[5] for r in q]),4) for q in d.values()]) for k,d in D.items()}
     for s in('PFOS','PFOA'):
-        W=[C.defaultdict(list) for _ in range(3)]
+        W=[C.defaultdict(list) for _ in range(3)]; M=C.Counter()
         for (t,p),d in D.items():
             if t!=s or lev[t,p]<4: continue
             r=[x for q in d.values() for x in q if x[5]>0]
@@ -30,8 +30,10 @@ if __name__=='__main__':
                 for j in range(i):
                     a,b=r[i],r[j]; c=cls(a,b)
                     if c is None or a[3]!=b[3] or (c<2 and a[5]==b[5]): continue
-                    W[c][p].append(math.log(a[5]/b[5])**2/2)
+                    W[c][p].append(math.log(a[5]/b[5])**2/2); M[c]+=not a[4] or a[4]!=b[4]
         v=[mean([mean(q) for q in w.values()]) for w in W]; print(s,*[f'{n}: {sum(map(len,w.values()))} pairs, {len(w)} wells, {len({U[p] for p in w})} systems, s.d. {math.sqrt(x):.3f};' for n,w,x in zip(NAME,W,v)],f'share not explained by batches {100*(1-v[1]/v[2]):.0f}%')
+        for i,(n,w) in enumerate(zip(NAME,W)):          # protocol 9: median well, large changes, concentration, methods
+            z=sorted((mean(q) for q in w.values()),reverse=True); k=len(z); med=z[k//2] if k%2 else (z[k//2-1]+z[k//2])/2; big=math.log(1.3)**2/2; print('   ',n,f'median well s.d. {100*math.sqrt(med):.1f}%, changes above 30%: {100*mean([mean([x>big for x in q]) for q in w.values()]):.1f}% averaged over wells, {100*mean([x>big for q in w.values() for x in q]):.1f}% of pairs; top 5% of wells hold {100*sum(z[:max(1,round(.05*k))])/sum(z):.0f}% of the variance; two methods {100*M[i]/sum(map(len,w.values())):.0f}%')
     G=C.defaultdict(lambda:C.defaultdict(list))
     for s,p,u,d,a,t,l,m,v in R:
         if v>0 and max(lev.get(('PFOS',p),0),lev.get(('PFOA',p),0))>=4: G[p][(d,a,t,l,m)].append((s,v))
