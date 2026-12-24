@@ -108,8 +108,15 @@ def cite(s):
         return '^'+','.join(str(a) if a == b else (f'{a},{b}' if b == a+1 else f'{a}–{b}') for a, b in g)+'^'
     s = re.sub(r' ?\[(@[^\]]+)\]', f, s); assert not set(O)-set(B); return s.replace('{{REFS}}', '\n\n'.join(f'{i+1}. '.replace('. ', '\\. ')+B[k].replace('?. *', '? *') for i, k in enumerate(O))), O, set(B)-set(O)
 ABB = {'index_over_mcl': 'Index', 'target_detect': 'Target', 'any_pfas': 'Any', 'logit_index': 'LR-1', 'logit_full': 'LR', 'rf': 'RF', 'gbm': 'GB', 'cre': 'CRE', 'cre_gb': 'CRE-GB', 'rule: any target detection': 'Target', 'rule: index > 4': 'Index'}
+def widths(d, room=132):
+    """Relative column widths: the longest word always fits, the rest of the line is shared by content."""
+    lw = lambda t: max([len(w) for w in str(t).split()] or [1])
+    need = [max(6, int(1.4*lw(c))+3, int(1.2*max(map(lw, d.iloc[:, i])))+3) for i, c in enumerate(d.columns)]
+    more = [max(0, min(34, int(d.iloc[:, i].str.len().max())+2)-n) for i, n in enumerate(need)]
+    f = min(1, max(0, room-sum(need))/max(1, sum(more))); return [n+int(f*m) for n, m in zip(need, more)]
+
 def md_table(csv, cols=None, names=None):
-    d = pd.read_csv(csv, dtype=str, keep_default_na=False); d = d[cols] if cols else d; d.columns = names or d.columns; d = d.replace(ABB) if names else d; return '\n'.join(['| '+' | '.join(d.columns)+' |', '|'+'---|'*len(d.columns)]+['| '+re.sub(r'(?<!\w)-(?=\d)', '−', ' | '.join(r))+' |' for r in d.values.astype(str)])
+    d = pd.read_csv(csv, dtype=str, keep_default_na=False); d = d[cols] if cols else d; d.columns = names or d.columns; d = d.replace(ABB) if names else d; wd = widths(d); return '\n'.join(['| '+' | '.join(d.columns)+' |', '|'+'|'.join('-'*w for w in wd)+'|']+['| '+re.sub(r'(?<!\w)-(?=\d)', '−', ' | '.join(r))+' |' for r in d.values.astype(str)])
 def border(c, **k):
     b = c._tc.get_or_add_tcPr(); e = OxmlElement('w:tcBorders')
     for s in ('top','bottom'):
@@ -135,7 +142,7 @@ def style(path, number_lines=True, size=8):
         if p.style.style_id.startswith('Head'): continue
         pf = p.paragraph_format
         if pic: pf.keep_with_next = True; pf.space_before = Pt(8); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        elif cap: pf.line_spacing = 1.0; pf.space_after = Pt(12); pf.keep_with_next = t.startswith(('Table','Supplementary Table')); [setattr(r.font, 'size', Pt(9.5)) or setattr(r.font, 'italic', False) for r in p.runs]
+        elif cap: pf.line_spacing = 1.0; pf.keep_together = True; pf.space_after = Pt(12); pf.keep_with_next = t.startswith(('Table','Supplementary Table')); [setattr(r.font, 'size', Pt(9.5)) or setattr(r.font, 'italic', False) for r in p.runs]
         elif refs: pf.line_spacing = 1.0; pf.space_after = Pt(4); pf.left_indent, pf.first_line_indent = Inches(.32), Inches(-.32); [setattr(r.font, 'size', Pt(10)) for r in p.runs]
         elif i > 3: pf.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE; pf.space_after = Pt(8)
     for t in d.tables:

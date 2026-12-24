@@ -8,6 +8,4 @@ These are AI-assisted internal reviews. They are not peer review and no reviewer
 
 | Round | Reviewer | Recommendation | Review | Response | Backup before revision | Status |
 |---|---|---|---|---|---|---|
-| 1 | Methodology | Major revision | review_01.md | in progress | backups/before_response_01 | revising (resumed) |
-
-**Round 1 revision in progress.** Until `reviews/response_01.md` exists, do not submit the files in this folder; the last complete and tested version is commit 7d981f7.
+| 1 | Methodology | Major revision | review_01.md | response_01.md | backups/before_response_01 | done |

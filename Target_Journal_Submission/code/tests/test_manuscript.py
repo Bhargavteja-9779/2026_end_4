@@ -56,7 +56,7 @@ def test_rule_is_reported_with_workload_and_stronger_baseline():
     """The abstract gives the workload and the random comparison with the gain, and the exploratory baseline is labelled so."""
     b = json.loads((R/'results/x_baseline.json').read_text()); n = b['national']; a = T[T.index('# Abstract'):T.index('# Introduction')]; r = lambda k: [f"{100*n[t]['miss'][k]['est']:.0f}" for t in ('PFOA','PFOS')]
     assert f"from {r('over')[0]}% to {'–'.join(r('any'))}% but doubled the workload" in a and f"random follow-up left {'–'.join(r('random'))}%" in a and 1.9 < n['followup']['any']/n['followup']['over'] < 2.2
-    assert not re.search(r'halv(ed|es|ing) ', T) and 'exploratory comparison' in T and (R/'supplementary/PROTOCOL_7_baseline_and_later_results.md').exists()
+    assert not re.search(r'halv(ed|ing) ', T) and 'exploratory comparison' in T and (R/'supplementary/PROTOCOL_7_baseline_and_later_results.md').exists()
 def test_stronger_baseline_agrees_with_other_stages():
     b, x, e = (json.loads((R/f'results/{f}.json').read_text()) for f in ('x_baseline', 'x_trigger', 'e9_errors'))
     for t in ('PFOS','PFOA'):

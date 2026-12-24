@@ -37,7 +37,7 @@ Most entry points (74%) had only one later sample. For these, 'not confirmed' me
 **Table 1. Contradicted and missed exceedances by outcome and data set.** Not confirmed: share of first results above 4.0 ng/L not followed by a later mean above it. Missed: share of later exceedances that the first result did not show. Values in brackets are 95% confidence intervals from resampling whole systems. The last row starts from the latest of four quarters, not the first sample. Results at UCMR 5 reporting limits, except in the last two rows, which use results as reported. Points are those for PFOS; numbers for PFOA differ slightly.
 
 | Data and outcome | Points | PFOS not confirmed (%) | PFOS missed (%) | PFOA not confirmed (%) | PFOA missed (%) |
-|---|---|---|---|---|---|
+|----------------------------------|-----------|---------------|------------|---------------|------------|
 | National, all entry points | 26,098 | 22 (20–25) | 20 (18–22) | 25 (22–28) | 22 (19–24) |
 | National, one later sample | 19,297 | 18 (15–20) | 20 (18–23) | 22 (19–25) | 22 (19–25) |
 | National, three or more later samples | 6,390 | 38 (32–43) | 18 (14–23) | 34 (29–39) | 19 (15–24) |
@@ -70,7 +70,7 @@ Low values carry the information (Fig. 2c). California wells first reported betw
 **Table 2. Follow-up rules and the reporting limit they need.** Share of points followed up and of later exceedances missed, with 95% confidence intervals from resampling whole systems. Outcomes use results as reported by the laboratories; for rules that need 3 ng/L or more, results below UCMR 5 limits were treated as not detected. Random points: expected value when points are added at random up to the workload of the next row.
 
 | Data | Followed up when | Reporting limit needed (ng/L) | Followed up (%) | PFOS exceedances missed (%) | PFOA exceedances missed (%) |
-|---|---|---|---|---|---|
+|------------------|----------------------------------|---------------|--------------|------------------|------------------|
 | National | PFOA or PFOS above 4.0 ng/L | 4 | 9 | 16.3 (14.3–18.4) | 15.7 (13.6–17.8) |
 | National | PFOA or PFOS detected | 4 | 9 | 15.1 (13.1–17.1) | 14.6 (12.5–16.5) |
 | National | The same, plus random points | 4 | 18 | 13.6 (11.8–15.3) | 13.0 (11.2–14.8) |
