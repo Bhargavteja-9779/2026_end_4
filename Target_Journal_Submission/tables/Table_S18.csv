@@ -1,29 +1,41 @@
-Comparison,Data,Compound,n (systems),Estimate (95% CI),Adjusted P
-CRE-informed boosting minus gradient boosting (average precision),National,PFOS,"26,098 (10,228)",−0.0032 (−0.0055 to −0.0011),0.008
-CRE-informed boosting minus random forest (average precision),National,PFOA,"26,095 (10,228)",0.0001 (−0.0058 to 0.0071),0.885
-"Any-PFAS rule minus random follow-up (points missed, %)",California,PFOS,"6,252 (2,079)",−2.4 (−3.7 to −1.4),0.002
-"Any-PFAS rule minus random follow-up (points missed, %)",California,PFOA,"6,252 (2,079)",−5.9 (−7.9 to −4.1),0.002
-Model minus index result (average precision),California,PFOS,"6,252 (2,079)",0.029 (0.017 to 0.041),0.004
-Model minus index result (average precision),California,PFOA,"6,252 (2,079)",0.033 (0.004 to 0.058),0.024
-"Model minus any-PFAS rule (points missed, %)",California,PFOS,"6,252 (2,079)",0.4 (−0.7 to 1.7),0.960
-"Model minus any-PFAS rule (points missed, %)",California,PFOA,"6,252 (2,079)",0.6 (−0.7 to 2.0),0.960
-"Any-PFAS rule minus random follow-up (points missed, %)",France,PFOS,"6,005 (2,821)",−8.9 (−12.2 to −5.8),0.002
-"Any-PFAS rule minus random follow-up (points missed, %)",France,PFOA,"6,005 (2,821)",−6.0 (−9.5 to −3.0),0.002
-Model minus index result (average precision),France,PFOS,"6,005 (2,821)",0.110 (0.070 to 0.144),0.004
-Model minus index result (average precision),France,PFOA,"6,005 (2,821)",0.038 (−0.012 to 0.081),0.138
-"Model minus any-PFAS rule (points missed, %)",France,PFOS,"6,005 (2,821)",0.8 (−1.6 to 3.6),0.619
-"Model minus any-PFAS rule (points missed, %)",France,PFOA,"6,005 (2,821)",−1.9 (−5.0 to 0.6),0.494
-Rank correlation of change in PFAS with change in nitrate,California,PFOS,"3,665 pairs (118)",0.290 (0.221 to 0.340),0.004
-Rank correlation of change in PFAS with change in nitrate,California,PFOA,"3,341 pairs (110)",0.270 (0.187 to 0.337),0.004
-Rank correlation of change in PFAS with change in conductivity,California,PFOS,938 pairs (44),0.223 (0.134 to 0.296),0.004
-Rank correlation of change in PFAS with change in conductivity,California,PFOA,772 pairs (38),0.187 (0.096 to 0.259),0.004
-Table 3 minus index result (average precision),California,PFOS,"6,252 (2,079)",0.014 (0.004 to 0.023),0.016
-Table 3 minus index result (average precision),California,PFOA,"6,252 (2,079)",0.002 (−0.020 to 0.023),0.823
-Table 3 minus index result (average precision),France,PFOS,"6,005 (2,821)",0.038 (0.010 to 0.065),0.021
-Table 3 minus index result (average precision),France,PFOA,"6,005 (2,821)",−0.015 (−0.045 to 0.016),0.676
-"Reversed decisions, with minus without nitrate (average precision)",California,PFOS,"4,653 pairs (171)",0.060 (−0.004 to 0.118),0.102
-"Reversed decisions, with minus without nitrate (average precision)",California,PFOA,"4,564 pairs (171)",0.050 (0.001 to 0.093),0.102
-"Any PFAS added to federal trigger, minus random addition (points missed, %)",California,PFOS,"6,252 (2,079)",−0.1 (−0.6 to 0.2),0.760
-"Any PFAS added to federal trigger, minus random addition (points missed, %)",California,PFOA,"6,252 (2,079)",−0.4 (−1.0 to 0.1),0.408
-"Any PFAS added to federal trigger, minus random addition (points missed, %)",France,PFOS,"6,005 (2,821)",−2.1 (−3.9 to −0.4),0.064
-"Any PFAS added to federal trigger, minus random addition (points missed, %)",France,PFOA,"6,005 (2,821)",−0.8 (−2.6 to 0.9),0.760
+target,model,alpha,miss_unit,miss_ep,followup
+PFOA,any_pfas,0.05,0.0,0.0,1.0
+PFOA,any_pfas,0.1,0.04,0.034,0.7049
+PFOA,any_pfas,0.2,0.1036,0.0887,0.184
+PFOA,cre,0.05,0.0369,0.023,0.7466
+PFOA,cre,0.1,0.0956,0.0707,0.2598
+PFOA,cre,0.2,0.1962,0.1573,0.0862
+PFOA,cre_gb,0.05,0.0433,0.0285,0.3489
+PFOA,cre_gb,0.1,0.0943,0.0674,0.1778
+PFOA,cre_gb,0.2,0.2001,0.1648,0.076
+PFOA,gbm,0.05,0.045,0.0306,0.3463
+PFOA,gbm,0.1,0.0964,0.0699,0.1688
+PFOA,gbm,0.2,0.1968,0.1628,0.0769
+PFOA,logit_full,0.05,0.0458,0.0325,0.3525
+PFOA,logit_full,0.1,0.0928,0.0687,0.1912
+PFOA,logit_full,0.2,0.1973,0.1578,0.0809
+PFOA,logit_index,0.05,0.0,0.0,1.0
+PFOA,logit_index,0.1,0.0,0.0,1.0
+PFOA,logit_index,0.2,0.0299,0.0263,0.8872
+PFOA,rule: any target detection,,0.2321,0.1984,0.0635
+PFOA,rule: index > 4,,0.2501,0.2174,0.0612
+PFOS,any_pfas,0.05,0.0,0.0,1.0
+PFOS,any_pfas,0.1,0.038,0.0345,0.739
+PFOS,any_pfas,0.2,0.1073,0.0987,0.184
+PFOS,cre,0.05,0.0289,0.0196,0.7648
+PFOS,cre,0.1,0.0943,0.0729,0.2699
+PFOS,cre,0.2,0.197,0.1749,0.0752
+PFOS,cre_gb,0.05,0.0446,0.0317,0.4115
+PFOS,cre_gb,0.1,0.0966,0.0777,0.1966
+PFOS,cre_gb,0.2,0.2,0.1791,0.0712
+PFOS,gbm,0.05,0.0463,0.0337,0.4028
+PFOS,gbm,0.1,0.0977,0.0779,0.1971
+PFOS,gbm,0.2,0.1965,0.1766,0.0722
+PFOS,logit_full,0.05,0.0476,0.0389,0.4222
+PFOS,logit_full,0.1,0.0951,0.079,0.2129
+PFOS,logit_full,0.2,0.1973,0.1787,0.0723
+PFOS,logit_index,0.05,0.0,0.0,1.0
+PFOS,logit_index,0.1,0.0,0.0,1.0
+PFOS,logit_index,0.2,0.1169,0.1104,0.4762
+PFOS,rule: any target detection,,0.1979,0.1814,0.0666
+PFOS,rule: index > 4,,0.2171,0.1986,0.0643

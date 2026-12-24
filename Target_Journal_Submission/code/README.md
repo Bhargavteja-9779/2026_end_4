@@ -42,7 +42,7 @@ The full run takes about 23 minutes on 4 CPU cores. Settings, seeds and threshol
 | `src/risk.py` | conformal risk control |
 | `src/stats.py` | metrics, cluster bootstrap, Holm correction |
 | `src/figures.py` | figures and tables, read only from `results/` |
-| `experiments/suite.py` | experiments e1 to e13 and external stages x1 to x7 |
+| `experiments/suite.py` | experiments e1 to e13 and external stages x1 to x11 |
 | `experiments/external.py` | external validation and the analyses of state data |
 | `src/california.py`, `src/states.py`, `src/france.py` | tables of state and French results |
 
@@ -68,8 +68,14 @@ The full run takes about 23 minutes on 4 CPU cores. Settings, seeds and threshol
 | x5 | tests in France (protocol 3, part A) | `x_france.json`, `x_france_risk.csv` |
 | x6 | changes in other constituents (protocol 3, part B; within-well and direction analyses added later) | `x_mechanism.json` |
 | x7 | table for use by hand, local calibration, nitrate as a prompt (protocol 4) | `x_practice.json` |
+| x8 | description of the data sets, rates by first result and by number of later samples | `x_describe.json` |
+| x9 | any-PFAS rule against the federal trigger levels (protocol 5) | `x_trigger.json` |
+| x10 | disagreement by reported treatment (protocol 6) | `x_treatment.json` |
+| x11 | any-PFAS rule against detections of PFOA or PFOS plus random points; later results of unconfirmed exceedances (protocol 7, exploratory) | `x_baseline.json` |
 
-Protocols, each committed before the results concerned were tabulated: `../supplementary/PROTOCOL_2_external.md` (California) , `../supplementary/PROTOCOL_3_france_and_mechanism.md` and `../supplementary/PROTOCOL_4_use_in_practice.md` (written after those outcomes had been used for other tests).
+Tables are numbered in the order in which the paper cites them: `tables/Table_1.csv` and `Table_2.csv` in the main text, `Table_S1.csv` to `Table_S23.csv` in the supplement. Figures follow the same scheme (`Figure_1` to `Figure_4`, `Figure_S1` to `Figure_S7`).
+
+Protocols, each committed before the results concerned were tabulated: `../supplementary/PROTOCOL_2_external.md` (California), `../supplementary/PROTOCOL_3_france_and_mechanism.md` , `../supplementary/PROTOCOL_4_use_in_practice.md` (written after those outcomes had been used for other tests), `../supplementary/PROTOCOL_5_federal_trigger.md`, `../supplementary/PROTOCOL_6_treatment.md` and `../supplementary/PROTOCOL_7_baseline_and_later_results.md` (exploratory, written after all other results were known).
 Independent recalculation from the raw files, without project code: `python independent_check_us.py`, `python independent_check_france.py` , `python independent_check_states.py [EPA export]`, `python independent_check_trigger.py` and `python independent_check_treatment.py` (about one minute each; the raw files must have been downloaded).
 
 The protocol, committed before any model was fitted, is `../supplementary/PROTOCOL.md`.

@@ -222,3 +222,4 @@ STAGES.update(x7=x7)
 from experiments.describe import x8; STAGES.update(x8=x8)
 from experiments.trigger import x9; STAGES.update(x9=x9)      # protocol 5
 from experiments.treatment import x10; STAGES.update(x10=x10)      # protocol 6
+from experiments.baseline import x11; STAGES.update(x11=x11)      # protocol 7, exploratory

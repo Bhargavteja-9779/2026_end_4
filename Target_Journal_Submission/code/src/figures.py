@@ -21,7 +21,7 @@ def fig1():
     for i, t in enumerate(C): v = np.array([100*q['share'] for q in B[t]]); c = 100*np.array([q['ci'] for q in B[t]]).T; b.errorbar(x+(i-.5)*.3, v, yerr=np.abs(c-v), fmt='os'[i], color=C[t], ms=5, mec='white', mew=.7, lw=1.2, label=t)
     b.grid(axis='y', color='#eeeeee')
     b.set_xticks(x, ['Not\ndetected','4.0','>4–6','>6–8','>8–12','>12']); b.set_xlabel('Index sample concentration (ng/L)'); b.set_ylabel('Later mean > 4.0 ng/L (%)'); b.set_ylim(-4, 105); b.legend(loc='upper left'); b.set_title('b) Outcome by index result'); f.tight_layout(); save(f, 'Figure_1')
-def fig3():
+def figS2():
     s = J('e2_statistics.json'); X = J('x_extra.json'); f = plt.figure(figsize=(7.2, 4.6)); g = f.add_gridspec(2, 2, height_ratios=[2.3, 1]); ax = [f.add_subplot(g[0, 0])]; ax.append(f.add_subplot(g[0, 1], sharey=ax[0])); o = ['any_pfas','index_over_mcl','target_detect','logit_index','cre','logit_full','cre_gb','gbm','rf']
     for a, t, l in zip(ax, C, 'ab'):
         q = s[t+'|D']
@@ -31,39 +31,51 @@ def fig3():
     for i, (t, w) in enumerate(L):
         x0 = 0
         for k, c in K.items(): v = 100*X[t]['shap'][w][k]; a.barh(i, v, left=x0, color=c, height=.62, edgecolor='white', lw=1.5, label=k[0].upper()+k[1:] if i == 0 else None); a.text(x0+v/2, i, f'{v:.0f}', ha='center', va='center', fontsize=6.5, color=INK) if v > 4.5 else None; x0 += v
-    a.set_yticks(range(4), [f"{t}, {w.replace('target ', '')}" for t, w in L]); a.set_xlim(0, 100); a.set_xlabel('Share of absolute contribution to the prediction (%)'); a.set_title('c) What the model uses', x=-.2); a.legend(ncol=4, loc='lower right', bbox_to_anchor=(1, .98), fontsize=6.5); f.tight_layout(); save(f, 'Figure_3')
-def fig4():
-    c = pd.read_csv(RES/'e11_curves.csv'); e = J('e11_matched_workload.json'); r = pd.read_csv(RES/'e4_risk_control.csv'); f, ax = plt.subplots(1, 3, figsize=(7.2, 2.75)); mk = dict(zip(['index_over_mcl','any_pfas','any_pfas_or_sibling'], 'sDo'))
+    a.set_yticks(range(4), [f"{t}, {w.replace('target ', '')}" for t, w in L]); a.set_xlim(0, 100); a.set_xlabel('Share of absolute contribution to the prediction (%)'); a.set_title('c) What the model uses', x=-.2); a.legend(ncol=4, loc='lower right', bbox_to_anchor=(1, .98), fontsize=6.5); f.tight_layout(); save(f, 'Figure_S2')
+def band_panel(a, l):
+    """Share of California wells above the limit later, by first result at the limits used in the state."""
+    x = J('x_estimates.json'); B = ['ND','<=2','2-3','3-4','>4-5','5-6','6-8','8-12','>12']
+    for i, t in enumerate(C):
+        z = {b['band']: b for b in x[t]['curve']}; xx = np.arange(9)+(i-.5)*.2; a.plot(xx, [100*z[b]['rate'] for b in B], 'o', color=C[t], ms=4.5, mec='white', mew=.7, label=t)
+        for xi, b in zip(xx, B): a.plot([xi, xi], 100*np.array(z[b]['ci']), color=C[t], lw=1.2, zorder=1)
+    a.axvline(3.5, color=MUT, lw=.8, ls=':'); a.text(3.4, 97, 'limit', ha='right', fontsize=6.5, color=MUT); a.set_xticks(range(9), ['ND','≤2','2–3','3–4','>4–5','5–6','6–8','8–12','>12'], fontsize=5.6, rotation=45); a.set_ylim(0, 103); a.set_xlabel('First result (ng/L)'); a.set_ylabel('Later mean above limit (%)'); a.set_title(f'{l}) Low results, California'); a.grid(axis='y', color='#eeeeee'); a.legend(loc='lower right', fontsize=6.5, handletextpad=.2)
+def fig2():
+    c = pd.read_csv(RES/'e11_curves.csv'); e = J('e11_matched_workload.json'); o = J('x_baseline.json')['national']; f, ax = plt.subplots(1, 3, figsize=(7.2, 2.75)); R = {'over': ('s', 'PFOA or PFOS > 4 ng/L'), 'any': ('D', 'Any PFAS detected')}
     for a, t, l in zip(ax, C, 'ab'):
         for m, k in (('gbm', '-'), ('logit_full', '--')): q = c[(c.target == t)&(c.model == m)]; a.plot(100*q.followup, 100*q.miss, k, color=MC[m], lw=1.6, label=N[m])
-        for m, k in mk.items(): v = e[t][m]; a.errorbar(100*v['followup'], 100*v['miss'], yerr=100*np.abs(np.array(v['miss_ci'])-v['miss'])[:, None], fmt=k, color=INK, ms=5, mec='white', mew=.7, lw=1, label=N[m])
-        a.set_xlim(0, 60); a.set_ylim(0, 40); a.set_xlabel('Entry points followed up (%)'); a.set_ylabel('Later exceedances missed (%)'); a.set_title(f'{l}) {t}'); a.grid(color='#eeeeee')
-    h, L = ax[0].get_legend_handles_labels(); f.legend(h, L, loc='lower center', ncol=3, fontsize=6.6, bbox_to_anchor=(.5, -.13)); a = ax[2]; g = r[r.model == 'gbm'].groupby(['target','alpha','seed'])[['miss_unit','followup']].mean().groupby(['target','alpha']).agg(['mean','std'])
+        P = lambda k: (100*o['followup'][k], 100*o[t]['miss'][k]['est'], 100*np.abs(np.array(o[t]['miss'][k]['ci'])-o[t]['miss'][k]['est'])[:, None])
+        for k, (mk, n) in R.items(): x, y, er = P(k); a.errorbar(x, y, yerr=er, fmt=mk, color=INK, ms=5, mec='white', mew=.7, lw=1, label=n)
+        v = e[t]['any_pfas_or_sibling']; a.errorbar(100*v['followup'], 100*v['miss'], yerr=100*np.abs(np.array(v['miss_ci'])-v['miss'])[:, None], fmt='o', color=INK, ms=5, mec='white', mew=.7, lw=1, label=N['any_pfas_or_sibling'])
+        a.plot(P('any')[0], 100*o[t]['miss']['random']['est'], 'x', color=MUT, ms=6, mew=1.6, label='PFOA or PFOS detected, plus random')
+        a.set_xlim(0, 60); a.set_ylim(0, 40); a.set_xlabel('Entry points followed up (%)'); a.set_ylabel('Later exceedances missed (%)'); a.set_title(f'{l}) {t}, national'); a.grid(color='#eeeeee')
+    h, L = ax[0].get_legend_handles_labels(); f.legend(h, L, loc='lower center', ncol=3, fontsize=6.6, bbox_to_anchor=(.5, -.13)); band_panel(ax[2], 'c'); f.tight_layout(); save(f, 'Figure_2')
+def risk_panel(a):
+    r = pd.read_csv(RES/'e4_risk_control.csv'); g = r[r.model == 'gbm'].groupby(['target','alpha','seed'])[['miss_unit','followup']].mean().groupby(['target','alpha']).agg(['mean','std'])
     a.plot([0, 25], [0, 25], ':', color=MUT, lw=1); a.text(14.2, 12.6, 'target', color=MUT, fontsize=6.5, rotation=45)
     for i, t in enumerate(C):
         for al in (.05, .1, .2): q = g.loc[(t, al)]; a.errorbar(100*al+(i-.5)*.9, 100*q['miss_unit','mean'], yerr=100*q['miss_unit','std'], fmt='o', color=C[t], ms=5.5, mec='white', label=t if al == .05 else None); a.annotate(f"{100*q['followup','mean']:.0f}%", (100*al+(i-.5)*.9, 100*q['miss_unit','mean']), xytext=(-4 if i == 0 else 5, 6 if i == 0 else -9), textcoords='offset points', fontsize=6, ha='right' if i == 0 else 'left')
-    a.set_xlim(0, 25); a.set_ylim(0, 25); a.set_xlabel('Target miss rate (%)'); a.set_ylabel('Achieved miss rate (%)'); a.legend(loc='upper left'); a.set_title('c) Risk control'); a.grid(color='#eeeeee'); f.tight_layout(); save(f, 'Figure_4')
-def fig5():
-    g = pd.read_csv(RES/'e5_region.csv'); s = pd.read_csv(RES/'e5_state_risk.csv'); t6 = pd.read_csv(RES/'e6_temporal.csv'); f, ax = plt.subplots(1, 3, figsize=(7.2, 2.7)); a = ax[0]; p = g[g.model == 'gbm'].pivot(index='region', columns='target', values='ap'); b = g[g.model == 'logit_index'].pivot(index='region', columns='target', values='ap'); y = np.arange(len(p))
+    a.set_xlim(0, 25); a.set_ylim(0, 25); a.set_xlabel('Target miss rate (%)'); a.set_ylabel('Achieved miss rate (%)'); a.legend(loc='upper left'); a.set_title('a) New systems'); a.grid(color='#eeeeee')
+def figS4():
+    g = pd.read_csv(RES/'e5_region.csv'); s = pd.read_csv(RES/'e5_state_risk.csv'); t6 = pd.read_csv(RES/'e6_temporal.csv'); f, ax = plt.subplots(2, 2, figsize=(7.2, 5.2)); ax = ax.ravel(); risk_panel(ax[0]); a = ax[1]; p = g[g.model == 'gbm'].pivot(index='region', columns='target', values='ap'); b = g[g.model == 'logit_index'].pivot(index='region', columns='target', values='ap'); y = np.arange(len(p))
     for i, t in enumerate(C): a.hlines(y+(i-.5)*.3, b[t], p[t], color=C[t], lw=1, alpha=.6); a.plot(b[t], y+(i-.5)*.3, 'o', mfc='white', mec=C[t], ms=4); a.plot(p[t], y+(i-.5)*.3, 'o', color=C[t], ms=4.5, label=t)
-    a.set_yticks(y, [f'Region {r}' for r in p.index]); a.set_xlabel('Average precision'); a.set_title('a) Held-out EPA region'); a.set_xlim(.0, 1); a.plot([], [], 'o', mfc='white', mec=MUT, ms=4, label='index result only'); a.legend(fontsize=6, loc='upper left', bbox_to_anchor=(-.02, 1.0)); a.grid(axis='x', color='#eeeeee')
+    a.set_yticks(y, [f'Region {r}' for r in p.index]); a.set_xlabel('Average precision'); a.set_title('b) Left-out EPA region'); a.set_xlim(.0, 1); a.plot([], [], 'o', mfc='white', mec=MUT, ms=4, label='index result only'); a.legend(fontsize=6, loc='upper left', bbox_to_anchor=(-.02, 1.0)); a.grid(axis='x', color='#eeeeee')
     q = s[(s.model == 'gbm')&(s.pos > 0)].assign(m=lambda d: d.missed/d.pos); L = []
     for un in ('system','state'):
         for t in C:
             for al in (.05, .1, .2): z = q[(q.unit == un)&(q.target == t)&(q.alpha == al)]; L.append((un, t, al, z.groupby('seed').m.mean().mean()))
-    a = ax[1]; a.plot([0, 25], [0, 25], ':', color=MUT, lw=1)
+    a = ax[2]; a.plot([0, 25], [0, 25], ':', color=MUT, lw=1)
     for un, mfc in (('system', None), ('state', 'white')):
         for i, t in enumerate(C): z = [(100*l[2], 100*l[3]) for l in L if l[:2] == (un, t)]; a.plot(*zip(*z), 'o-', color=C[t], mfc=mfc or C[t], ms=5, lw=.8, label=f'{t}, {un} units')
-    a.set_xlim(0, 25); a.set_ylim(0, 52); a.set_xlabel('Target miss rate (%)'); a.set_ylabel('State-averaged miss rate (%)'); a.set_title('b) Held-out states'); a.legend(fontsize=6, loc='upper left'); a.grid(color='#eeeeee')
-    a = ax[2]; a.plot([0, 25], [0, 25], ':', color=MUT, lw=1)
+    a.set_xlim(0, 25); a.set_ylim(0, 52); a.set_xlabel('Target miss rate (%)'); a.set_ylabel('State-averaged miss rate (%)'); a.set_title('c) Left-out states'); a.legend(fontsize=6, loc='upper left'); a.grid(color='#eeeeee')
+    a = ax[3]; a.plot([0, 25], [0, 25], ':', color=MUT, lw=1)
     for t in C: z = t6[(t6.target == t)&(t6.model == 'gbm')]; m = [100*z[f'miss_{v}'].mean() for v in (.05, .1, .2)]; e = [100*z[f'miss_{v}'].std() for v in (.05, .1, .2)]; a.errorbar([5, 10, 20], m, yerr=e, fmt='o-', color=C[t], ms=5, lw=.8, label=t)
-    a.set_xlim(0, 25); a.set_ylim(0, 25); a.set_xlabel('Target miss rate (%)'); a.set_ylabel('Achieved miss rate (%)'); a.set_title('c) Later period'); a.legend(fontsize=6); a.grid(color='#eeeeee'); f.tight_layout(); save(f, 'Figure_5')
-def fig8():
+    a.set_xlim(0, 25); a.set_ylim(0, 25); a.set_xlabel('Target miss rate (%)'); a.set_ylabel('Achieved miss rate (%)'); a.set_title('d) Later period'); a.legend(fontsize=6); a.grid(color='#eeeeee'); f.tight_layout(); save(f, 'Figure_S4')
+def figS6():
     d = pd.DataFrame(J('e8_trigger.json')); f, ax = plt.subplots(1, 2, figsize=(5.6, 2.6), sharey=True); S = {'any>=12': ('-', 'Any sample ≥ 12 ng/L'), 'mean>=12': ('--', 'Mean ≥ 12 ng/L')}
     for a, t, l in zip(ax, C, 'ab'):
         for r, (k, n) in S.items(): q = d[(d.target == t)&(d.rule == r)]; ci = np.array(q.ratio_ci.tolist()); a.fill_between(q.samples, ci[:, 0], ci[:, 1], color=C[t], alpha=.12, lw=0); a.plot(q.samples, q.ratio, 'o'+k, color=C[t], ms=5, lw=1.6, mfc=C[t] if k == '-' else 'white'); a.text(4, q.ratio.iloc[-1]+(.08 if r == 'any>=12' else -.26), n, ha='right', fontsize=6.6)
         w = J('x_extra.json')[t]['trigger_wells']['any']; k = [1, 2, 4]; a.plot(k, [w[str(j)]['ratio'] for j in k], 's-', color=MUT, ms=4, lw=1.2); a.errorbar(k, [w[str(j)]['ratio'] for j in k], yerr=np.abs(np.array([w[str(j)]['ci'] for j in k]).T-[w[str(j)]['ratio'] for j in k]), fmt='none', ecolor=MUT, lw=1); a.text(4, w['4']['ratio']+(.13 if t == 'PFOS' else -.2), 'California wells, any sample', ha='right', fontsize=6.6, color=MUT); a.axhline(1, color=MUT, lw=.8, ls=':'); a.set_xticks([1, 2, 3, 4]); a.set_xlabel('Samples per point'); a.set_title(f'{l}) {t}'); a.set_ylim(0, 2.4)
-    ax[0].set_ylabel('Triggered, relative to one sample'); f.tight_layout(); save(f, 'Figure_8')
+    ax[0].set_ylabel('Triggered, relative to one sample'); f.tight_layout(); save(f, 'Figure_S6')
 GRID = """AK . . . . . . . . . . ME
 . . . . . . . . . . VT NH
 . WA ID MT ND MN IL WI MI NY RI MA
@@ -72,7 +84,7 @@ GRID = """AK . . . . . . . . . . ME
 . . AZ NM KS AR TN NC SC DC . .
 . . . . OK LA MS AL GA . . .
 HI . . . TX . . . . FL . PR"""
-def fig2():
+def figS1():
     d = pd.read_csv(RES/'x_states_map.csv', dtype={'State': str}, keep_default_na=False).set_index('State'); f, ax = plt.subplots(1, 2, figsize=(7.2, 3.1)); from matplotlib.colors import LinearSegmentedColormap as M; cm = M.from_list('b', ['#eef4fc', '#257de0', '#0b3a75'])
     for a, l, t, v, tx in ((ax[0], 'a', 'Entry points with a later exceedance (%)', lambda r: 100*r.later/r.n, lambda r: f'{100*r.later/r.n:.0f}'), (ax[1], 'b', 'Later exceedances missed / total', lambda r: r.missed, lambda r: f'{r.missed:.0f}/{r.later:.0f}')):
         mx = {'a': 25, 'b': 30}[l]
@@ -82,8 +94,8 @@ def fig2():
                 r = d.loc[st] if st in d.index else None; z = v(r) if r is not None else np.nan; q = float(min(z/mx, 1.)); a.add_patch(FancyBboxPatch((x+.06, -y+.06), .88, .88, boxstyle='round,pad=0,rounding_size=.1', fc=cm(q) if r is not None else '#f2f2f2', ec='none')); c = 'white' if q > .5 else INK; a.text(x+.5, -y+.68, st, ha='center', va='center', fontsize=5.4, color=c, weight='bold'); a.text(x+.5, -y+.32, tx(r) if r is not None else '–', ha='center', va='center', fontsize=5.2, color=c)
         a.set_xlim(0, 12); a.set_ylim(-7.05, 1.05); a.set_aspect('equal'); a.axis('off'); a.set_title(f'{l}) {t}')
         cb = f.colorbar(plt.cm.ScalarMappable(plt.Normalize(0, mx), cm), ax=a, orientation='horizontal', fraction=.035, pad=.02, shrink=.5, extend='max'); cb.outline.set_visible(False); cb.ax.tick_params(labelsize=6, length=2); cb.set_label({'a': 'Share of entry points (%)', 'b': 'Number missed by the first sample'}[l], fontsize=6.5)
-    f.tight_layout(); save(f, 'Figure_2')
-def fig6():
+    f.tight_layout(); save(f, 'Figure_S1')
+def fig3():
     F = J('x_france.json'); c, s, e, r = J('x_confirmatory.json'), J('x_states.json'), J('e12_rule_checks.json'), J('e11_matched_workload.json'); k = pd.read_csv(RES/'x_risk_transport.csv'); f, ax = plt.subplots(1, 3, figsize=(7.2, 3.3), gridspec_kw=dict(width_ratios=[1, 1, .95])); L = ['National (UCMR 5)','California wells','California, other points','France','Five states, pooled','  Massachusetts','  New Jersey','  Vermont','  Michigan','  Illinois']
     def get(t, w):
         G, Q = e[t]['groups']['all'], r[t]['any_pfas']['gbm']; n = (G['diff'], G['diff_ci']) if w == 'C1' else (Q['diff'], Q['diff_ci']); return [n]+[(o[w]['est'], o[w]['ci']) for o in (c[t]['wells'], c[t]['points'], F[t]['censored'], *[s[t][z] for z in ('all','MA','NJ','VT','MI','IL')])]
@@ -95,68 +107,80 @@ def fig6():
     ax[1].legend(loc='upper right', bbox_to_anchor=(1.04, .9), fontsize=6.5, handletextpad=.2); a = ax[2]; a.plot([0, 25], [0, 25], ':', color=MUT, lw=1); g = k.groupby(['target','kind','alpha'])[['miss_unit','followup']].mean()
     for i, p in enumerate(C):
         for kd, fc in (('national', C[p]), ('recalibrated', 'white')): q = g.loc[(p, kd)]; a.plot(100*q.index+(i-.5)*.8, 100*q.miss_unit, 'o-', color=C[p], mfc=fc, ms=5, lw=.8, label=f'{p}, {kd}')
-    a.set_xlim(0, 25); a.set_ylim(0, 25); a.set_xlabel('Target miss rate (%)'); a.set_ylabel('Achieved miss rate (%)'); a.set_title('c) Risk control in\nCalifornia wells'); a.legend(fontsize=5.6, loc='lower right', handletextpad=.3); a.grid(color='#eeeeee'); f.tight_layout(); save(f, 'Figure_6')
-def fig7():
-    x, q, h = J('x_estimates.json'), J('x_extra.json'), J('x_mechanism.json'); f, ax = plt.subplots(2, 2, figsize=(7.2, 5.4)); ax = ax.ravel(); a = ax[0]; lab = ['Same\nday','≤1.5','1.5–4.5','4.5–9','9–15','15–30','30–50','>50']
+    a.set_xlim(0, 25); a.set_ylim(0, 25); a.set_xlabel('Target miss rate (%)'); a.set_ylabel('Achieved miss rate (%)'); a.set_title('c) Risk control in\nCalifornia wells'); a.legend(fontsize=5.6, loc='lower right', handletextpad=.3); a.grid(color='#eeeeee'); f.tight_layout(); save(f, 'Figure_3')
+def fig4():
+    x, q, h = J('x_estimates.json'), J('x_extra.json'), J('x_mechanism.json'); f, ax = plt.subplots(1, 3, figsize=(7.2, 3.), gridspec_kw=dict(width_ratios=[1, 1, .8])); a = ax[0]; lab = ['Same\nday','≤1.5','1.5–4.5','4.5–9','9–15','15–30','30–50','>50']
     for i, t in enumerate(C):
         z = x[t]['X3']; v = [z['same_day']['sd_log']]+[b['sd_log'] for b in z['by_lag']]; xx = np.arange(8)+(i-.5)*.16; a.plot(xx[1:], v[1:], '-', color=C[t], lw=1.2); a.plot(xx, v, 'o', color=C[t], ms=4.5, mec='white', mew=.7, label=t)
         for xi, b in zip(xx[1:], z['by_lag']): a.plot([xi, xi], b['ci'], color=C[t], lw=1)
-    a.set_xticks(range(8), lab, fontsize=6); a.set_xlabel('Time between samples (months)'); a.set_ylabel('s.d. of one result (log scale)'); a.set_ylim(0, .5); a.set_title('a) Variation by time between samples'); a.legend(loc='lower right'); a.grid(axis='y', color='#eeeeee')
-    a = ax[1]; L = [('nitrate','Nitrate'),('conductivity','Conductivity'),('chloride','Chloride'),('sulfate','Sulfate'),('solids','Dissolved solids')]; y = np.arange(5)[::-1]+2.6
+    a.set_xticks(range(8), lab, fontsize=5.4, rotation=45); a.set_xlabel('Time between samples (months)'); a.set_ylabel('s.d. of one result (log scale)'); a.set_ylim(0, .5); a.set_title('a) Variation by time'); a.legend(loc='lower right'); a.grid(axis='y', color='#eeeeee')
+    a = ax[1]; L = [('nitrate','Nitrate'),('conductivity','Conductivity'),('chloride','Chloride'),('sulfate','Sulfate'),('solids','Dissolved\nsolids')]; y = np.arange(5)[::-1]+2.6
     for i, t in enumerate(C):
         for yy, (k, _) in zip(y, L): v = h[t]['M1'][k]; w = yy-(i-.5)*.3; a.plot(v['ci'], [w, w], color=C[t], lw=1.6); a.plot(v['est'], w, 'o', color=C[t], ms=4.5, mec='white', mew=.7)
     for yy, k in ((1.1, 'over_time'), (.1, 'same_day')): v = h['together'][k]; a.plot(v['ci'], [yy, yy], color=MUT, lw=1.6); a.plot(v['est'], yy, 's', color=MUT, ms=4.5, mec='white', mew=.7)
-    a.set_yticks([*y, 1.1, .1], [n for _, n in L]+['PFOS with PFOA, over time','PFOS with PFOA, same day']); a.axvline(0, color=MUT, lw=.8, ls=':'); a.axhline(1.85, color='#dddddd', lw=.8); a.set_xlim(-.1, .75); a.set_xlabel('Rank correlation of changes (95% CI)'); a.set_title('b) What changes together'); a.grid(axis='x', color='#eeeeee'); a.set_axisbelow(True)
-    a = ax[2]; B = ['ND','<=2','2-3','3-4','>4-5','5-6','6-8','8-12','>12']
-    for i, t in enumerate(C):
-        z = {b['band']: b for b in x[t]['curve']}; xx = np.arange(9)+(i-.5)*.2; a.plot(xx, [100*z[b]['rate'] for b in B], 'o', color=C[t], ms=4.5, mec='white', mew=.7)
-        for xi, b in zip(xx, B): a.plot([xi, xi], 100*np.array(z[b]['ci']), color=C[t], lw=1.2, zorder=1)
-    a.axvline(3.5, color=MUT, lw=.8, ls=':'); a.text(3.4, 97, 'limit', ha='right', fontsize=6.5, color=MUT); a.set_xticks(range(9), ['ND','≤2','2–3','3–4','>4–5','5–6','6–8','8–12','>12'], fontsize=6.5); a.set_ylim(0, 103); a.set_xlabel('First result (ng/L)'); a.set_ylabel('Later mean above limit (%)'); a.set_title('c) Outcome by first result'); a.grid(axis='y', color='#eeeeee')
-    a = ax[3]
+    a.set_yticks([*y, 1.1, .1], [n for _, n in L]+['PFOS–PFOA,\nover time','PFOS–PFOA,\nsame day']); a.axvline(0, color=MUT, lw=.8, ls=':'); a.axhline(1.85, color='#dddddd', lw=.8); a.set_xlim(-.1, .75); a.set_xlabel('Rank correlation (95% CI)'); a.set_title('b) What changes together'); a.grid(axis='x', color='#eeeeee'); a.set_axisbelow(True)
+    a = ax[2]
     for i, t in enumerate(C):
         for z, ls, fc in ((x[t]['X4'], '-', C[t]), (q[t]['samples_five_states'], '--', 'white')):
             xx = np.arange(1, 5)+(i-.5)*.12; v = [100*z['by_k'][str(k)]['wrong'] for k in range(1, 5)]; a.plot(xx, v, 'o'+ls, color=C[t], mfc=fc, ms=4.5, lw=1.2)
             for xi, k in zip(xx, range(1, 5)): a.plot([xi, xi], 100*np.array(z['by_k'][str(k)]['wrong_ci']), color=C[t], lw=.8, zorder=1)
-    a.set_xticks([1, 2, 3, 4]); a.set_ylim(0, 15); a.set_xlabel('Most recent samples averaged'); a.set_ylabel('Wrong decisions, next year (%)'); a.set_title('d) Averaging more samples'); a.text(4.1, 13.2, 'five states', ha='right', fontsize=6.5, color=MUT); a.text(4.1, 6.4, 'California wells', ha='right', fontsize=6.5, color=MUT); a.grid(axis='y', color='#eeeeee'); f.tight_layout(); save(f, 'Figure_7')
+    a.set_xticks([1, 2, 3, 4]); a.set_ylim(0, 15); a.set_xlabel('Most recent samples averaged'); a.set_ylabel('Wrong decisions, next year (%)'); a.set_title('c) Averaging samples'); a.text(4.1, 13.2, 'five states', ha='right', fontsize=6.5, color=MUT); a.text(4.1, 6.4, 'California wells', ha='right', fontsize=6.5, color=MUT); a.grid(axis='y', color='#eeeeee'); f.tight_layout(); save(f, 'Figure_4')
 def ext_tables():
     F, H = J('x_france.json'), J('x_mechanism.json'); c, s, p = J('x_confirmatory.json'), J('x_states.json'), lambda v, k=1: f'{100*v:.{k}f}'; ci = lambda o: f"{p(o['est'])} [{p(o['ci'][0])}, {p(o['ci'][1])}]"; a3 = lambda o: f"{o['est']:.3f} [{o['ci'][0]:.3f}, {o['ci'][1]:.3f}]"; R = []; Q = []; Z = []
     for t in C:
         for n, o in (('California wells', c[t]['wells']), ('California wells, weighted', c[t]['wells_ipw']), ('California, other points', c[t]['points']), ('France', F[t]['censored']), ('France, weighted', F[t]['weighted']), *[(z, s[t][k]) for k, z in (('all','Five states, pooled'),('MA','Massachusetts'),('NJ','New Jersey'),('VT','Vermont'),('MI','Michigan'),('IL','Illinois'))]):
             hp = lambda k: f"{o[k]['p_holm']:.3f}" if o[k].get('p_holm') is not None else '–'
             R.append([t, n, f"{o['n']:,}", f"{o['systems']:,}", o['pos'], p(o['followup_any'], 0), p(o['miss_target']['est']), p(o['miss_random']), p(o['miss_any']['est']), p(o['miss_model']['est'])]); Z.append([t, n, ci(o['C1']), hp('C1'), ci(o['C3']), hp('C3'), a3(o['C2']), hp('C2')]); Q.append([t, n, a3(o['ap_index']), a3(o['ap_model']), f"{o['auroc_model']:.3f}", f"{o['brier_model']:.3f}", f"{o['cal_slope']:.2f}"])
-    pd.DataFrame(R, columns=['Compound','Data','Points','Systems','Later over','Followed up (%)','Missed: target detected','Missed: plus random','Missed: any PFAS','Missed: model']).to_csv(TAB/'Table_S9.csv', index=False); pd.DataFrame(Z, columns=['Compound','Data','C1 (points)','P, C1','C3 (points)','P, C3','C2 (AP)','P, C2']).to_csv(TAB/'Table_S10.csv', index=False); pd.DataFrame(Q, columns=['Compound','Data','AP, index only','AP, model','AUROC','Brier','Slope']).to_csv(TAB/'Table_S11.csv', index=False)
+    pd.DataFrame(R, columns=['Compound','Data','Points','Systems','Later over','Followed up (%)','Missed: target detected','Missed: plus random','Missed: any PFAS','Missed: model']).to_csv(TAB/'Table_S9.csv', index=False); pd.DataFrame(Z, columns=['Compound','Data','C1 (points)','P, C1','C3 (points)','P, C3','C2 (AP)','P, C2']).to_csv(TAB/'Table_S10.csv', index=False); pd.DataFrame(Q, columns=['Compound','Data','AP, index only','AP, model','AUROC','Brier','Slope']).to_csv(TAB/'Table_S16.csv', index=False)
     x = J('x_estimates.json'); U = []
     for t in C:
         for n, o in [*[('California wells, '+k, v) for k, v in x[t]['X1'].items()], *[(f'{z}, {k[3:]}', s[t][q][k]) for q, z in (('MA','Massachusetts'),('NJ','New Jersey'),('VT','Vermont'),('MI','Michigan'),('IL','Illinois')) for k in ('X1 native','X1 national limits')], ('Five states, national limits', s[t]['all']['X1 national limits']), *[(f'France, {k}', v) for k, v in F[t]['X1'].items()]]: U.append([t, n, f"{o['n']:,}", o['index_over'], o['later_over'], f"{p(o['unconfirmed'])} [{p(o['unconfirmed_ci'][0])}, {p(o['unconfirmed_ci'][1])}]", f"{p(o['missed'])} [{p(o['missed_ci'][0])}, {p(o['missed_ci'][1])}]"])
-    pd.DataFrame(U, columns=['Compound','Data and reporting limits','Points','First over','Later over','Not confirmed (%)','Missed (%)']).to_csv(TAB/'Table_S12.csv', index=False); W = []; q = J('x_extra.json')
+    pd.DataFrame(U, columns=['Compound','Data and reporting limits','Points','First over','Later over','Not confirmed (%)','Missed (%)']).to_csv(TAB/'Table_S2.csv', index=False); W = []; q = J('x_extra.json')
     for t in C:
         for n, o in (('California wells', x[t]['X4']), ('Five states', q[t]['samples_five_states']), ('National, four samples', q[t]['samples_national'])):
             for k, v in o['by_k'].items(): W.append([t, n, f"{o['n']:,}", k, p(v['unconfirmed']), p(v['missed']), f"{p(v['wrong'])} [{p(v['wrong_ci'][0])}, {p(v['wrong_ci'][1])}]"])
-    pd.DataFrame(W, columns=['Compound','Data','Points','Samples averaged','Not confirmed (%)','Missed (%)','Wrong decisions (%)']).to_csv(TAB/'Table_S13.csv', index=False)
+    pd.DataFrame(W, columns=['Compound','Data','Points','Samples averaged','Not confirmed (%)','Missed (%)','Wrong decisions (%)']).to_csv(TAB/'Table_S12.csv', index=False)
 def mech_table():
     H = J('x_mechanism.json'); R = []; e = lambda v: f"{v['est']:.2f} [{v['ci'][0]:.2f}, {v['ci'][1]:.2f}]"
     for t in C:
         for k, n in (('nitrate','Nitrate'),('conductivity','Conductivity'),('chloride','Chloride'),('sulfate','Sulfate'),('solids','Dissolved solids')): m = H[t]['M1'][k]; R.append([t, n, f"{m['pairs']:,}", m['wells'], m['systems'], e(m), f"{m['p_holm']:.3f}" if 'p_holm' in m else '–', e(H[t]['within'][k]), e(H[t]['signed'][k])])
-    pd.DataFrame(R, columns=['Compound','Compared with','Pairs','Wells','Systems','Size of change','P','Size, within wells','Signed change']).to_csv(TAB/'Table_S14.csv', index=False)
+    pd.DataFrame(R, columns=['Compound','Compared with','Pairs','Wells','Systems','Size of change','P','Size, within wells','Signed change']).to_csv(TAB/'Table_S11.csv', index=False)
 def practice_tables():
     O = J('x_practice.json'); R = []; e = lambda v, k=3: f"{v['est']:.{k}f} [{v['ci'][0]:.{k}f}, {v['ci'][1]:.{k}f}]"; sh = lambda k, n: f'{100*k/n:.0f} ({n:,})' if n >= 20 else f'– ({n})'
     for i, b in enumerate(O['cells']['first']):
         for j, o in enumerate(O['cells']['others']): c = 3*i+j; R.append([b.replace('Up to 6', '4 to 6'), o]+[v for t in C for v in (f"{100*O[t]['national']['rate'][c]:.{1 if i == 0 else 0}f} ({O[t]['national']['n'][c]:,})", *[sh(O[t][g]['later'][c], O[t][g]['n'][c]) for g in ('california','france')])])
-    pd.DataFrame(R, columns=['First result (ng/L)','Other PFAS','PFOS, US','PFOS, California','PFOS, France','PFOA, US','PFOA, California','PFOA, France']).to_csv(TAB/'Table_3.csv', index=False); N = {'california': 'California wells', 'france': 'France'}
-    pd.DataFrame([[t, N[g], r['systems'], f"{100*r['target']:.0f}", f"{100*r['miss']:.1f}", f"{100*r['miss_range'][0]:.0f} to {100*r['miss_range'][1]:.0f}", f"{100*r['workload']:.0f}"] for t in C for g in N for r in O[t][g]['local']['results']], columns=['Compound','Data','Local systems','Target (%)','Mean miss rate (%)','5th to 95th percentile','Followed up (%)']).to_csv(TAB/'Table_S15.csv', index=False)
-    pd.DataFrame([[t, N[g], e(O[t][g]['ap_table']), f"{O[t][g]['ap_index']:.3f}", f"{O[t][g]['ap_model']:.3f}", e(O[t][g]['T1']), f"{O[t][g]['T1']['p_holm']:.3f}", e(O[t][g]['minus_model']), e(O[t][g]['observed_expected'], 2)] for t in C for g in N], columns=['Compound','Data','AP, table','AP, index only','AP, model','Table minus index','P','Table minus model','Observed/expected']).to_csv(TAB/'Table_S16.csv', index=False)
+    pd.DataFrame(R, columns=['First result (ng/L)','Other PFAS','PFOS, US','PFOS, California','PFOS, France','PFOA, US','PFOA, California','PFOA, France']).to_csv(TAB/'Table_S8.csv', index=False); N = {'california': 'California wells', 'france': 'France'}
+    pd.DataFrame([[t, N[g], r['systems'], f"{100*r['target']:.0f}", f"{100*r['miss']:.1f}", f"{100*r['miss_range'][0]:.0f} to {100*r['miss_range'][1]:.0f}", f"{100*r['workload']:.0f}"] for t in C for g in N for r in O[t][g]['local']['results']], columns=['Compound','Data','Local systems','Target (%)','Mean miss rate (%)','5th to 95th percentile','Followed up (%)']).to_csv(TAB/'Table_S20.csv', index=False)
+    pd.DataFrame([[t, N[g], e(O[t][g]['ap_table']), f"{O[t][g]['ap_index']:.3f}", f"{O[t][g]['ap_model']:.3f}", e(O[t][g]['T1']), f"{O[t][g]['T1']['p_holm']:.3f}", e(O[t][g]['minus_model']), e(O[t][g]['observed_expected'], 2)] for t in C for g in N], columns=['Compound','Data','AP, table','AP, index only','AP, model','Table minus index','P','Table minus model','Observed/expected']).to_csv(TAB/'Table_S17.csv', index=False)
 def treatment_table():
     O = J('x_treatment.json'); N = {'all': 'All', 'never': 'Never reported', 'always': 'Reported with every sample', 'changed': 'Reported with some samples', 'never, same treatment at all events': 'Never reported, all treatment identical'}; q = lambda v: f"{100*v['est']:.1f} ({100*v['ci'][0]:.1f} to {100*v['ci'][1]:.1f})".replace('-', '−')
-    pd.DataFrame([[t, N[k], f"{r['n']:,}", f"{r['first_over']:,}", q(r['unconfirmed']), f"{r['later_over']:,}", q(r['missed']), q(r['rule_minus_random'])] for t in C for k in N for r in [O[t][k]]], columns=['Compound','Treatment that removes PFAS','Entry points','First over','Not confirmed (%)','Later over','Missed (%)','Any-PFAS rule minus random']).to_csv(TAB/'Table_S19.csv', index=False)
+    pd.DataFrame([[t, N[k], f"{r['n']:,}", f"{r['first_over']:,}", q(r['unconfirmed']), f"{r['later_over']:,}", q(r['missed']), q(r['rule_minus_random'])] for t in C for k in N for r in [O[t][k]]], columns=['Compound','Treatment that removes PFAS','Entry points','First over','Not confirmed (%)','Later over','Missed (%)','Any-PFAS rule minus random']).to_csv(TAB/'Table_S5.csv', index=False)
 def later_table():
     O = J('x_describe.json')['later_samples']; q = lambda v: f"{100*v['est']:.1f} ({100*v['ci'][0]:.1f} to {100*v['ci'][1]:.1f})"
-    pd.DataFrame([[t, {1: '1', 2: '2', 3: '3 or more'}[r['later']], f"{r['n']:,}", f"{100*r['surface']:.0f}", f"{r['first_over']:,}", q(r['unconfirmed']), f"{r['later_over']:,}", q(r['missed'])] for t in C for r in O[t]], columns=['Compound','Later samples','Entry points','Surface water (%)','First over','Not confirmed (%)','Later over','Missed (%)']).to_csv(TAB/'Table_S20.csv', index=False)
+    pd.DataFrame([[t, {1: '1', 2: '2', 3: '3 or more'}[r['later']], f"{r['n']:,}", f"{100*r['surface']:.0f}", f"{r['first_over']:,}", q(r['unconfirmed']), f"{r['later_over']:,}", q(r['missed'])] for t in C for r in O[t]], columns=['Compound','Later samples','Entry points','Surface water (%)','First over','Not confirmed (%)','Later over','Missed (%)']).to_csv(TAB/'Table_S1.csv', index=False)
+def outcome_table():
+    """Table 1: shares not confirmed and missed under different outcomes and data sets."""
+    D, X, S_, F = J('x_describe.json')['later_samples'], J('x_estimates.json'), J('x_states.json'), J('x_france.json'); E = J('e1_summary.json'); f = lambda v, c: f"{100*v:.0f} ({100*c[0]:.0f}–{100*c[1]:.0f})"
+    g = lambda o: (o['n'], f(o['unconfirmed'], o['unconfirmed_ci']), f(o['missed'], o['missed_ci'])); d = lambda o: (o['n'], f(o['unconfirmed']['est'], o['unconfirmed']['ci']), f(o['missed']['est'], o['missed']['ci']))
+    R = [('National, all entry points', lambda t: g({**E[t], 'n': E[t]['eps']})), ('National, one later sample', lambda t: d(D[t][0])), ('National, three or more later samples', lambda t: d(D[t][2])), ('Five states, all later samples', lambda t: g(S_[t]['all']['X1 national limits'])), ('France, all later samples', lambda t: g(F[t]['X1']['national limits'])), ('California wells, all later samples', lambda t: g(X[t]['X1']['national limits'])), ('California wells, each of the next four quarters', lambda t: g(X[t]['X1']['native, next four quarters'])), ('California wells, latest of four quarters against the next four', lambda t: (X[t]['X4']['n'], *g({**X[t]['X4']['by_k']['1'], 'n': 0})[1:]))]
+    pd.DataFrame([[n, f"{h('PFOS')[0]:,}", *h('PFOS')[1:], *h('PFOA')[1:]] for n, h in R], columns=['Data and outcome','Points','PFOS not confirmed (%)','PFOS missed (%)','PFOA not confirmed (%)','PFOA missed (%)']).to_csv(TAB/'Table_1.csv', index=False)
+G = {'national': 'National', 'california': 'California wells', 'france': 'France', 'states': 'Five states'}
 def trigger_table():
-    O = J('x_trigger.json'); G = {'california': 'California wells', 'france': 'France', 'states': 'Five states'}; N = {'PFOA or PFOS at UCMR 5 limits': ('PFOA or PFOS detected', '4'), 'any PFAS at UCMR 5 limits': ('Any PFAS detected (this study)', '3–5'), 'federal trigger': ('Federal trigger levels', '2'), 'trigger or any PFAS': ('Federal trigger or any PFAS detected', '2 or lower')}
-    pd.DataFrame([[G[g], n, l, f"{100*O[g]['followup'][k]:.0f}", *[f"{100*v['est']:.1f} ({100*v['ci'][0]:.1f}–{100*v['ci'][1]:.1f})" for t in C for v in [O[g][t]['miss'][k]]]] for g in G for k, (n, l) in N.items()], columns=['Data','Followed up when','Reporting limit needed (ng/L)','Followed up (%)','PFOS exceedances missed (%)','PFOA exceedances missed (%)']).to_csv(TAB/'Table_2.csv', index=False)
+    """Table 2: rules by reporting limit; the first three rows of each data set are the exploratory comparison of protocol 7."""
+    O, B = J('x_trigger.json'), J('x_baseline.json'); c = lambda v: f"{100*v['est']:.1f} ({100*v['ci'][0]:.1f}–{100*v['ci'][1]:.1f})"; K = {'over': ('PFOA or PFOS above 4.0 ng/L', '4'), 'baseline': ('PFOA or PFOS detected', '4'), 'random': ('The same, plus random points', '4'), 'any': ('Any PFAS detected (this study)', '3–5')}; N = {'federal trigger': ('Federal trigger levels', '2'), 'trigger or any PFAS': ('Federal trigger or any PFAS detected', '2 or lower')}; R = []
+    for g in G:
+        for k, (n, l) in K.items():
+            if k != 'over' or g == 'national': R.append([G[g], n, l, f"{100*B[g]['followup']['any' if k == 'random' else k]:.0f}", *[c(B[g][t]['miss'][k]) for t in C]])
+        if g != 'national':
+            assert all(abs(B[g][t]['miss']['any']['est']-O[g][t]['miss']['any PFAS at UCMR 5 limits']['est']) < 1e-12 for t in C)
+            for k, (n, l) in N.items(): R.append([G[g], n, l, f"{100*O[g]['followup'][k]:.0f}", *[c(O[g][t]['miss'][k]) for t in C]])
+    pd.DataFrame(R, columns=['Data','Followed up when','Reporting limit needed (ng/L)','Followed up (%)','PFOS exceedances missed (%)','PFOA exceedances missed (%)']).to_csv(TAB/'Table_2.csv', index=False)
+def baseline_table():
+    B = J('x_baseline.json'); c = lambda v: f"{100*v['est']:.1f} ({100*v['ci'][0]:.1f} to {100*v['ci'][1]:.1f})"
+    pd.DataFrame([[G[g], n, f"{B[g]['points']:,}", f"{B[g][t]['later']:,}", *[f"{100*B[g][t]['miss'][k]['est']:.1f}" for k in ('baseline','random','any')], c(B[g][t]['any_minus_baseline']), c(B[g][t]['any_minus_random'])] for g in G for t, n in (('PFOS','PFOS'),('PFOA','PFOA'),('either','Either'))], columns=['Data','Compound','Points','Later over','Missed: PFOA or PFOS detected','Missed: plus random','Missed: any PFAS','Any PFAS minus PFOA or PFOS','Any PFAS minus random']).to_csv(TAB/'Table_S6.csv', index=False)
 def test_tables():
     D = J('x_describe.json'); N = {'national': 'United States, national', 'california': 'California wells', 'states': 'Five states', 'france': 'France'}; g = lambda v: f'{v:.1f}' if v < 100 else f'{v:,.0f}'
-    pd.DataFrame([[N[k], t, f"{q['points']:,}", f"{q['systems']:,}", f"{q['first_from'][:4]}–{q['first_to'][:4]}", f"{q['later_median']:.0f} ({q['later_min']}–{q['later_max']})", f"{100*q['detected']/q['points']:.1f}", f"{g(q['median'])} ({g(q['q1'])}–{g(q['q3'])})", g(q['max'])] for k in N for t in C for q in [D[k][t]]], columns=['Data','Compound','Points','Systems','First samples','Later dates, median (range)','Detected in first sample (%)','Detected results, median (interquartile range), ng/L','Maximum, ng/L']).to_csv(TAB/'Table_S17.csv', index=False)
+    pd.DataFrame([[N[k], t, f"{q['points']:,}", f"{q['systems']:,}", f"{q['first_from'][:4]}–{q['first_to'][:4]}", f"{q['later_median']:.0f} ({q['later_min']}–{q['later_max']})", f"{100*q['detected']/q['points']:.1f}", f"{g(q['median'])} ({g(q['q1'])}–{g(q['q3'])})", g(q['max'])] for k in N for t in C for q in [D[k][t]]], columns=['Data','Compound','Points','Systems','First samples','Later dates, median (range)','Detected in first sample (%)','Detected results, median (interquartile range), ng/L','Maximum, ng/L']).to_csv(TAB/'Table_S22.csv', index=False)
     R = []; pv = lambda p: f'{p:.4f}' if p < .001 else f'{p:.3f}'; e2, X, F, M, P = J('e2_statistics.json'), J('x_confirmatory.json'), J('x_france.json'), J('x_mechanism.json'), J('x_practice.json'); u = J('x_describe.json')['national']
     def add(c, d, t, n, v, k=3, s=1): R.append([c, d, t, n, f"{s*v['est']:.{k}f} ({s*v['ci'][0]:.{k}f} to {s*v['ci'][1]:.{k}f})".replace('-', '−'), pv(v['p_holm'])])
     for t in C: b = max((v['ap'], k) for k, v in e2[t+'|D'].items() if k != 'cre_gb')[1]; q = e2[t+'|D'][b]; add(f'CRE-informed boosting minus {NM[b]} (average precision)', 'National', t, f"{u[t]['points']:,} ({u[t]['systems']:,})", dict(est=q['diff'], ci=q['diff_ci'], p_holm=q['p_holm']), 4)
@@ -166,39 +190,39 @@ def test_tables():
     for c in ('nitrate','conductivity'):
         for t in C: q = M[t]['M1'][c]; add(f'Rank correlation of change in PFAS with change in {c}', 'California', t, f"{q['pairs']:,} pairs ({q['systems']})", q)
     for d in ('california','france'):
-        for t in C: o = X[t]['wells'] if d == 'california' else F[t]['censored']; add('Table 3 minus index result (average precision)', d.capitalize(), t, f"{o['n']:,} ({o['systems']:,})", P[t][d]['T1'])
+        for t in C: o = X[t]['wells'] if d == 'california' else F[t]['censored']; add('Table of first result and other PFAS minus index result (average precision)', d.capitalize(), t, f"{o['n']:,} ({o['systems']:,})", P[t][d]['T1'])
     for t in C: q = P[t]['nitrate']; add('Reversed decisions, with minus without nitrate (average precision)', 'California', t, f"{q['pairs']:,} pairs ({q['systems']})", q['N1'])
     G5 = J('x_trigger.json')
     for d in ('california','france'):
         for t in C: add('Any PFAS added to federal trigger, minus random addition (points missed, %)', d.capitalize(), t, f"{G5[d]['points']:,} ({G5[d]['systems']:,})", G5[d][t]['G1'], 1, 100)
-    pd.DataFrame(R, columns=['Comparison','Data','Compound','n (systems)','Estimate (95% CI)','Adjusted P']).to_csv(TAB/'Table_S18.csv', index=False)
+    pd.DataFrame(R, columns=['Comparison','Data','Compound','n (systems)','Estimate (95% CI)','Adjusted P']).to_csv(TAB/'Table_S23.csv', index=False)
 def figS():
     d = J('e3_ablation.json'); f, ax = plt.subplots(1, 2, figsize=(7.2, 3), sharey=True); o = [k for k in d['PFOS'] if k != 'full']
     for a, t, l in zip(ax, C, 'ab'):
         for i, v in enumerate(o[::-1]): q = d[t][v]; a.plot(np.negative(q['diff_ci']), [i, i], color=C[t], lw=2); a.plot(-q['diff'], i, 'o', color=C[t], ms=5, mec='white')
         a.axvline(0, color=MUT, lw=.8, ls=':'); a.set_yticks(range(len(o)), o[::-1]); a.set_xlabel('Change in average precision (95% CI)'); a.set_title(f'{l}) {t}'); a.grid(axis='x', color='#eeeeee')
-    f.tight_layout(); save(f, 'Figure_S1'); r = pd.read_csv(RES/'e7_robustness.csv'); g = r.groupby(['target','kind','level','model']).ap.agg(['mean','std']).reset_index(); f, ax = plt.subplots(2, 3, figsize=(7.2, 4.2), sharey=True); T = {'train_fraction': 'Share of training systems', 'lab_error_cv': 'Added measurement error (log s.d.)', 'reporting_limit': 'Reporting limit at prediction (ng/L)'}
+    f.tight_layout(); save(f, 'Figure_S3'); r = pd.read_csv(RES/'e7_robustness.csv'); g = r.groupby(['target','kind','level','model']).ap.agg(['mean','std']).reset_index(); f, ax = plt.subplots(2, 3, figsize=(7.2, 4.2), sharey=True); T = {'train_fraction': 'Share of training systems', 'lab_error_cv': 'Added measurement error (log s.d.)', 'reporting_limit': 'Reporting limit at prediction (ng/L)'}
     for i, t in enumerate(C):
         for j, k in enumerate(T):
             for m in MC: q = g[(g.target == t)&(g.kind == k)&(g.model == m)]; ax[i, j].errorbar(q.level, q['mean'], yerr=q['std'], fmt='o-', color=MC[m], ms=4, lw=1.4, label=N[m])
             ax[i, j].set_xlabel(T[k]); ax[i, j].grid(color='#eeeeee'); ax[i, j].set_title(f'{"abcdef"[3*i+j]}) {t}')
         ax[i, 0].set_ylabel('Average precision')
-    ax[0, 0].legend(fontsize=6); f.tight_layout(); save(f, 'Figure_S2'); f, ax = plt.subplots(1, 2, figsize=(5.6, 2.7), sharey=True)
+    ax[0, 0].legend(fontsize=6); f.tight_layout(); save(f, 'Figure_S5'); f, ax = plt.subplots(1, 2, figsize=(5.6, 2.7), sharey=True)
     for a, t, l in zip(ax, C, 'ab'):
         q = pd.read_csv(RES/f'oof_{t}.csv.gz')
         for m in ('gbm','logit_full'): b = pd.cut(q[m], [0, .01, .03, .1, .2, .4, .6, .8, 1], include_lowest=True); z = q.groupby(b, observed=True).agg(p=(m, 'mean'), y=('y', 'mean')); a.plot(z.p, z.y, 'o-', color=MC[m], ms=4.5, lw=1.2, label=N[m])
         a.plot([0, 1], [0, 1], ':', color=MUT, lw=1); a.set_xlabel('Predicted probability'); a.set_title(f'{l}) {t}'); a.grid(color='#eeeeee')
-    ax[0].set_ylabel('Observed frequency'); ax[0].legend(fontsize=6.5); f.tight_layout(); save(f, 'Figure_S3')
+    ax[0].set_ylabel('Observed frequency'); ax[0].legend(fontsize=6.5); f.tight_layout(); save(f, 'Figure_S7')
 def tables():
     ci = lambda v, k=3: f'{v[0]:.{k}f} to {v[1]:.{k}f}'; e = J('e11_matched_workload.json'); O = []
     for t in C:
         for k, v in e[t].items(): O.append({'Target': t, 'Follow-up rule': N[k], 'Followed up (%)': f"{100*v['followup']:.1f}", 'Missed (%)': f"{100*v['miss']:.1f} ({ci([100*z for z in v['miss_ci']], 1)})", 'Boosting, same workload (%)': f"{100*v['gbm']['miss']:.1f}", 'Difference (points)': f"{100*v['gbm']['diff']:.1f} ({ci([100*z for z in v['gbm']['diff_ci']], 1)})"})
-    pd.DataFrame(O).to_csv(TAB/'Table_1.csv', index=False); s = J('e2_statistics.json'); O = []
+    pd.DataFrame(O).to_csv(TAB/'Table_S15.csv', index=False); s = J('e2_statistics.json'); O = []
     for k, q in s.items():
         for m, v in q.items(): O.append({'Target': k[:4], 'Outcome': {'D': 'Later mean > 4.0', 'T': 'Any later >= 12'}[k[-1]], 'Method': N[m], 'AP (95% CI)': f"{v['ap']:.3f} ({ci(v['ap_ci'])})", 'CRE-GB minus method (95% CI)': '' if 'diff' not in v else f"{v['diff']:.4f} ({ci(v['diff_ci'], 4)})", 'Holm p': '' if 'diff' not in v else f"{v['p_holm']:.3f}"})
-    pd.DataFrame(O).to_csv(TAB/'Table_S1.csv', index=False); r = pd.read_csv(RES/'raw_results.csv').groupby(['target','outcome','model'])[['ap','auroc','brier','cal_slope']].agg(['mean','std']).round(4); r.columns = ['_'.join(c) for c in r.columns]; r.reset_index().to_csv(TAB/'Table_S2.csv', index=False)
-    pd.read_csv(RES/'e4_risk_control.csv').groupby(['target','model','alpha'], dropna=False)[['miss_unit','miss_ep','followup']].mean().round(4).reset_index().to_csv(TAB/'Table_S3.csv', index=False)
-    pd.read_csv(RES/'e6_temporal.csv').groupby(['target','model'])[['ap','auroc','brier','miss_0.05','follow_0.05','miss_0.1','follow_0.1','miss_0.2','follow_0.2']].mean().round(4).reset_index().to_csv(TAB/'Table_S4.csv', index=False); pd.read_csv(RES/'e5_region.csv').round(4).to_csv(TAB/'Table_S5.csv', index=False); pd.read_csv(RES/'e1_disagreement.csv', keep_default_na=False).to_csv(TAB/'Table_S6.csv', index=False)
+    pd.DataFrame(O).to_csv(TAB/'Table_S13.csv', index=False); r = pd.read_csv(RES/'raw_results.csv').groupby(['target','outcome','model'])[['ap','auroc','brier','cal_slope']].agg(['mean','std']).round(4); r.columns = ['_'.join(c) for c in r.columns]; r.reset_index().to_csv(TAB/'Table_S14.csv', index=False)
+    pd.read_csv(RES/'e4_risk_control.csv').groupby(['target','model','alpha'], dropna=False)[['miss_unit','miss_ep','followup']].mean().round(4).reset_index().to_csv(TAB/'Table_S18.csv', index=False)
+    pd.read_csv(RES/'e6_temporal.csv').groupby(['target','model'])[['ap','auroc','brier','miss_0.05','follow_0.05','miss_0.1','follow_0.1','miss_0.2','follow_0.2']].mean().round(4).reset_index().to_csv(TAB/'Table_S19.csv', index=False); pd.read_csv(RES/'e5_region.csv').round(4).to_csv(TAB/'Table_S21.csv', index=False); pd.read_csv(RES/'e1_disagreement.csv', keep_default_na=False).to_csv(TAB/'Table_S3.csv', index=False)
 def table_s7():
     O = []
     for t, r in J('e12_rule_checks.json').items():
@@ -208,11 +232,11 @@ def table_s8():
     O = []; N = {'mean_outcome': 'Mean of later samples', 'single_later': 'One later sample', 'single_later_standardised': 'One later sample, same index concentrations'}; f = lambda v, c: f'{100*v:.1f} ({100*c[0]:.1f} to {100*c[1]:.1f})'
     for t, r in J('e13_source_water.json').items():
         for k, n in N.items(): v = r[k]; O.append({'Target': t, 'Comparison': n, 'Groundwater (%)': f(v['gw'], v['gw_ci']), 'Surface water (%)': f(v['sw'], v['sw_ci']), 'Difference (points)': f(v['diff'], v['diff_ci'])})
-    pd.DataFrame(O).to_csv(TAB/'Table_S8.csv', index=False)
+    pd.DataFrame(O).to_csv(TAB/'Table_S4.csv', index=False)
 def summaries():
     r = pd.read_csv(RES/'raw_results.csv'); m = {f'{t}|{o}|{k}': {c: dict(mean=float(g[c].mean()), sd=float(g[c].std())) for c in ('ap','auroc','brier') } for (t, o, k), g in r.groupby(['target','outcome','model'])}
-    (RES/'metrics.json').write_text(json.dumps(m, indent=1)); (RES/'statistics.json').write_text(json.dumps({'method_comparison': J('e2_statistics.json'), 'ablation': J('e3_ablation.json'), 'matched_workload': J('e11_matched_workload.json'), 'random_follow_up': J('e12_rule_checks.json'), 'source_water': J('e13_source_water.json'), 'trigger': J('e8_trigger.json'), 'external_tests': J('x_confirmatory.json'), 'five_states': J('x_states.json'), 'external_estimates': J('x_estimates.json'), 'france': J('x_france.json'), 'mechanism': J('x_mechanism.json'), 'practice': J('x_practice.json')}, indent=1))
+    (RES/'metrics.json').write_text(json.dumps(m, indent=1)); (RES/'statistics.json').write_text(json.dumps({'method_comparison': J('e2_statistics.json'), 'ablation': J('e3_ablation.json'), 'matched_workload': J('e11_matched_workload.json'), 'random_follow_up': J('e12_rule_checks.json'), 'source_water': J('e13_source_water.json'), 'trigger': J('e8_trigger.json'), 'external_tests': J('x_confirmatory.json'), 'five_states': J('x_states.json'), 'external_estimates': J('x_estimates.json'), 'france': J('x_france.json'), 'mechanism': J('x_mechanism.json'), 'practice': J('x_practice.json'), 'baseline': J('x_baseline.json')}, indent=1))
 def main():
     FIG.mkdir(exist_ok=True); TAB.mkdir(exist_ok=True)
-    for g in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, figS, ext_tables, mech_table, practice_tables, trigger_table, treatment_table, later_table, test_tables, tables, table_s7, table_s8, summaries): g()
+    for g in (fig1, fig2, fig3, fig4, figS1, figS2, figS4, figS6, figS, outcome_table, baseline_table, ext_tables, mech_table, practice_tables, trigger_table, treatment_table, later_table, test_tables, tables, table_s7, table_s8, summaries): g()
 if __name__ == '__main__': main()

@@ -8,7 +8,9 @@ Fill in this record while you check the paper. It gives you what you need to wri
 |---|---|---|---|---|---|
 | 1 | 22% and 25% of first exceedances not confirmed | `python code/independent_check_us.py` | 22.3% and 24.9% | | |
 | 2 | First sample misses 20% and 22% of later exceedances | same | 19.8% and 21.7% | | |
-| 3 | Any-PFAS rule misses 10% and 9% | same | 9.8% and 8.9% | | |
+| 3 | Any-PFAS rule misses 10% and 9% | same | 9.8% and 8.9% when each compound is judged by its own first sample (Supplementary Table 15); 9.9% and 8.7% for both compounds together (Table 2) | | |
+| 3a | Acting on PFOA or PFOS above the limit misses 16% of each; detections of PFOA or PFOS plus random points miss 14% and 13% (Table 2) | same | 16.3% and 15.7%; 13.6% and 13.0% | | |
+| 3b | Of unconfirmed first exceedances with two or more later samples, 36% and 27% had no later reportable result | same | 35.9% and 27.2% | | |
 | 4 | California: rule 6.0% and 4.6%, random 8.5% and 10.6% | `python code/independent_check_states.py` | same values | | |
 | 5 | France: rule 13.1% and 8.2%, random 22.0% and 14.3% | `python code/independent_check_france.py` | same values | | |
 | 5a | California: federal trigger misses 3.3% and 2.9%, our rule 7.4% and 5.1% (Table 2) | `python code/independent_check_trigger.py` | same values | | |
@@ -30,11 +32,11 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | # | Question | Where | Your view | Name, date |
 |---|---|---|---|---|
 | 7 | Is the mean of later samples a fair stand-in for the compliance decision? | Methods, index sample and outcomes | | |
-| 8 | Is random follow-up the right comparison for the rule? | Results, "A simple follow-up rule" | | |
+| 8 | Is random follow-up the right comparison for the rule? | Results, "Other PFAS help when reporting limits are high"; Table 2 also shows a stronger comparison | | |
 | 9 | Is a shift in the water drawn by the well the best explanation, and is the wording cautious enough? | Discussion, second paragraph | | |
-| 10 | Would a utility act on Table 3 as intended? | Table 3 | | |
+| 10 | Would a utility act on the table of first result and other PFAS as intended? | Supplementary Table 8 | | |
 | 11 | Is the reading of EPA's 12 ng/L proposal correct? | Discussion, trigger paragraph; reference 33 | | |
-| 12 | Are the five states and France described fairly? | Results, "The rule holds"; Discussion, limits | | |
+| 12 | Are the five states and France described fairly? | Results, "The rule holds in independent data"; Discussion, limits | | |
 
 ## C. Sources (open and read the passage)
 
@@ -43,14 +45,14 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | 13 | 1, 9, 10, 11, 12 | How PFAS results vary over time | | |
 | 14 | 22 to 28 | What other work on UCMR 5 has and has not done; this carries the novelty claim | | |
 | 15 | 29, 30 | The two figures of 18% | | |
-| 16 | 33, 42 | Date and content of the two EPA proposals of May 2026 (deadline; removal of the limits for four PFAS), and that both are still proposals on the day of submission | | |
+| 16 | 33, 39 | Date and content of the two EPA proposals of May 2026 (deadline; removal of the limits for four PFAS), and that both are still proposals on the day of submission | | |
 | 17 | 43 | Pumping and water mixing in Modesto and Albuquerque | | |
-| 18 | 40 CFR 141.902(a)(5) to (b)(2), and reference 7 | Trigger levels, and that results reported down to the MCL are accepted as initial monitoring | | |
+| 18 | 40 CFR 141.902(a)(5) to (b)(2), and reference 7 | Trigger levels; that a State may accept results reported down to the MCL as initial monitoring ((b)(1)(vi)); that three-yearly monitoring needs all samples below the trigger levels ((b)(1)(vi) and (b)(2)(i)), so that a result of "less than 4 ng/L" leads to quarterly sampling; and that the any-PFAS rule therefore only helps to order or speed up sampling | | |
 
 ## D. Changes made by the authors
 
 | Date | Name | What was changed and why |
 |---|---|---|
 | 24 December 2026 | Author, name to be added | Discussion, second paragraph: "The likely cause" changed to "A plausible cause", because there are no pumping or water-level records and a wrong tap would look the same. Suggested by the AI system, decided by the author |
-| 24 December 2026 | Author, name to be added | Results, first section: explanation of what "not confirmed" means when there is one later sample, with Supplementary Table 20. Suggested by the AI system, decided by the author. The AI system then added the result for four later quarters, the words "usually one" in the abstract, the paragraph on the proposed removal of trigger levels, and corrected wording for references 28 and 30; the author approved these four additions from a summary |
+| 24 December 2026 | Author, name to be added | Results, first section: explanation of what "not confirmed" means when there is one later sample, with Supplementary Table 20 (now Supplementary Table 1). Suggested by the AI system, decided by the author. The AI system then added the result for four later quarters, the words "usually one" in the abstract, the paragraph on the proposed removal of trigger levels, and corrected wording for references 28 and 30; the author approved these four additions from a summary |
 | | | |

@@ -1,21 +1,29 @@
-Compound,Data,Points,Samples averaged,Not confirmed (%),Missed (%),Wrong decisions (%)
-PFOS,California wells,"1,614",1,4.8,6.2,"4.2 [3.2, 5.1]"
-PFOS,California wells,"1,614",2,3.8,5.9,"3.7 [2.8, 4.7]"
-PFOS,California wells,"1,614",3,3.5,5.9,"3.5 [2.5, 4.7]"
-PFOS,California wells,"1,614",4,4.3,7.0,"4.3 [3.1, 5.7]"
-PFOS,Five states,820,1,11.0,10.8,"10.1 [8.0, 12.3]"
-PFOS,Five states,820,2,10.6,9.4,"9.4 [7.3, 11.5]"
-PFOS,Five states,820,3,11.3,9.4,"9.8 [7.6, 11.9]"
-PFOS,Five states,820,4,12.8,8.9,"10.4 [8.3, 12.6]"
-PFOS,"National, four samples","6,559",1,34.3,20.7,"3.2 [2.8, 3.7]"
-PFOS,"National, four samples","6,559",2,23.1,25.1,"2.5 [2.1, 2.9]"
-PFOA,California wells,"1,612",1,6.4,8.6,"4.4 [3.3, 5.6]"
-PFOA,California wells,"1,612",2,6.4,8.2,"4.3 [3.2, 5.5]"
-PFOA,California wells,"1,612",3,6.5,9.4,"4.7 [3.4, 6.0]"
-PFOA,California wells,"1,612",4,6.1,9.6,"4.6 [3.4, 5.8]"
-PFOA,Five states,835,1,7.5,6.4,"8.6 [6.5, 10.7]"
-PFOA,Five states,835,2,9.3,5.6,"9.5 [7.4, 11.5]"
-PFOA,Five states,835,3,8.9,5.0,"8.9 [6.9, 10.9]"
-PFOA,Five states,835,4,10.2,4.4,"9.5 [7.5, 11.5]"
-PFOA,"National, four samples","6,561",1,31.8,24.4,"3.3 [2.8, 3.7]"
-PFOA,"National, four samples","6,561",2,24.5,31.7,"3.0 [2.5, 3.4]"
+Target,Outcome,Method,AP (95% CI),CRE-GB minus method (95% CI),Holm p
+PFOS,Later mean > 4.0,Censored random effects (CRE),0.797 (0.775 to 0.822),0.0182 (0.0077 to 0.0293),0.008
+PFOS,Later mean > 4.0,Index result > 4 ng/L,0.635 (0.607 to 0.662),0.1806 (0.1640 to 0.1976),0.008
+PFOS,Later mean > 4.0,Target detected,0.638 (0.611 to 0.666),0.1778 (0.1611 to 0.1944),0.008
+PFOS,Later mean > 4.0,Any PFAS detected,0.281 (0.262 to 0.301),0.5346 (0.5161 to 0.5542),0.008
+PFOS,Later mean > 4.0,"Logistic, index result only",0.756 (0.732 to 0.781),0.0596 (0.0474 to 0.0720),0.008
+PFOS,Later mean > 4.0,"Logistic, all predictors",0.806 (0.783 to 0.829),0.0101 (0.0013 to 0.0194),0.054
+PFOS,Later mean > 4.0,Random forest,0.818 (0.795 to 0.841),-0.0023 (-0.0075 to 0.0030),0.421
+PFOS,Later mean > 4.0,Gradient boosting,0.819 (0.797 to 0.841),-0.0032 (-0.0055 to -0.0011),0.008
+PFOS,Later mean > 4.0,CRE-informed boosting,0.816 (0.793 to 0.838),,
+PFOS,Any later >= 12,Censored random effects (CRE),0.723 (0.670 to 0.771),0.0295 (0.0036 to 0.0535),0.081
+PFOS,Any later >= 12,"Logistic, index result only",0.732 (0.679 to 0.782),0.0198 (-0.0052 to 0.0446),0.254
+PFOS,Any later >= 12,"Logistic, all predictors",0.744 (0.693 to 0.790),0.0084 (-0.0171 to 0.0325),0.553
+PFOS,Any later >= 12,Gradient boosting,0.759 (0.707 to 0.802),-0.0065 (-0.0123 to -0.0012),0.056
+PFOS,Any later >= 12,CRE-informed boosting,0.752 (0.699 to 0.799),,
+PFOA,Later mean > 4.0,Censored random effects (CRE),0.760 (0.728 to 0.792),0.0358 (0.0197 to 0.0521),0.008
+PFOA,Later mean > 4.0,Index result > 4 ng/L,0.601 (0.570 to 0.631),0.1953 (0.1747 to 0.2177),0.008
+PFOA,Later mean > 4.0,Target detected,0.606 (0.576 to 0.636),0.1903 (0.1702 to 0.2114),0.008
+PFOA,Later mean > 4.0,Any PFAS detected,0.270 (0.251 to 0.290),0.5259 (0.4992 to 0.5519),0.008
+PFOA,Later mean > 4.0,"Logistic, index result only",0.703 (0.669 to 0.737),0.0934 (0.0738 to 0.1114),0.008
+PFOA,Later mean > 4.0,"Logistic, all predictors",0.779 (0.748 to 0.809),0.0167 (0.0025 to 0.0308),0.081
+PFOA,Later mean > 4.0,Random forest,0.796 (0.765 to 0.823),0.0001 (-0.0058 to 0.0071),0.885
+PFOA,Later mean > 4.0,Gradient boosting,0.794 (0.762 to 0.824),0.0018 (-0.0016 to 0.0061),0.850
+PFOA,Later mean > 4.0,CRE-informed boosting,0.796 (0.765 to 0.824),,
+PFOA,Any later >= 12,Censored random effects (CRE),0.642 (0.544 to 0.727),-0.0275 (-0.0678 to 0.0204),1.000
+PFOA,Any later >= 12,"Logistic, index result only",0.631 (0.540 to 0.722),-0.0161 (-0.0583 to 0.0282),1.000
+PFOA,Any later >= 12,"Logistic, all predictors",0.618 (0.523 to 0.709),-0.0026 (-0.0433 to 0.0447),1.000
+PFOA,Any later >= 12,Gradient boosting,0.613 (0.526 to 0.704),0.0015 (-0.0126 to 0.0167),1.000
+PFOA,Any later >= 12,CRE-informed boosting,0.615 (0.527 to 0.707),,
