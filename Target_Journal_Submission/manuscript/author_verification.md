@@ -15,6 +15,12 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | 5b | Without treatment that removes PFAS, 21% and 23% of first exceedances not confirmed | `python code/independent_check_treatment.py` | 21.0% and 22.9% | | |
 | 6 | Changes in PFAS follow changes in nitrate (0.29 and 0.27) | `python code/independent_check_states.py` | 0.290 and 0.270 | | |
 
+### Log of what has been checked
+
+| Date (UTC) | Who | What was actually done | Not done |
+|---|---|---|---|
+| 24 December 2026 | Author, name to be added | Items 1 to 3: read the output of the check, which the AI system ran, and judged the classification of three example systems fair (Ukiah CA2310003, Port Wentworth GA0510002, Thomasville AL0000262) from figures shown by the AI system | Values not reported as looked up at EPA; check not reported as run by the author |
+
 ## B. Judgements (these need your expertise)
 
 | # | Question | Where | Your view | Name, date |
