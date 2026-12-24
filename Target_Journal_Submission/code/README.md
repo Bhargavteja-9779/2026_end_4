@@ -38,6 +38,7 @@ The full run takes about one hour on 4 CPU cores (sum of `results/experiment_log
 
 | Path | Content |
 |---|---|
+| `src/california.py` (`MRL`) | the 13 PFAS of the any-PFAS rule with their limits, as in UCMR 5 |
 | `src/data.py` | download, checksum, entry-point-by-event table |
 | `src/features.py` | index-sample predictors, later-sample outcomes, training-only location rates |
 | `src/cre.py` | censored random-effects model |
@@ -69,7 +70,7 @@ The full run takes about one hour on 4 CPU cores (sum of `results/experiment_log
 | x1 | external tests in California (protocol 2) | `x_confirmatory.json`, `x_risk_transport.csv` |
 | x2 | variation, reporting limits, number of samples, decision bands (protocol 2) | `x_estimates.json` |
 | x3 | five other states | `x_states.json` |
-| x4 | additional analyses: contributions, trigger in wells, population, visits (added later) | `x_extra.json`, `x_population.json`, `x_states_map.csv` |
+| x4 | additional analyses: contributions, trigger in wells, population, visits and their laboratory cost at EPA's prices (added later) | `x_extra.json`, `x_population.json`, `x_states_map.csv` |
 | x5 | tests in France (protocol 3, part A) | `x_france.json`, `x_france_risk.csv` |
 | x6 | changes in other constituents (protocol 3, part B; within-well and direction analyses added later) | `x_mechanism.json` |
 | x7 | table for use by hand, local calibration, nitrate as a prompt (protocol 4) | `x_practice.json` |

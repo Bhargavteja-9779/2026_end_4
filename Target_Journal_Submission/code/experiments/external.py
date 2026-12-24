@@ -179,6 +179,11 @@ def extra(W, sw, t, h, cfg, out):
         o['shap_compound'] = {p: float(np.abs(S[nd, PORT.index(f'c_{p}')]).mean()) for p in PFAS if p != a}; O[a] = o
     (out/'x_extra.json').write_text(json.dumps(O, indent=1, default=float))
 
+LAB, BLANK = 309, 273      # US dollars of 2022 per sample, EPA Method 537.1 and its field reagent blank: EPA, Economic Analysis of the final PFAS rule (2024), Table 5-17
+def visit_cost(v):
+    """Laboratory cost per point flagged that later exceeded, one sample per visit. The blank is analysed only when PFAS are detected; the second case charges it wherever the first sample held PFAS, that is on every visit of the rule and on the share of random visits with a detection."""
+    f = lambda rule, rnd: dict(rule=rule*v['per_found'], random=rnd*v['random_per_found'], ratio=rule*v['per_found']/(rnd*v['random_per_found']))
+    return dict(sample=LAB, blank=BLANK, without_blank=f(LAB, LAB), blank_where_first_sample_held_PFAS=f(LAB+BLANK, LAB+BLANK*v['detected_share']))
 def population(t, h, cfg, out):
     """People served by systems with later exceedances, and by systems where every such entry point was missed. Whole-system populations (SDWIS, 2026 Q3); an entry point may supply only part of them."""
     from src.data import PROC
@@ -189,5 +194,6 @@ def population(t, h, cfg, out):
     f = lambda i: dict(systems=int(i.sum()), people=float(pop[i].sum())); O = dict(matched=float(pop.notna().mean()), all=f(both.later|True), later=f(both.later), missed_mcl=f(both.later&~both.seen_mcl), missed_any=f(both.later&~both.seen_any))
     s = z.groupby(['State','ep']).agg(D=('D','max'), miss=('D', 'size')).reset_index()[['State','ep','D']]; k = z.assign(miss=z.D&~z.tg, ma=z.D&~z.an).groupby(['State','ep'])[['miss','ma']].max().reset_index(); s = s.merge(k); g = s.groupby('State').agg(n=('ep','size'), later=('D','sum'), missed=('miss','sum'), missed_any=('ma','sum')).reset_index(); g.to_csv(out/'x_states_map.csv', index=False)
     e = z.groupby('ep').agg(PWSID=('PWSID','first'), D=('D','max'), tg=('tg','max'), an=('an','max')); q = e.an&~e.tg; f2 = q&e.D; w = np.array(list(stats.boot_weights(e.PWSID.values, cfg['boot'])))      # one visit serves both compounds
-    O['visits_either'] = dict(first_over=int(e.tg.sum()), extra=int(q.sum()), found=int(f2.sum()), per_found=float(q.sum()/f2.sum()), ci=stats.ci((w@q.values.astype(float))/np.maximum(w@f2.values.astype(float), 1e-9)), random_per_found=float((~e.tg).sum()/(~e.tg&e.D).sum()), lab_cost=309)
+    O['visits_either'] = dict(first_over=int(e.tg.sum()), extra=int(q.sum()), found=int(f2.sum()), per_found=float(q.sum()/f2.sum()), ci=stats.ci((w@q.values.astype(float))/np.maximum(w@f2.values.astype(float), 1e-9)), random_per_found=float((~e.tg).sum()/(~e.tg&e.D).sum()), detected_share=float(q.sum()/(~e.tg).sum()))
+    O['visits_either']['cost'] = visit_cost(O['visits_either'])
     (out/'x_population.json').write_text(json.dumps(O, indent=1))

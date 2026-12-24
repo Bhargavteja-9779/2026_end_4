@@ -26,6 +26,20 @@
    16.460679824561403
   ],
   "random_per_found": 57.69007263922518,
-  "lab_cost": 309
+  "detected_share": 0.10631243179719634,
+  "cost": {
+   "sample": 309,
+   "blank": 273,
+   "without_blank": {
+    "rule": 4348.316666666667,
+    "random": 17826.23244552058,
+    "ratio": 0.24392796851245604
+   },
+   "blank_where_first_sample_held_PFAS": {
+    "rule": 8190.033333333334,
+    "random": 19500.58837772397,
+    "ratio": 0.4199890369815212
+   }
+  }
  }
 }

@@ -115,3 +115,16 @@ def test_first_sample_limits():
 def test_weights_reach_the_whole_population():
     """Inverse chances of a later sample, uncapped, restore the size of the population when the model holds the grouping variable."""
     import numpy as np; from experiments.coverage import chance; r = np.random.default_rng(0); z = r.random(4000) < .3; k = r.random(4000) < np.where(z, .8, .3); w = chance(z[:, None].astype(float), k, np.ones(4000), cap=False); assert abs(w.sum()/4000-1) < .01 and abs(w[z].sum()/z.sum()-1) < .01 and (w[~k] == 0).all()
+def test_cost_and_workload():
+    """Review 6: the cost range follows from the visits and EPA's two prices; the workload of local calibration and the share of units that can be used are in the text."""
+    v = json.loads((R/'results/x_population.json').read_text())['visits_either']; c = v['cost']; a, b = c['without_blank'], c['blank_where_first_sample_held_PFAS']; r, d, m = T[T.index('# Results'):T.index('# Discussion')], T[T.index('# Discussion'):T.index('# Methods')], T[T.index('# Methods'):]
+    assert (c['sample'], c['blank']) == (309, 273) and abs(b['rule']-582*v['per_found']) < 1e-6 and abs(b['random']-(309+273*v['detected_share'])*v['random_per_found']) < 1e-6; q = [f"${round(x, -2):,.0f}" for x in (a['rule'], b['rule'], a['random'], b['random'])]; assert f'{q[0]} to {q[1]}, against {q[2]} to {q[3]} at random' in r
+    assert 'about a quarter of that of random' not in T and 'the rule changes their order, not the cost' in d and 'which we did not price and which may cost more' in d and 'Method 537.1' in m
+    p = json.loads((R/'results/x_practice.json').read_text())['PFOS']['france']['local']; w = next(x['workload'] for x in p['results'] if x['systems'] == 20 and x['target'] == .1); f = pd.read_csv(R/'results/x_france_risk.csv'); f = f[(f.target == 'PFOS')&(f.alpha == .1)].followup.mean(); n = json.loads((R/'results/x_france.json').read_text())['PFOS']['censored']['systems']
+    assert f'raised follow-up from {100*f:.0f}% to {100*w:.0f}% of points' in r and 'unit in twelve' in r and round(n/p['systems_with_exceedance']) == 12 and 'about half of all points' in d and 'retrained with our code' in d
+def test_rule_is_defined_with_its_limits():
+    """The 13 PFAS and their limits in the text are those in the code and, where the raw file is present, those in UCMR 5, which used Method 533 for all of them."""
+    import zipfile, pytest; from src.california import MRL; from src.data import PFAS, RAW; s = T[T.index('The any-PFAS rule counts a result at or above'):]; s = s[s.index(': ')+2:s.index('. ')]
+    g = {p: int(re.search(r'\((\d) ng/L\)', q).group(1)) for q in s.split('; ') for p in re.split(r', | and ', q[:q.index(' (')])}; assert g == MRL and set(g) == set(PFAS) and 'every PFAS in the laboratory report' not in T
+    if not (RAW/'ucmr5.zip').exists(): pytest.skip('raw UCMR 5 file not present')
+    d = pd.read_csv(zipfile.ZipFile(RAW/'ucmr5.zip').open('UCMR5_All.txt'), sep='\t', dtype=str, encoding='latin1', usecols=['Contaminant','MRL','MethodID'], nrows=300000); d = d[d.Contaminant.isin(PFAS)].drop_duplicates(); assert set(d.MethodID) == {'EPA 533'} and {k: round(1000*float(v)) for k, v in zip(d.Contaminant, d.MRL)} == MRL and len(d) == 13
