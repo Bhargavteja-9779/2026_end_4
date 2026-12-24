@@ -28,3 +28,9 @@ def test_federal_trigger_is_reported():
     """The rule in force does better where laboratories report lower; the paper must say so in the abstract and discussion."""
     x = json.loads((R/'results/x_trigger.json').read_text()); a = T[T.index('# Abstract'):T.index('# Introduction')]; d = T[T.index('# Discussion'):T.index('# Methods')]
     assert all(x['california'][t]['u5_minus_trigger']['ci'][0] > 0 and x[g][t]['G1']['p_holm'] > .05 for t in ('PFOS','PFOA') for g in ('california','france')); assert 'trigger levels missed fewer' in a and 'no confirmed benefit' in a and 'could not confirm that other PFAS add' in d
+
+
+def test_treatment_does_not_explain():
+    x = json.loads((R/'results/x_treatment.json').read_text())
+    for t in ('PFOS','PFOA'): r = x[t]; assert r['never']['n']+r['always']['n']+r['changed']['n'] == r['all']['n'] and abs(r['never']['unconfirmed']['est']-r['all']['unconfirmed']['est']) < .025
+    assert 'Treatment did not explain the disagreement' in T and '## Treatment' in T

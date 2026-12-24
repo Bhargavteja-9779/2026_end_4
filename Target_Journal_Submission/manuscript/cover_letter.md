@@ -14,7 +14,7 @@ The work fits the journal's interest in the measurement and monitoring of regula
 
 Several recent preprints and data deposits use the same national data set. The manuscript cites those we found and explains how our question differs.
 
-All five analysis protocols, code and processed data accompany the submission. The study used public data without information on individuals, so ethical approval was not required. A large language model was used extensively in the work, and its use is described in the Methods.
+All six analysis protocols, code and processed data accompany the submission. The study used public data without information on individuals, so ethical approval was not required. A large language model was used extensively in the work, and its use is described in the Methods.
 
 The manuscript is original, has not been published, and is not under consideration elsewhere. [All authors have approved the submission. Competing interests: to be confirmed. Suggested or excluded reviewers: optional.]
 

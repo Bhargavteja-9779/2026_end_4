@@ -221,3 +221,4 @@ def x7(S, cfg, out): from src import france as F; from src.data import PROC; fro
 STAGES.update(x7=x7)
 from experiments.describe import x8; STAGES.update(x8=x8)
 from experiments.trigger import x9; STAGES.update(x9=x9)      # protocol 5
+from experiments.treatment import x10; STAGES.update(x10=x10)      # protocol 6

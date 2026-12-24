@@ -1,12 +1,13 @@
 # Final audit
 
-Date: 23 December 2026 (replaces the audit of 22 December). The audit and the sixteen reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
+Date: 24 December 2026 (replaces the audit of 22 December). The audit and the seventeen reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
 
 ## 1. Claims and evidence
 
 | Claim | Evidence file | Strength |
 |---|---|---|
 | 22% (PFOS) and 25% (PFOA) of first exceedances are not confirmed; 20% and 22% of later exceedances are missed | `results/e1_summary.json` | Strong for these data. The outcome is itself measured from few samples |
+| Treatment does not explain the disagreement: 21% and 23% not confirmed where none was ever reported | `x_treatment.json`, Supplementary Table 19 | Strong; recalculated independently. Relies on what utilities report |
 | Surface water: 35% and 34% not confirmed; groundwater: 17% and 22% | `e13_source_water.json`, Supplementary Table 8 | Strong as description. Adjusted gap clear for PFOS only |
 | Co-occurring PFAS, siblings and location improve prediction over the index result | `e2_statistics.json`, `e3_ablation.json` | Strong |
 | The proposed CRE-informed boosting brings no gain | `e2_statistics.json` | Strong negative result; slightly worse than plain boosting for PFOS |
@@ -50,7 +51,7 @@ Date: 23 December 2026 (replaces the audit of 22 December). The audit and the si
 - The California point table was rebuilt from the state's raw files and matched. The five-state table can be rebuilt only after exporting the file by hand from EPA's website.
 - Stages x5 and x6: run in a third fresh clone on 23 December 2026 together with x1 to x4, all from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. The French table was built once from the raw files, whose checksums the script prints; it has not been rebuilt on another day, and the ministry replaces the current year's file every month.
 - Stage x7: run in a fourth fresh clone on 23 December 2026 with x5 and x6; every result file, table and PNG figure matched exactly.
-- 23 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
+- 24 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
 - Not tested: a new installation from `requirements.txt` on another computer.
 
 ## 4a. Error found and corrected
@@ -68,7 +69,7 @@ Effect: 105 of 342 numbers in the text changed, nearly all in the last digit. Tw
 | # | Risk | Evidence | Severity | Mitigation | Fixed? |
 |---|---|---|---|---|---|
 | 1 | Scope: read as a US policy study | The rule and most data are from the US | Medium (was high) | Main result repeated in France, in distributed water, with a protocol fixed in advance; a cause is examined | Mostly |
-| 2 | Novelty | Five 2026 works on the same data; one plans to ask how sure a flag is | Medium to high | All cited; claim narrowed; we know of none with tests in other programmes or a test of cause; see `supplementary/literature_matrix.md` | Partly |
+| 2 | Novelty | Several 2026 works on the same data; one plans to ask how sure a flag is, and one (Yang et al., 18 December 2026) reports how often PFAS pairs recur in the next sample | Medium to high | All cited; claim narrowed; we know of none with tests in other programmes or a test of cause; see `supplementary/literature_matrix.md` | Partly |
 | 3 | Technical contribution | The proposed model gave no gain | Medium | Contribution moved to the decision analysis | Reported, cannot be removed |
 | 4 | Data set | Reporting limit equals the MCL; 74% have one later sample | Low to medium | California data with a limit near 2 ng/L and many later samples | Mostly |
 | 5 | Baselines | Risk of weak comparison | Low | Random forest, boosting, two logistic models, random-effects model and three rules, with the same data and folds | Yes |
@@ -88,7 +89,7 @@ Effect: 105 of 342 numbers in the text changed, nearly all in the last digit. Tw
 3. Archive the repository (for example on Zenodo) and add the URL and DOI.
 4. The charge is US$4,090 / £2,990 / €3,290 plus tax; ask for any waiver when submitting. The journal is Q1 in SCImago; confirm JCR if your institution needs it. See `manuscript/submission_guide.md`.
 5. Complete the reporting summary and editorial policy checklist when asked.
-6. Check that the DOI in the data and code statements points to the archived version that includes all five protocols.
+6. Check that the DOI in the data and code statements points to the archived version that includes all six protocols.
 7. Search once more for new papers on UCMR 5 follow-up.
 
 ## 7. Determination
