@@ -2,7 +2,7 @@
 import hashlib, io, re, urllib.request, zipfile
 import numpy as np, pandas as pd
 from .data import RAW, PROC, PFAS
-from . import counts
+from . import counts, limits
 BASE = 'https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/documents/edtlibrary/'
 SHA = {'SDWIS3': 'a7ef7913fa70d12bfd0559dccd6f144d64df63b8e0e601abaf9c381b6e6b748a', 'SDWIS4': '14a2f83751fa771fd4577a7d1a3964a52c7d392618a4ca66151f910225db2378', 'SDWIS5': '3fc0b16c8e06b46a314d5b4a429b23208c61629fbf9afcf81e61703ef9d12a1c'}
 NAME = {'PERFLUOROCTANE SULFONIC ACID (PFOS)': 'PFOS', 'PERFLUOROCTANOIC ACID (PFOA)': 'PFOA', 'PERFLUOROHEXANE SULFONIC ACID (PFHxS)': 'PFHxS', 'PERFLUOROBUTANE SULFONIC ACID (PFBS)': 'PFBS', 'PERFLUOROHEXANOIC ACID (PFHXA)': 'PFHxA', 'PERFLUOROPENTANOIC ACID (PFPEA)': 'PFPeA', 'PERFLUOROBUTANOIC ACID (PFBA)': 'PFBA', 'PERFLUOROHEPTANOIC ACID (PFHPA)': 'PFHpA', 'PERFLUORONONANOIC ACID (PFNA)': 'PFNA', 'PERFLUOROOCTANE SULFONIC ACID 6:2 FTS': '6:2 FTS', 'HFPO-DA': 'HFPO-DA', 'PERFLUOROPENTANESULFONIC ACID (PFPES)': 'PFPeS', 'PERFLUORODECANOIC ACID (PFDA)': 'PFDA'}
@@ -25,7 +25,7 @@ def build(raw=RAW, out=PROC):
         if not p.exists(): urllib.request.urlretrieve(BASE+n+'.zip', p)
         if hashlib.sha256(p.read_bytes()).hexdigest() != sha: print(f'WARNING {n}: checksum differs from the analysed release; the State updates this file')
         D.append(pd.read_csv(io.BytesIO(b''.join(_lines(zipfile.ZipFile(p)))), sep='\t', dtype=str, quoting=3, encoding='latin1', usecols=USE))
-    t = pd.concat(D, ignore_index=True).apply(lambda s: s.str.strip()); t = t[t['Analyte Name'].isin(NAME)]; t['a'] = t['Analyte Name'].map(NAME); t['v'], L = _value(t); counts.save('California, PFAS', L, out)
+    t = pd.concat(D, ignore_index=True).apply(lambda s: s.str.strip()); t = t[t['Analyte Name'].isin(NAME)]; t['a'] = t['Analyte Name'].map(NAME); t['v'], L = _value(t); counts.save('California, PFAS', L, out); limits.save('california', t['PS Code'], pd.to_datetime(t['Sample Date'], format='%m-%d-%Y'), t.a, L != counts.NUM, t['Reporting Level'], L, out)
     t = t[L.isin([counts.NUM, counts.ND])].copy(); t['date'] = pd.to_datetime(t['Sample Date'], format='%m-%d-%Y'); t['rl'] = pd.to_numeric(t['Reporting Level'], errors='coerce').replace(0, np.nan)
     k = ['PS Code','date']; dup = t[t.a.isin(['PFOS','PFOA'])]; dup = dup[dup.duplicated(k+['a'], keep=False)][k+['a','v','rl','Lab Name','Facility Type']]
     m = t.groupby(k).agg(PWSID=('Water System Number','first'), cls=('Federal Water System Classification','first'), pop=('Population Served','first'), name=('Sampling Point Name','first'), typ=('Facility Type','first'), lab=('Lab Name', lambda z: z.iloc[0] if z.nunique() == 1 else ''))

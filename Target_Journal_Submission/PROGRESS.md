@@ -12,6 +12,4 @@ These are AI-assisted internal reviews. They are not peer review and no reviewer
 | 2 | Novelty and prior work | Major revision | review_02.md | response_02.md | backups/before_response_02 | done |
 | 3 | Statistics, splits, leakage | Major revision | review_03.md | response_03.md | backups/before_response_03 | done |
 | 4 | Code and match with manuscript | Major revision | review_04.md | response_04.md | backups/before_response_04 | done |
-| 5 | Datasets and generalization | Major revision | review_05.md | in progress | backups/before_response_05 | revising |
-
-**Round 5 revision in progress.** Until `reviews/response_05.md` exists, the manuscript may be half revised.
+| 5 | Datasets and generalization | Major revision | review_05.md | response_05.md | backups/before_response_05 | done |

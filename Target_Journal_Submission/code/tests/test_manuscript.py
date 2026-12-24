@@ -20,16 +20,16 @@ def test_numbered_in_order_of_citation():
             for v in one(g): o += [] if v in o else [v]
         return o
     assert order(r'(?<!Supplementary )Fig\. (\d+)') == [1, 2, 3, 4] and order(r'(?<!Supplementary )Table (\d+)') == [1, 2]
-    assert order(r'Supplementary Fig\. (\d+)') == list(range(1, 8)) and order(r'Supplementary Tables? (\d+(?:(?:, | and |–)\d+)*)') == list(range(1, 25))
-    assert all((R/f'figures/Figure_{k}.png').exists() for k in (1, 2, 3, 4, *[f'S{i}' for i in range(1, 8)])) and all((R/f'tables/Table_{k}.csv').exists() for k in (1, 2, *[f'S{i}' for i in range(1, 25)]))
-    assert len(list((R/'figures').glob('*.png'))) == 11 and len(list((R/'tables').glob('*.csv'))) == 26
+    assert order(r'Supplementary Fig\. (\d+)') == list(range(1, 8)) and order(r'Supplementary Tables? (\d+(?:(?:, | and |–)\d+)*)') == list(range(1, 27))
+    assert all((R/f'figures/Figure_{k}.png').exists() for k in (1, 2, 3, 4, *[f'S{i}' for i in range(1, 8)])) and all((R/f'tables/Table_{k}.csv').exists() for k in (1, 2, *[f'S{i}' for i in range(1, 27)]))
+    assert len(list((R/'figures').glob('*.png'))) == 11 and len(list((R/'tables').glob('*.csv'))) == 28
 def test_headline_values():
     v = json.loads((M/'values.json').read_text()); e = json.loads((M.parent/'results/e1_summary.json').read_text())
     for a in ('PFOS', 'PFOA'): assert v[f'unc_{a}'] == f"{100*e[a]['unconfirmed']:.0f}" and v[f'mis_{a}'] == f"{100*e[a]['missed']:.0f}"
 
 
 def test_every_planned_test_is_listed():
-    t = pd.read_csv(R/'tables/Table_S24.csv'); assert len(t) == 28 and t['Adjusted P'].between(0, 1).all()
+    t = pd.read_csv(R/'tables/Table_S26.csv'); assert len(t) == 28 and t['Adjusted P'].between(0, 1).all()
     x = json.loads((R/'results/x_confirmatory.json').read_text()); q = t[(t.Data == 'California')&t.Comparison.str.startswith('Any-PFAS')].set_index('Compound')['Adjusted P']
     assert all(abs(q[a]-x[a]['wells']['C1']['p_holm']) < 6e-4 for a in ('PFOS','PFOA')) and '## Statistics and reproducibility' in (R/'manuscript/Final_Manuscript_text.md').read_text()
 
@@ -37,7 +37,7 @@ def test_every_planned_test_is_listed():
 def test_federal_trigger_is_reported():
     """The rule in force does better where laboratories report lower; the paper must say so in the abstract and discussion."""
     x = json.loads((R/'results/x_trigger.json').read_text()); a = T[T.index('# Abstract'):T.index('# Introduction')]; d = T[T.index('# Discussion'):T.index('# Methods')]
-    assert all(x['california'][t]['u5_minus_trigger']['ci'][0] > 0 and x[g][t]['G1']['p_holm'] > .05 for t in ('PFOS','PFOA') for g in ('california','france')); assert 'trigger levels missed fewer' in a and 'no confirmed benefit' in a and 'could not confirm that other PFAS add' in d
+    assert all(x['california'][t]['u5_minus_trigger']['ci'][0] > 0 and x[g][t]['G1']['p_holm'] > .05 for t in ('PFOS','PFOA') for g in ('california','france')); assert 'trigger levels missed fewer' in a and 'gains from other PFAS remain unresolved' in a and 'Whether other PFAS add to them is unresolved: the planned test did not confirm a benefit' in d and 'no confirmed benefit' not in T
 
 
 def test_treatment_does_not_explain():
@@ -81,7 +81,7 @@ def test_like_for_like_models_and_weighting():
 def test_batches():
     """Same-day results against results weeks apart: large changes, median well, the confounding of date and method, and the withdrawn arguments."""
     b = json.loads((R/'results/x_batches.json').read_text()); r = T[T.index('# Results'):T.index('# Discussion')]; assert (R/'supplementary/PROTOCOL_8_batches_and_matched_models.md').exists()
-    K = ('same day, one analysis date','same day, two analysis dates','1 to 45 days apart'); a, d = T[T.index('# Abstract'):T.index('# Introduction')], T[T.index('# Discussion'):T.index('# Methods')]; s2 = (R/'tables/Table_S11.csv').read_text()
+    K = ('same day, one analysis date','same day, two analysis dates','1 to 45 days apart'); a, d = T[T.index('# Abstract'):T.index('# Introduction')], T[T.index('# Discussion'):T.index('# Methods')]; s2 = (R/'tables/Table_S13.csv').read_text()
     for t in ('PFOS','PFOA'):
         q = b[t]['typical']['primary']; assert q['45 days minus two dates']['large_wells']['ci'][0] > 0 and f"{100*q[K[2]]['top5_share']:.0f}%" in r and f"{100*q[K[1]]['two_methods']/b[t]['primary']['n'][K[1]]['pairs']:.0f}%" in r and all(f"{100*q[k]['median_sd']['est']:.1f}%" in r and f"{100*q[k]['large_wells']['est']:.0f}%" in r for k in K)
     assert b['PFOS']['typical']['primary']['45 days minus two dates']['median_sd']['ci'][0] < 0 and 'date and method cannot be separated' in r and 'varied no more over weeks' in r and 'came from a minority' in r and 'minority of wells' in d and 'Two methods (%)' in s2
@@ -98,3 +98,20 @@ def test_corrections_after_review_4():
     f, o, m = (json.loads((R/f'results/{k}.json').read_text()) for k in ('x_france','correction_before','x_mechanism')); o = o['before protocol 9']; d = T[T.index('## Departures from the protocols'):T.index('## Use of a large language model')]
     assert f"from {o['french_limit']['first_over']} to {f['french_limit']['first_over']}" in d and 'SEUIL’' in d and 'counting traces as non-detects changed no conclusion' in T and (R/'supplementary/PROTOCOL_9_corrections_after_review_4.md').exists()
     assert all(abs(x['weighted']['followup_model']-x['weighted']['followup_any']) < .005 for x in (f['PFOS'], f['PFOA'])) and 'both more often than chance' not in T and all(m[t]['direction']['p'] < .01 for t in ('PFOS','PFOA'))
+def test_unmeasured_pfas_and_weights():
+    """Protocol 10: PFAS that were not measured are disclosed, the wording on other PFAS follows the rule fixed in the protocol, and concentrations replace the source of the water as explanation."""
+    x, g, c = (json.loads((R/f'results/{k}.json').read_text()) for k in ('x_coverage','x_trigger','x_confirmatory')); r, d, m = T[T.index('# Results'):T.index('# Discussion')], T[T.index('# Discussion'):T.index('# Methods')], T[T.index('# Methods'):]; assert (R/'supplementary/PROTOCOL_10_measured_compounds_and_weights.md').exists()
+    M = x['measured']; assert 'those not measured counted as not detected' in r and 'was not measured in the first sample counted as not detected' in m and all(f"{100*M[k]['four_missing']:.0f}%" in r for k in ('california','states')) and 'PFAS that was not measured counts as not detected' in T[T.index('**Table 2.'):]
+    for k in ('california','states','france'):
+        for t in ('PFOS','PFOA','either'): assert abs(x['planned'][k][t]['G1']['est']-g[k][t]['G1']['est']) < 1e-12 and x['planned'][k][t]['later'] == g[k][t]['later'] and x['complete'][k]['points'] < x['planned'][k]['points']
+    f = {k: [x[v][k][t]['G1']['ci'][1] < 0 for v in ('planned','weighted','complete','complete, weighted') for t in ('PFOS','PFOA','either')] for k in ('california','france')}; assert all(any(v) and not all(v) for v in f.values()) and 'leave the question unresolved in both places' in r and 'a substitute for a low reporting limit' not in r
+    a = x['mix']; assert a['PFOS']['california']['standardized_minus_national']['ci'][1] < 0 < a['PFOA']['california']['standardized_minus_national']['ci'][1] and 'groundwater changed less' not in d and 'first exceedances there were higher' in d and 'with higher first exceedances' in T[:T.index('# Introduction')]
+    assert 'Three separate monitoring programmes' in d and 'ndependent sources' not in T and 'EPA warns against comparisons between states' in r and 'only Michigan labels' in d
+    for t in ('PFOS','PFOA'): assert abs(x['model, complete points'][t]['all']['C3']['est']-c[t]['wells']['C3']['est']) < 1e-9
+def test_first_sample_limits():
+    """Limits by point and date: highest limit of the non-detects, 0 where one is not given, and non-detects left out."""
+    from src import limits; import tempfile; from pathlib import Path as Q; o = Q(tempfile.mkdtemp()); d = pd.to_datetime(['2020-01-01']*3+['2019-01-01']); r = limits.save('x', ['A']*4, d, ['PFOS','PFOS','PFOA','PFOS'], [True, True, False, True], [2, None, 1, 9], ['non-detect','non-detect','number',limits.FAR], o).set_index(['date','a'])
+    k = pd.Timestamp('2020-01-01'); assert r.loc[(k, 'PFOS'), 'nd_limit'] == 0 and pd.isna(r.loc[(k, 'PFOA'), 'nd_limit']) and r.loc[(k, 'PFOA'), 'limit'] == 1 and r.loc[(pd.Timestamp('2019-01-01'), 'PFOS'), 'left_out'] == 1
+def test_weights_reach_the_whole_population():
+    """Inverse chances of a later sample, uncapped, restore the size of the population when the model holds the grouping variable."""
+    import numpy as np; from experiments.coverage import chance; r = np.random.default_rng(0); z = r.random(4000) < .3; k = r.random(4000) < np.where(z, .8, .3); w = chance(z[:, None].astype(float), k, np.ones(4000), cap=False); assert abs(w.sum()/4000-1) < .01 and abs(w[z].sum()/z.sum()-1) < .01 and (w[~k] == 0).all()

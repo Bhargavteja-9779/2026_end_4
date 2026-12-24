@@ -8,7 +8,7 @@ Fill in this record while you check the paper. It gives you what you need to wri
 |---|---|---|---|---|---|
 | 1 | 22% and 25% of first exceedances not confirmed | `python code/independent_check_us.py` | 22.3% and 24.9% | | |
 | 2 | First sample misses 20% and 22% of later exceedances | same | 19.8% and 21.7% | | |
-| 3 | Any-PFAS rule misses 10% and 9% | same | 9.8% and 8.9% when each compound is judged by its own first sample (Supplementary Table 16); 9.9% and 8.7% for both compounds together (Table 2) | | |
+| 3 | Any-PFAS rule misses 10% and 9% | same | 9.8% and 8.9% when each compound is judged by its own first sample (Supplementary Table 18); 9.9% and 8.7% for both compounds together (Table 2) | | |
 | 3a | Acting on PFOA or PFOS above the limit misses 16% of each; detections of PFOA or PFOS plus random points miss 14% and 13% (Table 2) | same | 16.3% and 15.7%; 13.6% and 13.0% | | |
 | 3b | Of unconfirmed first exceedances with two or more later samples, 36% and 27% had no later reportable result | same | 35.9% and 27.2% | | |
 | 4 | California: rule 6.0% and 4.6%, random 8.5% and 10.6% | `python code/independent_check_states.py` | same values | | |
@@ -19,6 +19,7 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | 5d | California: 16% of pairs 1 to 45 days apart differ by more than 30%, against 1% (PFOS) and 3% (PFOA) of same-day pairs with two analysis dates; median well 8.4% and 8.6% against 7.7% and 6.4%; 5% of wells hold 71% and 69% of the variance; 92% and 86% of the pairs with two dates used two methods; same-day PFOS and PFOA differences correlate at 0.31 (one date) and 0.58 (two dates) | `python code/independent_check_batches.py` | 15.7% and 16.2%, 1.4% and 2.5%; the other values as in the paper; 0.313 and 0.578 | | |
 | 5e | National models limited to the predictors shared with California or France still miss fewer exceedances than the rule | `python code/independent_check_models.py` (other folds, so close but not identical) | Missed by the rule 9.8% (PFOS) and 8.9% (PFOA); by the California version 7.8% and 6.3%, by the French version 8.2% and 6.7% (paper: 7.9% and 6.3%, 8.0% and 6.7%) | | |
 | 5f | France: 90 first results above 100 ng/L for the sum of 20 PFAS, 60% not confirmed | `python code/independent_check_france.py` | 90, 60.0% | | |
+| 5g | Four or more of the 13 PFAS were not measured in 36% of California first samples. In the 3,968 California wells with all 13 measured, the trigger misses 5.4% (PFOS) and 4.5% (PFOA), and other PFAS on top of it change misses of either compound by −0.96 points; France, all points: −2.1 points, 22 found in 1,087 extra points. At the national mix of concentrations, 18% and 23% of California's first exceedances are not confirmed | `python code/independent_check_coverage.py` | 36.1%; 5.4%, 4.5%; −0.96; −2.10, 22 in 1,087; 17.7%, 23.3%. Weighted values use a simpler method there: trigger misses 4.8% and 4.0% in California (paper 4.6%, 3.8%) and 18.9% and 15.0% in France (paper 19.3%, 14.3%) | | |
 | 6 | Changes in PFAS follow changes in nitrate (0.29 and 0.27) | `python code/independent_check_states.py` | 0.290 and 0.270 | | |
 
 ### Log of what has been checked
@@ -39,7 +40,7 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | 9 | Is a shift in the water drawn by the well the best explanation, and is the wording cautious enough? | Discussion, second paragraph | | |
 | 10 | Would a utility act on the table of first result and other PFAS as intended? | Supplementary Table 8 | | |
 | 11 | Is the reading of EPA's 12 ng/L proposal correct? | Discussion, trigger paragraph; reference 37 | | |
-| 12 | Are the five states and France described fairly? | Results, "The rule holds in independent data"; Discussion, limits | | |
+| 12 | Are the five states and France described fairly? | Results, "The rule holds in other monitoring programmes"; Discussion, limits | | |
 
 ## C. Sources (open and read the passage)
 

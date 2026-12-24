@@ -235,3 +235,4 @@ from experiments.treatment import x10; STAGES.update(x10=x10)      # protocol 6
 from experiments.baseline import x11; STAGES.update(x11=x11)      # protocol 7, exploratory
 from experiments.batches import x12; STAGES.update(x12=x12)      # protocol 8 A, exploratory
 from experiments.matched import e14; STAGES.update(e14=e14)      # protocol 8 B, exploratory; needs e2
+from experiments.coverage import x13; STAGES.update(x13=x13)      # protocol 10, exploratory
