@@ -9,3 +9,6 @@ These are AI-assisted internal reviews. They are not peer review and no reviewer
 | Round | Reviewer | Recommendation | Review | Response | Backup before revision | Status |
 |---|---|---|---|---|---|---|
 | 1 | Methodology | Major revision | review_01.md | response_01.md | backups/before_response_01 | done |
+| 2 | Novelty and prior work | Major revision | review_02.md | in progress | backups/before_response_02 | revising |
+
+**Round 2 revision in progress.** Until `reviews/response_02.md` exists, the manuscript may be half revised.
