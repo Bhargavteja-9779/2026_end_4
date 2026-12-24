@@ -122,6 +122,9 @@ def test_cost_and_workload():
     assert 'about a quarter of that of random' not in T and 'the rule changes their order, not the cost' in d and 'which we did not price and which may cost more' in d and 'Method 537.1' in m
     p = json.loads((R/'results/x_practice.json').read_text())['PFOS']['france']['local']; w = next(x['workload'] for x in p['results'] if x['systems'] == 20 and x['target'] == .1); f = pd.read_csv(R/'results/x_france_risk.csv'); f = f[(f.target == 'PFOS')&(f.alpha == .1)].followup.mean(); n = json.loads((R/'results/x_france.json').read_text())['PFOS']['censored']['systems']
     assert f'raised follow-up from {100*f:.0f}% to {100*w:.0f}% of points' in r and 'unit in twelve' in r and round(n/p['systems_with_exceedance']) == 12 and 'about half of all points' in d and 'retrained with our code' in d
+def test_run_time():
+    L = [json.loads(f.read_text()) for f in (R/'results/experiment_logs').glob('*.json')]; g = next(x['seconds'] for x in json.loads((R/'results/e10_runtime.json').read_text())['runtime'] if x['model'] == 'gbm')
+    assert len(L) == 27 and {(x['mode'], x['cores'], x['jobs']) for x in L} == {('full', 4, 3)} and 25 < sum(x['seconds'] for x in L)/60 < 40 and .5 < g < 1.5 and 'about half an hour with three processes on four CPU cores' in T and 'about a second' in T
 def test_rule_is_defined_with_its_limits():
     """The 13 PFAS and their limits in the text are those in the code and, where the raw file is present, those in UCMR 5, which used Method 533 for all of them."""
     import zipfile, pytest; from src.california import MRL; from src.data import PFAS, RAW; s = T[T.index('The any-PFAS rule counts a result at or above'):]; s = s[s.index(': ')+2:s.index('. ')]

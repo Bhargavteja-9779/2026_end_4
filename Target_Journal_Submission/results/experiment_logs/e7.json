@@ -1,1 +1,1 @@
-{"stage": "e7", "mode": "full", "seconds": 439.0, "python": "3.13.18", "machine": "x86_64", "seeds": [0, 1, 2, 3, 4], "boot": 2000, "note": "run in two parts (one compound each) with three processes"}
+{"stage": "e7", "mode": "full", "seconds": 309.9, "python": "3.13.18", "machine": "x86_64", "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz", "cores": 4, "memory_gb": 16, "jobs": 3, "seeds": [0, 1, 2, 3, 4], "boot": 2000}

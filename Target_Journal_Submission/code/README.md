@@ -32,7 +32,7 @@ UCMR data are US Government works.
     python run_all.py --mode full --stages e8,e11    # selected stages (e9, e11 and e14 need e2 first)
     python ../manuscript/build.py            # needs pandoc and LibreOffice
 
-The full run takes about one hour on 4 CPU cores (sum of `results/experiment_logs`; e3, e5 and e7 take most of it). `JOBS=3` limits the number of parallel processes. Settings, seeds and thresholds are in `config/default.json`.
+The full run took 33 minutes with `JOBS=3` on 4 cores of an Intel Xeon at 2.10 GHz with 16 GB of memory (`results/experiment_logs`, which also record the hardware; e3, e5 and e7 take most of it). Other machines, or a busy one, may need an hour. `JOBS=3` limits the number of parallel processes. Settings, seeds and thresholds are in `config/default.json`.
 
 ## Layout
 

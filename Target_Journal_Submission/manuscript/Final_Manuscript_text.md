@@ -271,7 +271,7 @@ UCMR 5 and UCMR 3 occurrence data are available from the US EPA at https://www.e
 
 # Code availability
 
-Code, tests and the ten protocols are in the same repository [URL and DOI to be added]. The command `python run_all.py --mode full` regenerates every result, figure and table in about one hour on four CPU cores, without a GPU; one boosting model trains in about a second. No trained models are deposited.
+Code, tests and the ten protocols are in the same repository [URL and DOI to be added]. The command `python run_all.py --mode full` regenerates every result, figure and table in about half an hour with three processes on four CPU cores, without a GPU; one boosting model trains in about a second. No trained models are deposited.
 
 # Acknowledgements
 

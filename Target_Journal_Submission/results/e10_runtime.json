@@ -2,37 +2,37 @@
  "runtime": [
   {
    "model": "logit_index",
-   "seconds": 0.2500379180000891,
+   "seconds": 0.16980656099985936,
    "n_train": 20808,
    "n_test": 5290
   },
   {
    "model": "logit_full",
-   "seconds": 0.3009327339996162,
+   "seconds": 0.21239400200101954,
    "n_train": 20808,
    "n_test": 5290
   },
   {
    "model": "rf",
-   "seconds": 7.159144258000197,
+   "seconds": 4.798858522000955,
    "n_train": 20808,
    "n_test": 5290
   },
   {
    "model": "gbm",
-   "seconds": 1.1462377180000658,
+   "seconds": 0.8344911730000604,
    "n_train": 20808,
    "n_test": 5290
   },
   {
    "model": "cre",
-   "seconds": 1.3594641630002116,
+   "seconds": 0.9724133010004152,
    "n_train": 20808,
    "n_test": 5290
   },
   {
    "model": "cre_gb",
-   "seconds": 2.237423311999919,
+   "seconds": 1.6902749279997806,
    "n_train": 20808,
    "n_test": 5290
   }

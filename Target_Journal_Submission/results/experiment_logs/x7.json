@@ -1,1 +1,1 @@
-{"stage": "x7", "mode": "full", "seconds": 97.9, "python": "3.13.18", "machine": "x86_64", "seeds": [0, 1, 2, 3, 4], "boot": 2000}
+{"stage": "x7", "mode": "full", "seconds": 106.9, "python": "3.13.18", "machine": "x86_64", "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz", "cores": 4, "memory_gb": 16, "jobs": 3, "seeds": [0, 1, 2, 3, 4], "boot": 2000}
