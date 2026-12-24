@@ -21,6 +21,7 @@ Fill in this record while you check the paper. It gives you what you need to wri
 |---|---|---|---|
 | 24 December 2026 | Author, name to be added | Items 1 to 3: read the output of the check, which the AI system ran, and judged the classification of three example systems fair (Ukiah CA2310003, Port Wentworth GA0510002, Thomasville AL0000262) from figures shown by the AI system | Values not reported as looked up at EPA; check not reported as run by the author |
 | 24 December 2026 | Author, name to be added | Items 4, 5 and 5a: read the output of the checks, which the AI system ran, and two example wells shown by the AI system (CA1910003_011_011, CA3400229_001_001). Agreed that it is fair to say the any-PFAS rule is useful only where results stop at about 4 ng/L | Values not reported as looked up in the California files; checks not reported as run by the author |
+| 24 December 2026 | Author, name to be added | Items 6 and 9: read the output of the check, which the AI system ran, and three example wells shown by the AI system (CA3010022_019_019, CA1910212_005_005, CA1910013_022_022). Chose the more cautious wording for the cause | Values not reported as looked up in the California files; reference 43 not reported as read |
 
 ## B. Judgements (these need your expertise)
 
@@ -48,4 +49,5 @@ Fill in this record while you check the paper. It gives you what you need to wri
 
 | Date | Name | What was changed and why |
 |---|---|---|
+| 24 December 2026 | Author, name to be added | Discussion, second paragraph: "The likely cause" changed to "A plausible cause", because there are no pumping or water-level records and a wrong tap would look the same. Suggested by the AI system, decided by the author |
 | | | |
