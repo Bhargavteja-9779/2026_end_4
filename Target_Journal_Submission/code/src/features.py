@@ -4,7 +4,7 @@ from .data import KEY, PFAS
 BLOCKS = {'target':['y1','y1_det'],
  'co':['co_n','co_max','co_sum']+[f'c_{p}' for p in PFAS],
  'sib':['sib_n','sib_max','sib_mean','sib_frac'],
- 'context':['gw','mx','gu','large','sin','cos','n_later','lithium'],
+ 'context':['gw','mx','gu','large','sin','cos','lithium'],
  'survey':['q_occ','q_src','q_trt','q_gac'],
  'hist':['u3_max','u3_det','u3_in'],
  'geo':['state_rate','zip_rate']}
@@ -33,7 +33,7 @@ def make(t, h, target, cfg):
     x[['sib_n','sib_max','sib_mean','sib_frac']] = pd.DataFrame.from_dict(r, orient='index').reindex(x.index).values
     x['gw'], x['mx'], x['gu'] = [(f.water == w).astype(int) for w in ('GW','MX','GU')]; x['large'] = (f.Size == 'L').astype(int)
     doy = 2*np.pi*f.date.dt.dayofyear/365.25; x['sin'], x['cos'] = np.sin(doy), np.cos(doy)
-    x['n_later'] = f.n_later; x['lithium'] = f['lithium']
+    x['lithium'] = f['lithium']; x['n_sched'] = np.where(f.water == 'GW', 1, 3)      # later samples scheduled by the programme (40 CFR 141.40), used only by the CRE model; the number actually taken is not known at the index sample
     code = lambda s: s.map(lambda v: 1. if v == 'Yes' else 0. if v == 'No' else np.nan)
     x['q_occ'], x['q_src'] = code(f.PFASOccurrence), code(f.PotentialPFASSources)
     x['q_trt'] = f.PFASTreatment.map(lambda v: np.nan if pd.isna(v) else float(v != 'NMT'))
@@ -45,11 +45,13 @@ def make(t, h, target, cfg):
     meta.attrs['n_no_repeat'] = n_no_repeat
     return x, y, meta
 
-def add_geo(x, meta, tr):
-    """Shrunken index-detection rates from TRAINING rows only; training rows exclude their own system."""
-    x = x.copy(); det = (x.y1_det if 'y1_det' in x else 0); d = pd.DataFrame({'s': meta.State, 'z': meta.zip3, 'p': meta.PWSID, 'v': det})
-    T = d.iloc[tr]; g0 = T.v.mean(); is_tr = np.zeros(len(d), bool); is_tr[tr] = True
-    own = T.groupby('p').v.agg(['sum','size']); os_, on = d.p.map(own['sum']).fillna(0), d.p.map(own['size']).fillna(0)
-    def rate(k, prior, w):
-        a = T.groupby(k).v.agg(['sum','size']); return (d[k].map(a['sum']).fillna(0)-os_*(d[k].isin(a.index))+w*prior)/(d[k].map(a['size']).fillna(0)-on*(d[k].isin(a.index))+w)
-    x['state_rate'] = rate('s', g0, 20); x['zip_rate'] = rate('z', x['state_rate'], 10); return x
+def _upto(k, d, v, kq, dq):
+    """Sum and number of v over rows of the same key dated on or before each query date."""
+    u, c = np.unique(np.r_[k, kq], return_inverse=True); n = len(k); D = np.r_[d, dq].astype(float); o = np.lexsort((np.r_[np.zeros(n), np.ones(len(kq))], D, c)); w, one = np.r_[v, np.zeros(len(kq))].astype(float)[o], (o < n).astype(float)
+    S, N = np.cumsum(w), np.cumsum(one); b = np.r_[True, np.diff(c[o]) != 0]; g = np.cumsum(b)-1; S, N = S-(S-w)[b][g], N-(N-one)[b][g]; r = np.argsort(o)[n:]; return S[r], N[r]
+def add_geo(x, meta, tr, dated=True):
+    """Shrunken detection rates of index samples of TRAINING rows from other systems. dated: only index samples taken on or before that of the entry point."""
+    x = x.copy(); v = x.y1_det.values.astype(float); s, z, p = (meta[c].astype(str).values for c in ('State','zip3','PWSID')); d = meta.date.values.astype('datetime64[D]').astype(int); q = d if dated else np.full(len(d), d.max()); al = np.full(len(d), '')
+    def cnt(k): a, b = _upto(k[tr], d[tr], v[tr], k, q); e, f = _upto(np.char.add(np.char.add(p, '|'), k)[tr], d[tr], v[tr], np.char.add(np.char.add(p, '|'), k), q); return a-e, b-f
+    a, b = _upto(al[tr], d[tr], v[tr], al, q); g0 = a/np.maximum(b, 1)
+    S, N = cnt(s); x['state_rate'] = (S+20*g0)/(N+20); S, N = cnt(z); x['zip_rate'] = (S+10*x.state_rate.values)/(N+10); return x

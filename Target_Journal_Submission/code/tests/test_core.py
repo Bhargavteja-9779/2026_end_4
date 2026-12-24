@@ -33,3 +33,14 @@ def test_geo_rates_ignore_test_fold():
 
 def test_results_of_another_date_do_not_enter_the_sample():
     k = dict(PWSID='A', FacilityID='1', SamplePointID='1', SampleEventCode='SE1', Size='S', FacilityWaterType='GW', Region='1', State='MA'); d = pd.DataFrame([dict(k, Contaminant='PFOS', v=0., date=pd.Timestamp('2024-01-01')), dict(k, Contaminant='PFBS', v=9., date=pd.Timestamp('2024-06-01'))]); t = data.events(d).sort_values('date'); assert len(t) == 2 and np.isnan(t.PFBS.iloc[0]) and t.PFOS.iloc[0] == 0
+def test_deleting_later_samples_changes_no_model_input():
+    """The number of later samples and rates from later dates must not reach a prediction: delete all but the last later sample of every entry point, and every sample of other dates for the rates."""
+    from src.models import cre_scores, fit_predict
+    t, h = data.load(); t = t[t.State.isin(['NJ','PA','CA'])]; x, y, m = features.make(t, h, 'PFOS', CFG); q = t[t.PFOS.notna()].copy(); k = q[data.KEY].agg('|'.join, axis=1); d0, d1 = q.groupby(k).date.transform('min'), q.groupby(k).date.transform('max'); u = q[(q.date == d0)|(q.date == d1)]; assert len(q)-len(u) > 500
+    x2, _, m2 = features.make(u, h, 'PFOS', CFG); assert (m2.n_later.max() == 1) and m.n_later.max() == 3; pd.testing.assert_frame_equal(x, x2); assert not {'n_later','n_sched'}&{c for b in features.BLOCKS.values() for c in b}
+    tr = np.arange(len(x)); pd.testing.assert_frame_equal(features.add_geo(x, m, tr), features.add_geo(x2, m2, tr))
+    Y = np.column_stack([x.y1.values, y.late_mean.values]); P = cre_scores(x, Y, tr, tr[:50], 0, CFG)[0]; assert np.allclose(P, cre_scores(x2, Y, tr, tr[:50], 0, CFG)[0])
+    a, c = (fit_predict(['gbm'], z, w, Y, y.D.values, tr, tr[:50], 0, CFG)['gbm'] for z, w in ((x, m), (x2, m2))); assert np.allclose(a, c)
+def test_rates_use_only_earlier_first_samples():
+    t, h = data.load(); t = t[t.State.isin(['NJ','PA'])]; x, y, m = features.make(t, h, 'PFOS', CFG); tr = np.arange(len(x)); a = features.add_geo(x, m, tr); c = m.date.sort_values().iloc[len(m)//2]; early = np.flatnonzero((m.date <= c).values); b = features.add_geo(x, m, early); assert 100 < len(early) < len(x)-100
+    for r in ('state_rate','zip_rate'): assert np.allclose(a[r].values[early], b[r].values[early]) and not np.allclose(a[r], features.add_geo(x, m, tr, dated=False)[r])

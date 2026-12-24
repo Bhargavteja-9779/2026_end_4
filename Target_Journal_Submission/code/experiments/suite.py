@@ -215,7 +215,7 @@ def x3(S, cfg, out): X, W, d, s, (t, h) = _ext(); X.states(s, t, h, cfg, out)   
 def x4(S, cfg, out): X, W, d, s, (t, h) = _ext(); X.extra(W, s, t, h, cfg, out); X.population(t, h, cfg, out)
 STAGES.update(x1=x1, x2=x2, x3=x3, x4=x4)
 def x5(S, cfg, out): from src import france as F; from experiments.france import france; t, h = data.load(); france(F.load(), t, h, cfg, out)      # tests F1 to F3, France
-def x6(S, cfg, out): from src import california; from src.data import PROC; from experiments.france import mechanism; X, W, d, s, _ = _ext(); mechanism(W['wells'], pd.read_csv(PROC/'california_chemistry.csv.gz', parse_dates=['date']), d, cfg, out)      # test M1
+def x6(S, cfg, out): from src import california; from src.data import PROC; from experiments.france import mechanism; X, W, d, s, _ = _ext(); mechanism(W['wells'], pd.read_csv(PROC/'california_chemistry.csv.gz', parse_dates=['date']), cfg, out)      # test M1
 STAGES.update(x5=x5, x6=x6)
 def x7(S, cfg, out): from src import france as F; from src.data import PROC; from experiments.practice import practice; X, W, d, s, (t, h) = _ext(); practice(W['wells'], F.load(), pd.read_csv(PROC/'california_chemistry.csv.gz', parse_dates=['date']), t, h, cfg, out)      # protocol 4
 STAGES.update(x7=x7)
@@ -223,3 +223,5 @@ from experiments.describe import x8; STAGES.update(x8=x8)
 from experiments.trigger import x9; STAGES.update(x9=x9)      # protocol 5
 from experiments.treatment import x10; STAGES.update(x10=x10)      # protocol 6
 from experiments.baseline import x11; STAGES.update(x11=x11)      # protocol 7, exploratory
+from experiments.batches import x12; STAGES.update(x12=x12)      # protocol 8 A, exploratory
+from experiments.matched import e14; STAGES.update(e14=e14)      # protocol 8 B, exploratory; needs e2

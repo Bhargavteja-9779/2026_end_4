@@ -41,6 +41,17 @@ def build_chemistry(raw=RAW, out=PROC):
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(3) as e: t = pd.concat(e.map(_chem, [raw/f'{n}.zip' for n in SHA]))
     w = load(out)[0]; w = w[(w.typ == 'WL')&(w.process == 0)]; g = w.groupby('ps')[['PFOS','PFOA']].max(); t = t[t.ps.isin(g.index[(g > 0).any(axis=1)])]; t['a'] = t.a.map(CHEM); t['date'] = pd.to_datetime(t.date, format='%m-%d-%Y'); t['v'] = pd.to_numeric(t.v, errors='coerce'); t = t[t.v > 0]; c = t.groupby(['ps','date','a']).v.mean().unstack().round(4).reset_index(); c.to_csv(out/'california_chemistry.csv.gz', index=False); return c
+def build_records(raw=RAW, out=PROC):
+    """Single PFOS and PFOA results of the untreated wells, not averaged by day, with sampling time, analysis date, laboratory and method (protocol 8)."""
+    D = []
+    for n in SHA:
+        z = zipfile.ZipFile(raw/f'{n}.zip'); f = z.open(z.namelist()[0]); h = next(f); D.append(pd.read_csv(io.BytesIO(h+b''.join(l for l in f if b'(PFOS)' in l or b'(PFOA)' in l)), sep='\t', dtype=str, quoting=3, encoding='latin1', usecols=USE+['Sample Time','Analysis Date','Method']))
+    t = pd.concat(D, ignore_index=True).apply(lambda s: s.str.strip()); t = t[t['Units of Measure'].str.upper() == 'NG/L']; nd = t['Less Than Reporting Level'] == 'Y'; t['a'] = t['Analyte Name'].map(NAME); t['v'] = pd.to_numeric(t.Result, errors='coerce').where(~nd, 0.); t = t[t.v.notna()&(t.v >= 0)&~(nd&(pd.to_numeric(t['Reporting Level'], errors='coerce') > 4))]
+    w = load(out)[0]; t = t[t['PS Code'].isin(w.ps[(w.typ == 'WL')&(w.process == 0)])]; L = {v: i for i, v in enumerate(sorted(t['Lab Name'].unique()), 1)}
+    r = pd.DataFrame({'ps': t['PS Code'], 'PWSID': t['Water System Number'], 'date': pd.to_datetime(t['Sample Date'], format='%m-%d-%Y'), 'time': t['Sample Time'], 'analysed': pd.to_datetime(t['Analysis Date'], format='%m-%d-%Y'), 'lab': t['Lab Name'].map(L), 'method': t.Method, 'a': t.a, 'v': t.v}).sort_values(['ps','date','time','analysed','lab','method','a','v']); r.to_csv(out/'california_records.csv.gz', index=False); return r
+def load_records(out=PROC):
+    if not (out/'california_records.csv.gz').exists(): build_records()
+    return pd.read_csv(out/'california_records.csv.gz', parse_dates=['date','analysed'], dtype={'PWSID': str, 'ps': str})
 def load(out=PROC):
     if not (out/'california_points.csv.gz').exists(): build()
     return pd.read_csv(out/'california_points.csv.gz', parse_dates=['date'], dtype={'PWSID': str, 'ps': str}), pd.read_csv(out/'california_duplicates.csv.gz', parse_dates=['date'])

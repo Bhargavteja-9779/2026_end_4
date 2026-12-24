@@ -1,11 +1,13 @@
-Compound,Compared with,Pairs,Wells,Systems,Size of change,P,"Size, within wells",Signed change
-PFOS,Nitrate,"3,665",378,118,"0.29 [0.22, 0.34]",0.004,"0.22 [0.16, 0.26]","0.03 [-0.06, 0.11]"
-PFOS,Conductivity,938,139,44,"0.22 [0.13, 0.30]",0.004,"0.16 [0.05, 0.26]","0.07 [-0.06, 0.23]"
-PFOS,Chloride,"1,074",165,48,"0.25 [0.15, 0.33]",–,"0.13 [0.04, 0.21]","0.07 [-0.06, 0.26]"
-PFOS,Sulfate,885,130,45,"0.22 [0.13, 0.29]",–,"0.15 [0.10, 0.20]","0.07 [-0.06, 0.21]"
-PFOS,Dissolved solids,"1,394",170,50,"0.15 [0.10, 0.21]",–,"0.14 [0.08, 0.20]","0.07 [-0.02, 0.18]"
-PFOA,Nitrate,"3,341",353,110,"0.27 [0.19, 0.34]",0.004,"0.19 [0.13, 0.25]","0.08 [-0.03, 0.17]"
-PFOA,Conductivity,772,117,38,"0.19 [0.10, 0.26]",0.004,"0.15 [0.05, 0.23]","-0.07 [-0.15, 0.08]"
-PFOA,Chloride,976,131,40,"0.20 [0.08, 0.28]",–,"0.16 [0.04, 0.25]","0.04 [-0.05, 0.20]"
-PFOA,Sulfate,797,109,38,"0.13 [0.07, 0.19]",–,"0.09 [0.03, 0.16]","0.10 [0.02, 0.21]"
-PFOA,Dissolved solids,"1,342",161,45,"0.09 [0.03, 0.14]",–,"0.09 [0.01, 0.16]","0.04 [-0.06, 0.17]"
+Compound,Pairs used,"Same day, one analysis date","Same day, two analysis dates",1 to 45 days apart,Variance not explained by analysis date (%)
+PFOS,One laboratory,"13 (8 to 18); 613, 70","8 (7 to 9); 529, 50","23 (19 to 28); 6,297, 173",88 (82 to 93)
+PFOS,Identical same-day results included,"12 (7 to 16); 711, 76","7 (6 to 8); 600, 55","23 (19 to 28); 6,297, 173",90 (85 to 94)
+PFOS,Same method,"11 (5 to 17); 445, 57","6 (4 to 8); 41, 27","23 (18 to 28); 4,359, 154",93 (86 to 97)
+PFOS,Analysis dates at least 7 days apart,"13 (8 to 17); 613, 70","7 (6 to 8); 50, 19","23 (19 to 28); 6,297, 173",91 (85 to 94)
+PFOS,Any laboratory,"13 (8 to 18); 613, 70","9 (8 to 10); 569, 58","23 (19 to 27); 7,032, 184",84 (76 to 90)
+PFOS,Wells with both kinds of pairs,"7 (6 to 8); 195, 24","8 (7 to 8); 377, 34","16 (9 to 22); 1,520, 34",75 (23 to 87)
+PFOA,One laboratory,"9 (5 to 13); 463, 57","8 (6 to 9); 311, 47","22 (18 to 27); 6,373, 159",88 (80 to 93)
+PFOA,Identical same-day results included,"8 (4 to 12); 551, 64","7 (6 to 9); 344, 51","22 (18 to 27); 6,373, 159",89 (82 to 94)
+PFOA,Same method,"9 (4 to 15); 375, 45","7 (4 to 11); 45, 25","22 (17 to 28); 4,571, 138",90 (75 to 97)
+PFOA,Analysis dates at least 7 days apart,"9 (5 to 14); 463, 57","8 (4 to 13); 25, 16","22 (18 to 27); 6,373, 159",87 (63 to 97)
+PFOA,Any laboratory,"9 (5 to 14); 463, 57","9 (7 to 11); 344, 54","22 (18 to 27); 7,056, 171",83 (70 to 90)
+PFOA,Wells with both kinds of pairs,"6 (5 to 7); 167, 22","8 (6 to 10); 238, 34","16 (11 to 21); 1,507, 34",75 (47 to 83)

@@ -1,25 +1,25 @@
 {
  "PFOS": {
-  "followup": 0.147405931489003,
+  "followup": 0.14081538815234884,
   "n_miss": 162,
   "n_caught": 1463,
   "share_missed": {
    "index non-detect": 1.0,
    "no PFAS detected in index sample": 0.7901234567901234,
-   "no detecting sibling": 0.7469135802469136,
+   "no detecting sibling": 0.7530864197530864,
    "later mean 4-6 ng/L": 0.6172839506172839,
    "single later sample": 0.7777777777777778,
    "groundwater": 0.7777777777777778,
-   "small system": 0.32098765432098764
+   "small system": 0.30246913580246915
   },
   "share_caught": {
    "index non-detect": 0.09022556390977443,
    "no PFAS detected in index sample": 0.021872863978127138,
-   "no detecting sibling": 0.40669856459330145,
+   "no detecting sibling": 0.40601503759398494,
    "later mean 4-6 ng/L": 0.32057416267942584,
    "single later sample": 0.7990430622009569,
    "groundwater": 0.7915242652084757,
-   "small system": 0.3246753246753247
+   "small system": 0.3267259056732741
   },
   "unconfirmed_later_zero": 0.72,
   "unconfirmed_n": 375,
@@ -84,26 +84,26 @@
   }
  },
  "PFOA": {
-  "followup": 0.1143897298333014,
+  "followup": 0.11565433991186051,
   "n_miss": 153,
   "n_caught": 1379,
   "share_missed": {
    "index non-detect": 1.0,
    "no PFAS detected in index sample": 0.6928104575163399,
-   "no detecting sibling": 0.6797385620915033,
-   "later mean 4-6 ng/L": 0.6274509803921569,
+   "no detecting sibling": 0.7058823529411765,
+   "later mean 4-6 ng/L": 0.6470588235294118,
    "single later sample": 0.7647058823529411,
-   "groundwater": 0.7647058823529411,
-   "small system": 0.29411764705882354
+   "groundwater": 0.7516339869281046,
+   "small system": 0.30718954248366015
   },
   "share_caught": {
    "index non-detect": 0.10949963741841914,
    "no PFAS detected in index sample": 0.021754894851341553,
-   "no detecting sibling": 0.38578680203045684,
-   "later mean 4-6 ng/L": 0.39521392313270487,
+   "no detecting sibling": 0.3828861493836113,
+   "later mean 4-6 ng/L": 0.3930384336475707,
    "single later sample": 0.779550398839739,
-   "groundwater": 0.7722987672226251,
-   "small system": 0.31907179115300943
+   "groundwater": 0.7737490935460478,
+   "small system": 0.31762146482958664
   },
   "unconfirmed_later_zero": 0.7052896725440806,
   "unconfirmed_n": 397,

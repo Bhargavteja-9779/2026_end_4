@@ -15,12 +15,12 @@ def lin(x):
     return z.fillna(z.median(numeric_only=True)).fillna(0)
 def cre_scores(x, Yall, tr, te, seed, cfg, both=False):
     X = design(x); m = CRE().fit(X[tr], Yall[tr], seed); i = np.r_[tr, te]
-    D, T = m.predict(X[i], x.y1.values[i], x.n_later.values[i], cfg['exceed_at'], cfg['trigger']); return D, T, m
+    D, T = m.predict(X[i], x.y1.values[i], x.n_sched.values[i], cfg['exceed_at'], cfg['trigger']); return D, T, m
 MODELS = ['index_over_mcl','target_detect','any_pfas','logit_index','logit_full','rf','gbm','cre','cre_gb']
 def fit_predict(names, x, meta, Yall, y, tr, te, seed, cfg, drop=(), outcome='D', xte=None):
     """xte: optional perturbed feature table used only for the test rows."""
-    x = add_geo(x, meta, tr)
-    if xte is not None: q = add_geo(xte, meta, tr); x = x.copy(); x.iloc[te] = q.iloc[te].astype(float).values
+    dt = cfg.get('dated_rates', True); x = add_geo(x, meta, tr, dt)
+    if xte is not None: q = add_geo(xte, meta, tr, dt); x = x.copy(); x.iloc[te] = q.iloc[te].astype(float).values
     feats = [c for b, cs in BLOCKS.items() if b not in drop for c in cs if x[c].iloc[tr].nunique(dropna=False) > 1]
     ytr, out, n = y[tr], {}, len(tr); L = None
     if {'cre','cre_gb'} & set(names):

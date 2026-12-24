@@ -1,0 +1,68 @@
+{
+ "note": "National values before the number of later samples was removed from the predictors and the location rates were limited by date, and the same-day correlation from row order. Copied from results/ of commit 1e352cc (e2_statistics.json, e11_matched_workload.json, x_mechanism.json); kept only to document the correction.",
+ "PFOS": {
+  "ap": {
+   "cre": 0.7974466872607826,
+   "index_over_mcl": 0.6349874179840072,
+   "target_detect": 0.6378120038196503,
+   "any_pfas": 0.28105868264908523,
+   "logit_index": 0.7560028908473966,
+   "logit_full": 0.8055262330238762,
+   "rf": 0.8178872256561512,
+   "gbm": 0.8188432819862382,
+   "cre_gb": 0.8156193906098798
+  },
+  "boosting_minus_rule": {
+   "diff": -0.025846153846153852,
+   "diff_ci": [
+    -0.03846553773024362,
+    -0.014416009605519548
+   ]
+  },
+  "cre_gb_minus_gbm": {
+   "diff": -0.0032238913763584787,
+   "diff_ci": [
+    -0.005482112887275278,
+    -0.001116631686411515
+   ],
+   "p_holm": 0.0079960019990005
+  }
+ },
+ "PFOA": {
+  "ap": {
+   "cre": 0.7601978862360399,
+   "index_over_mcl": 0.6007196203418848,
+   "target_detect": 0.6056894273835423,
+   "any_pfas": 0.27011657999736116,
+   "logit_index": 0.7026630022792514,
+   "logit_full": 0.7792763708733655,
+   "rf": 0.7958919310510271,
+   "gbm": 0.7942392730669496,
+   "cre_gb": 0.7960144678789498
+  },
+  "boosting_minus_rule": {
+   "diff": -0.030678851174934726,
+   "diff_ci": [
+    -0.04285761402186204,
+    -0.018469296291820946
+   ]
+  },
+  "cre_gb_minus_gbm": {
+   "diff": 0.0017751948120001693,
+   "diff_ci": [
+    -0.0016194965964792586,
+    0.006108341147812106
+   ],
+   "p_holm": 0.8495752123938031
+  }
+ },
+ "same_day_correlation_by_row_order": {
+  "pairs": 924,
+  "est": 0.04691520846742614,
+  "ci": [
+   -0.02671749818642445,
+   0.11941794119559382
+  ],
+  "p": 0.19790104947526238
+ }
+}

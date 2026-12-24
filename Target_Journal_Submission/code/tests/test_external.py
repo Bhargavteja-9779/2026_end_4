@@ -15,3 +15,10 @@ def test_random_comparison_is_exact():
     r = np.random.default_rng(0); n = 3000; D, tg = r.random(n) < .1, r.random(n) < .1; an = tg|(r.random(n) < .2); o = X.compare(D, tg, an, np.arange(n), 50); k = int((an&~tg).sum()); idx = np.flatnonzero(~tg); m = []
     for _ in range(400): f = tg.copy(); f[r.choice(idx, k, replace=False)] = True; m.append((D&~f).sum()/D.sum())
     assert abs(np.mean(m)-o['miss_random']) < .005
+def test_all_intervals_use_the_full_number_of_bootstrap_samples():
+    """The protocols promise 2,000 samples; no stage may use fewer."""
+    R = Path(__file__).resolve().parents[1]; assert CFG['boot'] == 2000 and not any('min(B' in f.read_text() for f in (R/'experiments').glob('*.py')); x = json.loads((R.parent/'results/x_confirmatory.json').read_text())
+    assert any(abs(o[k]['C2']['p']-2/2001) < 1e-9 for o in x.values() for k in ('wells','wells_ipw')) and not any(abs(o['wells']['C2']['p']-2/1001) < 1e-9 for o in x.values())
+def test_pairs_by_analysis_date():
+    from experiments import batches as T; d = pd.to_datetime; r = pd.DataFrame(dict(ps='A', PWSID='S', date=d(['2024-01-01']*3+['2024-02-01','2024-06-01']), time='09:00', analysed=d(['2024-01-05','2024-01-05','2024-01-09','2024-02-05','2024-06-05']), lab=1, method='EPA 533', PFOS=[4., 4.4, 5., 6., 7.], PFOA=[4., 4.4, 5., 6., 7.]))
+    p = T.pairs(r, ['PFOS','PFOA']); assert p.c.value_counts().to_dict() == {2: 3, 1: 2, 0: 1} and p.lag.max() == 31; o = T.together(p, 20); assert abs(o['est']-1) < 1e-9; q = p.copy(); q.loc[1, ['PFOS','PFOA']] *= -1; assert abs(T.together(q, 20)['est']-1) < 1e-9

@@ -35,7 +35,7 @@ def _pairs(w, chem, a, K):
 def _partial(x, y, Z, w):
     s = np.sqrt(w); G = np.column_stack([np.ones(len(x)), Z])*s[:, None]; r = [v*s-G@np.linalg.lstsq(G, v*s, rcond=None)[0] for v in (x, y)]; return float(r[0]@r[1]/np.sqrt((r[0]@r[0])*(r[1]@r[1])))
 def _boot(f, u, B): e = f(np.ones(len(u))); v = np.array([f(np.maximum(w, 0)) for w in stats.boot_weights(u, B)]); return dict(est=e, ci=stats.ci(v), p=stats.boot_p(v))
-def mechanism(w, chem, dup, cfg, out):
+def mechanism(w, chem, cfg, out):
     O = {}; B = cfg['boot']; K = ['nitrate','conductivity','chloride','sulfate','solids']
     for a in A:
         P = _pairs(w, chem, a, K); o = dict(pairs=len(P), M1={}, signed={})
@@ -56,7 +56,6 @@ def mechanism(w, chem, dup, cfg, out):
         se = q.q%4; sm = q.groupby(se).z0.transform('mean'); o['variance'] = dict(wells=int(q.ps.nunique()), trend_share=float(1-S1/S0), trend_share_by_chance=float(np.mean(1/(q.groupby('ps').size()-1))), season_share=float((sm**2).sum()/S0), falling=float(np.mean(np.array(T) < 0)), median_change_pct_per_year=float(100*(np.exp(np.median(T))-1))); O[a] = o
     f = [(a, k) for a in A for k in ('nitrate','conductivity')]
     for (a, k), p in zip(f, stats.holm([O[a]['M1'][k]['p'] for a, k in f])): O[a]['M1'][k]['p_holm'] = float(p)
-    # do the two compounds move together over time, and do same-day errors move together?
+    # do the two compounds move together over time? (same-day samples: experiments/batches.py)
     z = w[(w.PFOS > 0)&(w.PFOA > 0)].sort_values(['ps','date']); g = z.groupby('ps')[['PFOS','PFOA']].mean(); z = z[z.ps.isin(g.index[(g >= 4).any(axis=1)])]; n = z.groupby('ps').shift(-1); k = (n.date-z.date).dt.days.between(30, 730); r = [rankdata(np.log(n[a]/z[a])[k]) for a in A]; O['together'] = {'over_time': dict(pairs=int(k.sum()), **_boot(lambda s: _partial(r[0], r[1], np.zeros((int(k.sum()), 0)), s), z.PWSID.values[k], B))}
-    d = dup[dup.v > 0].copy(); d['i'] = d.groupby(['ps','date','a']).cumcount(); d['n'] = d.groupby(['ps','date','a']).v.transform('size'); d = d[(d.n == 2)&d.ps.isin(g.index)]; v = d.pivot_table(index=['ps','date'], columns=['a','i'], values='v'); v = v.dropna(); e = [np.log(v[(a, 1)]/v[(a, 0)]).values for a in A]; k = (e[0] != 0)&(e[1] != 0); r = [rankdata(x[k]) for x in e]; O['together']['same_day'] = dict(pairs=int(k.sum()), **_boot(lambda s: _partial(r[0], r[1], np.zeros((int(k.sum()), 0)), s), v.index.get_level_values(0).values[k], B))
     (out/'x_mechanism.json').write_text(json.dumps(O, indent=1))

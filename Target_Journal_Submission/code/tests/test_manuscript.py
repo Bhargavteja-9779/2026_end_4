@@ -19,16 +19,16 @@ def test_numbered_in_order_of_citation():
             for v in one(g): o += [] if v in o else [v]
         return o
     assert order(r'(?<!Supplementary )Fig\. (\d+)') == [1, 2, 3, 4] and order(r'(?<!Supplementary )Table (\d+)') == [1, 2]
-    assert order(r'Supplementary Fig\. (\d+)') == list(range(1, 8)) and order(r'Supplementary Tables? (\d+(?:(?:, | and |–)\d+)*)') == list(range(1, 24))
-    assert all((R/f'figures/Figure_{k}.png').exists() for k in (1, 2, 3, 4, *[f'S{i}' for i in range(1, 8)])) and all((R/f'tables/Table_{k}.csv').exists() for k in (1, 2, *[f'S{i}' for i in range(1, 24)]))
-    assert len(list((R/'figures').glob('*.png'))) == 11 and len(list((R/'tables').glob('*.csv'))) == 25
+    assert order(r'Supplementary Fig\. (\d+)') == list(range(1, 8)) and order(r'Supplementary Tables? (\d+(?:(?:, | and |–)\d+)*)') == list(range(1, 25))
+    assert all((R/f'figures/Figure_{k}.png').exists() for k in (1, 2, 3, 4, *[f'S{i}' for i in range(1, 8)])) and all((R/f'tables/Table_{k}.csv').exists() for k in (1, 2, *[f'S{i}' for i in range(1, 25)]))
+    assert len(list((R/'figures').glob('*.png'))) == 11 and len(list((R/'tables').glob('*.csv'))) == 26
 def test_headline_values():
     v = json.loads((M/'values.json').read_text()); e = json.loads((M.parent/'results/e1_summary.json').read_text())
     for a in ('PFOS', 'PFOA'): assert v[f'unc_{a}'] == f"{100*e[a]['unconfirmed']:.0f}" and v[f'mis_{a}'] == f"{100*e[a]['missed']:.0f}"
 
 
 def test_every_planned_test_is_listed():
-    t = pd.read_csv(R/'tables/Table_S23.csv'); assert len(t) == 28 and t['Adjusted P'].between(0, 1).all()
+    t = pd.read_csv(R/'tables/Table_S24.csv'); assert len(t) == 28 and t['Adjusted P'].between(0, 1).all()
     x = json.loads((R/'results/x_confirmatory.json').read_text()); q = t[(t.Data == 'California')&t.Comparison.str.startswith('Any-PFAS')].set_index('Compound')['Adjusted P']
     assert all(abs(q[a]-x[a]['wells']['C1']['p_holm']) < 6e-4 for a in ('PFOS','PFOA')) and '## Statistics and reproducibility' in (R/'manuscript/Final_Manuscript_text.md').read_text()
 
@@ -69,7 +69,19 @@ def test_place_in_the_federal_rule():
     i, d = T[T.index('# Introduction'):T.index('# Results')], T[T.index('# Discussion'):T.index('# Methods')]; assert 'starts with quarterly sampling' in i and 'below the trigger levels' in i and 'does not fill a gap in the federal rule' in d and 'whatever the other PFAS show' in d
 def test_negative_results_stay_in_the_main_text():
     r = T[T.index('# Results'):T.index('# Discussion')]
-    for s in ('brought no improvement', 'This gain did not transfer', 'did not pass its planned test', 'were not clear', 'not confirmed as a prompt', 'Averaging more recent samples did not help', 'No concentration gave a safe lower cut-off', 'clear only in Massachusetts', 'remained hard to foresee', 'but not for PFOA', 'miss rates exceeded the target', 'laboratory batches could contribute', 'it made no difference'): assert s in r, s
+    for s in ('brought no improvement', 'This gain did not transfer', 'did not pass its planned test', 'were not clear', 'not confirmed as a prompt', 'Averaging more recent samples did not help', 'No concentration gave a safe lower cut-off', 'clear only in Massachusetts', 'remained hard to foresee', 'but not for PFOA', 'miss rates exceeded the target', 'slower laboratory drift could contribute', 'so this says nothing about the cause', 'it made no difference'): assert s in r, s
+def test_like_for_like_models_and_weighting():
+    """The transfer claim rests on the restricted national models; weighted misses are given for both sources; no result is called 'next year'."""
+    m = json.loads((R/'results/e14_matched_models.json').read_text()); c, f = (json.loads((R/f'results/{k}.json').read_text()) for k in ('x_confirmatory','x_france')); r = T[T.index('# Results'):T.index('# Discussion')]
+    for t in ('PFOS','PFOA'):
+        for k in ('as in California','as in France'): assert m[t][k]['minus_rule']['ci'][1] < 0 and f"{-100*m[t][k]['minus_rule']['est']:.1f}" in r
+        for o in (c[t]['wells_ipw'], f[t]['weighted']): assert f"{100*o['miss_any']['est']:.1f}%" in r and f"{100*o['miss_random']:.1f}%" in r
+    assert 'the restricted model' in r and 'next year' not in T and 'probably understate the misses' in r and 'weaker random baseline' in T[:T.index('# Introduction')]
+def test_batches():
+    """Same-day results analysed on two dates: variation, share left for changes between dates, and the withdrawn argument on PFOS and PFOA."""
+    b = json.loads((R/'results/x_batches.json').read_text()); r = T[T.index('# Results'):T.index('# Discussion')]; assert (R/'supplementary/PROTOCOL_8_batches_and_matched_models.md').exists()
+    for t in ('PFOS','PFOA'): s = b[t]['primary']['share_not_batch']; assert s['ci'][0] > .5 and f"{100*s['est']:.0f}% ({'95% CI ' if t == 'PFOS' else ''}{100*s['ci'][0]:.0f} to {100*s['ci'][1]:.0f}%)" in r
+    assert b['together']['same day, two analysis dates']['ci'][0] > 0 and 'but not between same-day results' not in T
 def test_prior_work_and_novelty():
     """The closest precedent, the overlapping deposit and EPA's assumption are stated; the novelty claim does not rest on risk control."""
     i, d = T[T.index('# Introduction'):T.index('# Results')], T[T.index('# Discussion'):T.index('# Methods')]

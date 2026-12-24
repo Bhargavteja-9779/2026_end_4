@@ -43,7 +43,7 @@ def compare(D, tgt, any_, unit, B, score=None, base=None, wt=None):
     o.update(followup_target=float((I@tgt)[0]/I.sum()), followup_any=float((I@any_)[0]/I.sum()), miss_target=q(ms(I, tgt)[0], ms(W, tgt)), miss_any=q(ms(I, any_)[0], ms(W, any_)), miss_random=float(rnd(I)[0]), C1=q(ms(I, any_)[0]-rnd(I)[0], ms(W, any_)-rnd(W)))
     if score is not None:
         g = top(score, int(any_.sum())); o['miss_model'] = q(ms(I, g)[0], ms(W, g)); o['C3'] = q(ms(I, g)[0]-ms(I, any_)[0], ms(W, g)-ms(W, any_)); d = D.astype(float); P = Parallel(n_jobs=4)
-        a = np.array(P(delayed(lambda w: (stats.wap(d, score, w), stats.wap(d, base, w)))(w) for w in W[:min(B, 1000)])); a0, b0 = stats.wap(d, score, wt), stats.wap(d, base, wt); o['ap_model'], o['ap_index'], o['C2'] = q(a0, a[:, 0]), q(b0, a[:, 1]), q(a0-b0, a[:, 0]-a[:, 1])
+        a = np.array(P(delayed(lambda w: (stats.wap(d, score, w), stats.wap(d, base, w)))(w) for w in W)); a0, b0 = stats.wap(d, score, wt), stats.wap(d, base, wt); o['ap_model'], o['ap_index'], o['C2'] = q(a0, a[:, 0]), q(b0, a[:, 1]), q(a0-b0, a[:, 0]-a[:, 1])
         r = stats.metrics(d, score); o['auroc_model'], o['brier_model'], o['cal_slope'] = r['auroc'], r['brier'], r['cal_slope']; o['auroc_index'] = stats.metrics(d, base)['auroc']
     return o
 def x1(x, D, unit, B, at=AT):
@@ -85,6 +85,7 @@ def _cv(x, y, u, cfg, seeds):
         P.append(p)
     return np.mean(P, 0)
 def quarters(w, a): z = w[w[a].notna()].assign(q=lambda z: z.date.dt.year*4+z.date.dt.quarter); return z.groupby(['PWSID','ps','q'])[a].mean().reset_index()
+def _span(z): t = z[z.k < 8].pivot(index='ps', columns='k', values='q'); d = (t[7]-t[3]).values; return dict(median=float(np.median(d)), min=int(d.min()), max=int(d.max()), p95=float(np.percentile(d, 95)), share_four=float((d == 4).mean()))      # calendar quarters from the decision to the last of the next four sampled quarters
 def estimate(W, dup, cfg, out):
     O = {}; B = cfg['boot']; w = W['wells']
     for a in A:
@@ -92,7 +93,7 @@ def estimate(W, dup, cfg, out):
         o['X1'] = {'native': x1(tb[False][0], tb[False][1], u, B), 'national limits': x1(tb[True][0], tb[True][1], u, B)}; z = table(w, a, False, horizon=395); o['X1']['native, 13 months'] = x1(z[0], z[1], u, B)
         q = quarters(w, a); q['k'] = q.groupby('ps').cumcount(); first = q[q.k == 0].set_index('ps').q; q['l'] = q.q-q.ps.map(first); Q = q[q.l.between(1, 4)].groupby('ps')[a].agg(['mean','size']); r4 = Q[Q['size'] == 4]['mean'].reindex(m.index); o['X1']['native, next four quarters'] = x1(tb[False][0], (r4 >= AT).astype(float).where(r4.notna()).values, u, B)
         # X2: same outcome (native), predictors at native or national limits
-        k = np.isfinite(tb[False][1]); D = tb[False][1][k] == 1; uu = u[k]; BW = np.array(list(stats.boot_weights(uu, min(B, 1000)))); s = {n: _cv(tb[c][0][k][PORT], D.astype(int), uu, cfg, cfg['seeds'][:3]) for n, c in (('native', False), ('national limits', True))}
+        k = np.isfinite(tb[False][1]); D = tb[False][1][k] == 1; uu = u[k]; BW = np.array(list(stats.boot_weights(uu, B))); s = {n: _cv(tb[c][0][k][PORT], D.astype(int), uu, cfg, cfg['seeds'][:3]) for n, c in (('native', False), ('national limits', True))}
         o['X2'] = {n: dict(ap=stats.metrics(D, v)['ap'], auroc=stats.metrics(D, v)['auroc'], miss={str(f): float((D&~top(v, int(f*len(D)))).sum()/D.sum()) for f in (.05, .1, .2, .3, .4)}) for n, v in s.items()}
         o['X2']['diff_miss'] = {str(f): dict(est=o['X2']['native']['miss'][str(f)]-o['X2']['national limits']['miss'][str(f)], ci=stats.ci((BW@(D&~top(s['native'], int(f*len(D))))-BW@(D&~top(s['national limits'], int(f*len(D)))))/(BW@D))) for f in (.1, .2, .3)}
         # X3: same-day pairs and pairs by lag, wells whose mean is at least 4 ng/L, both results detected
@@ -106,11 +107,11 @@ def estimate(W, dup, cfg, out):
             if len(z) < 2: continue
             v, t = np.log(z[a].values), z.date.values.astype('datetime64[D]').astype(int); i, j = np.triu_indices(len(v), 1); L.append(pd.DataFrame({'pw': pw, 'ps': ps, 'lag': np.abs(t[j]-t[i]), 's': (v[j]-v[i])**2/2, 'same': (z.lab.values[i] == z.lab.values[j])&(z.lab.values[i] > 0)}))
         L = pd.concat(L); L['bin'] = pd.cut(L.lag, [0, 45, 135, 270, 450, 900, 1500, 4000]); c = L.groupby(['bin','pw','ps'], observed=True).s.mean().reset_index()
-        def bs(z): e = np.array(list(stats.boot_weights(z.pw.values, min(B, 1000)))); return stats.ci(np.sqrt(e@z.s.values/e.sum(1)))
+        def bs(z): e = np.array(list(stats.boot_weights(z.pw.values, B))); return stats.ci(np.sqrt(e@z.s.values/e.sum(1)))
         o['X3']['by_lag'] = [dict(lag=[int(b.left), int(b.right)], wells=len(z), sd_log=float(np.sqrt(z.s.mean())), ci=bs(z)) for b, z in c.groupby('bin', observed=True)]
         c = L[L.same].groupby(['bin','pw','ps'], observed=True).s.mean().reset_index(); o['X3']['by_lag_same_lab'] = [dict(lag=[int(b.left), int(b.right)], wells=len(z), sd_log=float(np.sqrt(z.s.mean())), ci=bs(z)) for b, z in c.groupby('bin', observed=True)]; o['X3']['share_pairs_same_lab'] = float(L.same.mean())
         # X4: decisions from the last k of the first four sampled quarters against the mean of the next four
-        n = q.groupby('ps').size(); z = q[q.ps.isin(n[n >= 8].index)]; V = z[z.k < 8].pivot(index='ps', columns='k', values=a); pu = z.drop_duplicates('ps').set_index('ps').PWSID.reindex(V.index).values; V = V.values; T = V[:, 4:].mean(1) >= AT; E = np.array(list(stats.boot_weights(pu, B))); o['X4'] = dict(n=len(V), systems=int(len(set(pu))), pos=int(T.sum()), by_k={})
+        n = q.groupby('ps').size(); z = q[q.ps.isin(n[n >= 8].index)]; V = z[z.k < 8].pivot(index='ps', columns='k', values=a); sp = _span(z); pu = z.drop_duplicates('ps').set_index('ps').PWSID.reindex(V.index).values; V = V.values; T = V[:, 4:].mean(1) >= AT; E = np.array(list(stats.boot_weights(pu, B))); o['X4'] = dict(n=len(V), systems=int(len(set(pu))), pos=int(T.sum()), span_quarters=sp, by_k={})
         near = (V[:, 4:].mean(1) >= 2)&(V[:, 4:].mean(1) <= 8)
         for kk in (1, 2, 3, 4):
             f = V[:, 4-kk:4].mean(1) >= AT; o['X4']['by_k'][kk] = dict(unconfirmed=float((f&~T).sum()/f.sum()), unconfirmed_ci=stats.ci(E@(f&~T)/(E@f)), missed=float((~f&T).sum()/T.sum()), missed_ci=stats.ci(E@(~f&T)/(E@T)), wrong=float((f != T).mean()), wrong_ci=stats.ci(E@(f != T)/E.sum(1)), wrong_near=float((f != T)[near].mean()), n_near=int(near.sum()))
@@ -153,8 +154,8 @@ def extra(W, sw, t, h, cfg, out):
     O = {}; B = cfg['boot']
     for a in A:
         o = {}; q = quarters(sw, a); q['k'] = q.groupby('ps').cumcount(); n = q.groupby('ps').size()
-        z = q[q.ps.isin(n[n >= 8].index)&(q.k < 8)]; V = z.pivot(index='ps', columns='k', values=a); pu = z.drop_duplicates('ps').set_index('ps').PWSID.reindex(V.index).values; V = V.values; o['samples_five_states'] = _err(V[:, :4], V[:, 4:].mean(1) >= AT, pu, B, [1, 2, 3, 4])
-        x, y, m = features.make(t, h, a, cfg); u = t[t[a].notna()].copy(); u['ep'] = u[['PWSID','FacilityID','SamplePointID']].agg('|'.join, axis=1); u = u.sort_values(['ep','date']); u['k'] = u.groupby('ep').cumcount(); c = u.groupby('ep').size(); z = u[u.ep.isin(c[c == 4].index)]; V = z.pivot(index='ep', columns='k', values=a); pu = z.drop_duplicates('ep').set_index('ep').PWSID.reindex(V.index).values; V = V.values; o['samples_national'] = _err(V[:, :2], V[:, 2:].mean(1) >= AT, pu, B, [1, 2])
+        z = q[q.ps.isin(n[n >= 8].index)&(q.k < 8)]; V = z.pivot(index='ps', columns='k', values=a); pu = z.drop_duplicates('ps').set_index('ps').PWSID.reindex(V.index).values; V = V.values; o['samples_five_states'] = dict(_err(V[:, :4], V[:, 4:].mean(1) >= AT, pu, B, [1, 2, 3, 4]), span_quarters=_span(z))
+        x, y, m = features.make(t, h, a, cfg); u = t[t[a].notna()].copy(); u['ep'] = u[['PWSID','FacilityID','SamplePointID']].agg('|'.join, axis=1); u = u.sort_values(['ep','date']); gap = (u.date-u.groupby('ep').date.transform('first')).dt.days; u = u[(gap == 0)|(gap >= cfg['min_gap_days'])]; u['k'] = u.groupby('ep').cumcount(); c = u.groupby('ep').size(); z = u[u.ep.isin(c[c == 4].index)]; V = z.pivot(index='ep', columns='k', values=a); pu = z.drop_duplicates('ep').set_index('ep').PWSID.reindex(V.index).values; V = V.values; o['samples_national'] = _err(V[:, :2], V[:, 2:].mean(1) >= AT, pu, B, [1, 2])
         # trigger at 12 ng/L in wells with at least eight sampled quarters
         q = quarters(W['wells'], a); q['k'] = q.groupby('ps').cumcount(); n = q.groupby('ps').size(); z = q[q.ps.isin(n[n >= 8].index)&(q.k < 8)]; V = z.pivot(index='ps', columns='k', values=a); pu = z.drop_duplicates('ps').set_index('ps').PWSID.reindex(V.index).values; V = V.values; E = np.array(list(stats.boot_weights(pu, B))); r = {}
         for nm, fn in (('any', lambda v: v.max(1) >= 12), ('mean', lambda v: v.mean(1) >= 12)):

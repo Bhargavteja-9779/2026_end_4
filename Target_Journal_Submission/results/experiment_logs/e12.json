@@ -1,1 +1,1 @@
-{"stage": "e12", "mode": "full", "seconds": 6.1, "python": "3.13.18", "machine": "x86_64", "seeds": [0, 1, 2, 3, 4], "boot": 2000}
+{"stage": "e12", "mode": "full", "seconds": 5.0, "python": "3.13.18", "machine": "x86_64", "seeds": [0, 1, 2, 3, 4], "boot": 2000}

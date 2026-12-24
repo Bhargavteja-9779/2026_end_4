@@ -8,7 +8,7 @@ Fill in this record while you check the paper. It gives you what you need to wri
 |---|---|---|---|---|---|
 | 1 | 22% and 25% of first exceedances not confirmed | `python code/independent_check_us.py` | 22.3% and 24.9% | | |
 | 2 | First sample misses 20% and 22% of later exceedances | same | 19.8% and 21.7% | | |
-| 3 | Any-PFAS rule misses 10% and 9% | same | 9.8% and 8.9% when each compound is judged by its own first sample (Supplementary Table 15); 9.9% and 8.7% for both compounds together (Table 2) | | |
+| 3 | Any-PFAS rule misses 10% and 9% | same | 9.8% and 8.9% when each compound is judged by its own first sample (Supplementary Table 16); 9.9% and 8.7% for both compounds together (Table 2) | | |
 | 3a | Acting on PFOA or PFOS above the limit misses 16% of each; detections of PFOA or PFOS plus random points miss 14% and 13% (Table 2) | same | 16.3% and 15.7%; 13.6% and 13.0% | | |
 | 3b | Of unconfirmed first exceedances with two or more later samples, 36% and 27% had no later reportable result | same | 35.9% and 27.2% | | |
 | 4 | California: rule 6.0% and 4.6%, random 8.5% and 10.6% | `python code/independent_check_states.py` | same values | | |
@@ -16,6 +16,8 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | 5a | California: federal trigger misses 3.3% and 2.9%, our rule 7.4% and 5.1% (Table 2) | `python code/independent_check_trigger.py` | same values | | |
 | 5b | Without treatment that removes PFAS, 21% and 23% of first exceedances not confirmed | `python code/independent_check_treatment.py` | 21.0% and 22.9% | | |
 | 5c | California: with the PFOA and PFOS triggers only, 3.4% and 2.9% missed; with the next four quarters, 9% and 10% not confirmed, 7% and 11% missed | `python code/independent_check_trigger.py` | 3.4%, 2.9%; 8.5%, 10.1%; 6.5%, 10.6% | | |
+| 5d | California: same-day results analysed on two dates vary by 8%, samples up to 45 days apart by 23% (PFOS) and 22% (PFOA); same-day PFOS and PFOA differences correlate at 0.31 (one date) and 0.58 (two dates) | `python code/independent_check_batches.py` | 0.080 and 0.077; 0.233 and 0.222; 0.313 and 0.578 | | |
+| 5e | National models limited to the predictors shared with California or France still miss fewer exceedances than the rule | `python code/independent_check_models.py` (other folds, so close but not identical) | Missed by the rule 9.8% (PFOS) and 8.9% (PFOA); by the California version 7.8% and 6.3%, by the French version 8.2% and 6.7% (paper: 7.9% and 6.3%, 8.0% and 6.7%) | | |
 | 6 | Changes in PFAS follow changes in nitrate (0.29 and 0.27) | `python code/independent_check_states.py` | 0.290 and 0.270 | | |
 
 ### Log of what has been checked
