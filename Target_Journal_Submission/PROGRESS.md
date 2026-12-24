@@ -1,0 +1,10 @@
+# Progress of the ten-reviewer revision
+
+These are AI-assisted internal reviews. They are not peer review and no reviewer of the journal took part.
+
+- [x] Step 1: `reviews/journal_profile.md` (18 papers in full text, 5 as abstracts; reviewer guide and peer-review reports not available)
+- [x] Step 2: agents in `.claude/agents/` (ten reviewers, one reviser)
+- [ ] Step 3: rounds
+
+| Round | Reviewer | Recommendation | Review | Response | Backup before revision | Status |
+|---|---|---|---|---|---|---|
