@@ -1,7 +1,7 @@
-Data,Points used,Points,Compound,Later over,Missed: trigger,Missed: any PFAS at UCMR 5 limits,Any PFAS minus trigger,Trigger or any PFAS minus random,Found in extra points
-California wells,All points,"6,252",PFOS,941,3.3,7.4,4.1 (2.6 to 5.7),-0.12 (-0.57 to 0.23),4 in 434
-California wells,All points,"6,252",PFOA,788,2.9,5.1,2.2 (0.8 to 3.6),-0.36 (-0.97 to 0.09),5 in 434
-California wells,All points,"6,252",Either,1088,3.7,7.6,4.0 (2.4 to 5.5),-0.30 (-0.80 to 0.10),7 in 434
+Data,Sites used,Sites,Compound,Later over,Missed: trigger,Missed: any PFAS at UCMR 5 limits,Any PFAS minus trigger,Trigger or any PFAS minus random,Found at extra sites
+California wells,All sites,"6,252",PFOS,941,3.3,7.4,4.1 (2.6 to 5.7),-0.12 (-0.57 to 0.23),4 in 434
+California wells,All sites,"6,252",PFOA,788,2.9,5.1,2.2 (0.8 to 3.6),-0.36 (-0.97 to 0.09),5 in 434
+California wells,All sites,"6,252",Either,1088,3.7,7.6,4.0 (2.4 to 5.5),-0.30 (-0.80 to 0.10),7 in 434
 California wells,Weighted,"6,252",PFOS,941,4.6,8.9,4.3 (2.6 to 6.1),-0.20 (-0.82 to 0.27),4 in 434
 California wells,Weighted,"6,252",PFOA,788,3.8,6.0,2.3 (0.8 to 3.8),-0.39 (-1.06 to 0.11),5 in 434
 California wells,Weighted,"6,252",Either,1088,4.8,8.9,4.1 (2.5 to 5.7),-0.37 (-0.98 to 0.11),7 in 434
@@ -26,9 +26,9 @@ California wells,Both limits 2 ng/L or less,"5,332",Either,508,6.3,11.4,5.1 (2.4
 California wells,First sample not moved,"5,996",PFOS,913,3.3,7.6,4.3 (2.7 to 6.0),-0.13 (-0.58 to 0.22),4 in 418
 California wells,First sample not moved,"5,996",PFOA,768,2.7,5.1,2.3 (1.0 to 3.9),-0.27 (-0.81 to 0.16),4 in 418
 California wells,First sample not moved,"5,996",Either,1057,3.6,7.8,4.2 (2.6 to 5.9),-0.23 (-0.70 to 0.16),6 in 418
-France,All points,"6,005",PFOS,399,11.3,13.3,2.0 (-0.5 to 4.5),-2.09 (-3.93 to -0.41),"18 in 1,087"
-France,All points,"6,005",PFOA,213,7.0,9.4,2.3 (-0.4 to 5.4),-0.84 (-2.64 to 0.88),"5 in 1,087"
-France,All points,"6,005",Either,476,11.8,14.3,2.5 (0.2 to 4.8),-2.10 (-3.91 to -0.51),"22 in 1,087"
+France,All sites,"6,005",PFOS,399,11.3,13.3,2.0 (-0.5 to 4.5),-2.09 (-3.93 to -0.41),"18 in 1,087"
+France,All sites,"6,005",PFOA,213,7.0,9.4,2.3 (-0.4 to 5.4),-0.84 (-2.64 to 0.88),"5 in 1,087"
+France,All sites,"6,005",Either,476,11.8,14.3,2.5 (0.2 to 4.8),-2.10 (-3.91 to -0.51),"22 in 1,087"
 France,Weighted,"6,005",PFOS,399,19.3,19.6,0.3 (-5.1 to 4.6),-3.00 (-7.52 to 0.41),"18 in 1,087"
 France,Weighted,"6,005",PFOA,213,14.3,16.2,1.9 (-0.8 to 5.2),-0.49 (-3.24 to 1.68),"5 in 1,087"
 France,Weighted,"6,005",Either,476,20.5,21.3,0.7 (-3.9 to 4.3),-2.67 (-6.64 to 0.33),"22 in 1,087"
@@ -47,9 +47,9 @@ France,Limits clear,"5,551",Either,466,10.5,13.1,2.6 (0.4 to 4.9),-2.05 (-3.94 t
 France,First sample not moved,"5,996",PFOS,397,11.3,13.4,2.0 (-0.5 to 4.4),-2.10 (-4.06 to -0.30),"18 in 1,086"
 France,First sample not moved,"5,996",PFOA,213,7.0,9.4,2.3 (0.0 to 5.3),-0.83 (-2.64 to 0.76),"5 in 1,086"
 France,First sample not moved,"5,996",Either,474,11.8,14.3,2.5 (0.2 to 4.8),-2.10 (-3.89 to -0.44),"22 in 1,086"
-Five states,All points,"4,786",PFOS,876,2.6,5.3,2.6 (1.5 to 3.9),0.05 (-0.42 to 0.45),4 in 536
-Five states,All points,"4,786",PFOA,1232,2.2,7.3,5.1 (3.8 to 6.7),-0.14 (-0.63 to 0.25),7 in 536
-Five states,All points,"4,786",Either,1355,2.9,8.4,5.5 (4.2 to 7.0),-0.18 (-0.68 to 0.24),10 in 536
+Five states,All sites,"4,786",PFOS,876,2.6,5.3,2.6 (1.5 to 3.9),0.05 (-0.42 to 0.45),4 in 536
+Five states,All sites,"4,786",PFOA,1232,2.2,7.3,5.1 (3.8 to 6.7),-0.14 (-0.63 to 0.25),7 in 536
+Five states,All sites,"4,786",Either,1355,2.9,8.4,5.5 (4.2 to 7.0),-0.18 (-0.68 to 0.24),10 in 536
 Five states,Eight PFAS measured,"3,628",PFOS,624,3.0,6.2,3.2 (1.8 to 4.7),0.37 (-0.11 to 0.84),2 in 485
 Five states,Eight PFAS measured,"3,628",PFOA,864,2.7,8.0,5.3 (3.7 to 7.1),0.02 (-0.61 to 0.55),5 in 485
 Five states,Eight PFAS measured,"3,628",Either,968,3.3,9.1,5.8 (4.2 to 7.4),0.03 (-0.56 to 0.55),7 in 485

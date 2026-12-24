@@ -1,4 +1,4 @@
-<!-- Round 7, writing, structure, figures and tables, 25 December 2026. AI-assisted internal review material, not peer review. -->
+<!-- Round 7, writing, structure, figures and tables, 24 December 2026. AI-assisted internal review material, not peer review. -->
 
 **Internal AI-assisted review, round 7: writing, structure, figures and tables**
 

@@ -16,7 +16,7 @@ The publisher's AI policy (nature.com/nature-portfolio/editorial-policies/ai, re
 
 ## Checks that take little time and matter most
 
-- Open the references that carry an argument: 10 (the arsenic precedent), 1 and 13 to 18 (variation over time) and 27 to 33 (2026 works on the same data; 33 overlaps with our first question).
+- Open the references that carry an argument: 11 (the arsenic precedent), 1 and 14 to 19 (variation over time) and 27 to 34 (2026 works on the same data; 34 overlaps with our first question).
 - Look for new papers on repeat sampling in UCMR 5 on the day you submit.
 - Check whether EPA has finalised its proposal of May 2026.
 
@@ -28,19 +28,20 @@ The article charge is £2,990 / US$4,090 / €3,290 plus tax (publisher page, 23
 
 | Question | Answer in the paper |
 |---|---|
-| What is new compared with other 2026 work on UCMR 5? | Introduction, second and third paragraphs; the test on later samples and on three other programmes |
+| What is new compared with other 2026 work on UCMR 5? | Introduction, fourth and fifth paragraphs; the test on later samples and on three other programmes |
 | Could treatment installed between samples explain it? | No: the shares are nearly the same where none was ever reported (Supplementary Table 5) |
 | Is this only regression to the mean? | Discussion, second paragraph; Fig. 4; Supplementary Table 14 |
 | Why not simply use the federal trigger levels? | They are better where laboratories report to 2 ng/L, and the paper says so (Table 2). Our rule is for results that stop at 4 ng/L, such as all of UCMR 5 |
-| Does the federal rule leave room for the any-PFAS rule? | Only for the order and timing of sampling. All initial samples are required anyway, and a result of "less than 4 ng/L" leads to quarterly sampling (40 CFR 141.902(b)(1)(vi) and (b)(2)(i)). Introduction, first paragraph; Discussion, paragraph on the limit of the rule |
+| Does the federal rule leave room for the any-PFAS rule? | Only for the order and timing of sampling. All initial samples are required anyway, and a result of "less than 4 ng/L" leads to quarterly sampling (40 CFR 141.902(b)(1)(vi) and (b)(2)(i)). Discussion, fifth paragraph |
 | Do other PFAS add to the federal trigger? | Unresolved. The planned test did not confirm it; France (either compound) and California wells with all 13 PFAS measured point to a small gain, but not in the weighted analyses (Supplementary Table 10) |
-| Were all 13 PFAS measured everywhere? | No. Unmeasured PFAS count as not detected; shares are in Supplementary Table 9, and results for points with all of them measured in Supplementary Tables 2, 6, 10, 11 and 12 |
-| Is the gain only more sampling, or detection of the other regulated compound? | Partly. Against detections of PFOA or PFOS plus random points, about 4 percentage points remain in the national data (Table 2; Supplementary Table 6; exploratory) |
+| Were all 13 PFAS measured everywhere? | No. Unmeasured PFAS count as not detected; shares are in Supplementary Table 9, and results for sites with all of them measured in Supplementary Tables 2, 6, 10, 11 and 12 |
+| Is the gain only more sampling, or detection of the other regulated compound? | Partly. Against detections of PFOA or PFOS plus random sites, about 4 percentage points remain in the national data (Table 2; Supplementary Table 6; exploratory) |
 | Why does the machine learning model not help? | It ranks better but misses no fewer exceedances at equal workload. Limiting it to the predictors available elsewhere does not remove its gain in the national data; Fig. 3b, Supplementary Table 18 |
-| Most points have one later sample. Is the outcome reliable? | Limits paragraph; points with three or more later samples are in Supplementary Table 1 |
+| Most sites have one later sample. Is the outcome reliable? | Limits paragraph; sites with three or more later samples are in Supplementary Table 1 |
 | What does the rule cost? | 14 visits per later exceedance flagged, against 58 at random. Laboratory costs with and without field blanks, and what is not priced (Method 533, lower reporting limits, labour), are in the notes to Supplementary Table 7. Where all samples are required, the rule only changes their order |
-| Were points with detections sampled again more often? | Yes in California and France. Weighting keeps the advantage of the rule but raises the misses (Supplementary Table 11) |
+| Were sites with detections sampled again more often? | Yes in California and France. Weighting keeps the advantage of the rule but raises the misses (Supplementary Table 11) |
 | Could laboratory batches explain the changes? | Partly open. PFAS changed with nitrate and conductivity, measured by other methods (Fig. 4b; planned test). Large changes were rarer within a day than over weeks, but most same-day pairs with two analysis dates also used two methods, and slower drift is not excluded (Supplementary Table 13; exploratory) |
-| Were the tests chosen after seeing the data? | Protocols 1 to 10 with their commits; section "Departures from the protocols" |
+| Were the tests chosen after seeing the data? | Supplementary Table 25 lists what was known when each of the ten protocols was written; Methods, "Study design and protocols" and "Departures from the protocols" |
+| Why does the rule have other percentages in Table 2 than in the planned tests? | The planned tests also censored later results at UCMR 5 limits, and their random baseline starts from the compound in question only (Results, start of the third section) |
 
 Fast, complete answers are the part of the review time that you control.
