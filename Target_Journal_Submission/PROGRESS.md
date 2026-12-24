@@ -8,3 +8,4 @@ These are AI-assisted internal reviews. They are not peer review and no reviewer
 
 | Round | Reviewer | Recommendation | Review | Response | Backup before revision | Status |
 |---|---|---|---|---|---|---|
+| 1 | Methodology | Major revision | review_01.md | in progress | backups/before_response_01 | revising |
