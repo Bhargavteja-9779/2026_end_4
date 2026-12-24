@@ -34,3 +34,10 @@ def test_treatment_does_not_explain():
     x = json.loads((R/'results/x_treatment.json').read_text())
     for t in ('PFOS','PFOA'): r = x[t]; assert r['never']['n']+r['always']['n']+r['changed']['n'] == r['all']['n'] and abs(r['never']['unconfirmed']['est']-r['all']['unconfirmed']['est']) < .025
     assert 'Treatment did not explain the disagreement' in T and '## Treatment' in T
+
+
+def test_later_samples_and_proposal():
+    x = json.loads((R/'results/x_describe.json').read_text())['later_samples']; g = json.loads((R/'results/x_trigger.json').read_text())
+    for t in ('PFOS','PFOA'): assert sum(r['n'] for r in x[t]) == json.loads((R/'results/e1_summary.json').read_text())[t]['eps']
+    d = max(g[k][t]['miss']['PFOA and PFOS triggers only']['est']-g[k][t]['miss']['federal trigger']['est'] for k in g for t in ('PFOS','PFOA')); assert f'at most {100*d:.1f} percentage points' in T
+    assert '(usually one)' in T and 'Supplementary Table 20' in T

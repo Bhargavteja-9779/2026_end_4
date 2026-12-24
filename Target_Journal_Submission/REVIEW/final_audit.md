@@ -1,6 +1,6 @@
 # Final audit
 
-Date: 24 December 2026 (replaces the audit of 22 December). The audit and the seventeen reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
+Date: 24 December 2026 (replaces the audit of 22 December). The audit and the eighteen reviews were done by the same AI system that produced the work. They do not replace reading by the authors or by an independent colleague.
 
 ## 1. Claims and evidence
 
@@ -51,7 +51,7 @@ Date: 24 December 2026 (replaces the audit of 22 December). The audit and the se
 - The California point table was rebuilt from the state's raw files and matched. The five-state table can be rebuilt only after exporting the file by hand from EPA's website.
 - Stages x5 and x6: run in a third fresh clone on 23 December 2026 together with x1 to x4, all from the processed tables in the repository. Every result file, table and PNG figure matched exactly; only run times and PDF timestamps differed. The French table was built once from the raw files, whose checksums the script prints; it has not been rebuilt on another day, and the ministry replaces the current year's file every month.
 - Stage x7: run in a fourth fresh clone on 23 December 2026 with x5 and x6; every result file, table and PNG figure matched exactly.
-- 24 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
+- 25 tests pass, including checks that later samples cannot influence the external predictors and that training excludes California.
 - Not tested: a new installation from `requirements.txt` on another computer.
 
 ## 4a. Error found and corrected
@@ -71,7 +71,7 @@ Effect: 105 of 342 numbers in the text changed, nearly all in the last digit. Tw
 | 1 | Scope: read as a US policy study | The rule and most data are from the US | Medium (was high) | Main result repeated in France, in distributed water, with a protocol fixed in advance; a cause is examined | Mostly |
 | 2 | Novelty | Several 2026 works on the same data; one plans to ask how sure a flag is, and one (Yang et al., 18 December 2026) reports how often PFAS pairs recur in the next sample | Medium to high | All cited; claim narrowed; we know of none with tests in other programmes or a test of cause; see `supplementary/literature_matrix.md` | Partly |
 | 3 | Technical contribution | The proposed model gave no gain | Medium | Contribution moved to the decision analysis | Reported, cannot be removed |
-| 4 | Data set | Reporting limit equals the MCL; 74% have one later sample | Low to medium | California data with a limit near 2 ng/L and many later samples | Mostly |
+| 4 | Data set | Reporting limit equals the MCL; 74% have one later sample | Medium | Said in the abstract and at the start of the Results; result by number of later samples (Supplementary Table 20); California wells with four later quarters show less disagreement (9% and 10%), now in the main text | Stated, cannot be removed |
 | 5 | Baselines | Risk of weak comparison | Low | Random forest, boosting, two logistic models, random-effects model and three rules, with the same data and folds | Yes |
 | 6 | Statistics | Clustered data, several tests | Low | Cluster bootstrap, Holm correction, limits stated | Yes |
 | 7 | External validity | Six states and France | Low | California and France under fixed protocols; five other states | Yes, for high-income countries |
@@ -79,7 +79,7 @@ Effect: 105 of 342 numbers in the text changed, nearly all in the last digit. Tw
 | 9 | Reproducibility | See section 4 | Low | Code, data, seeds, checksums, tests | Yes |
 | 10 | Writing and format | Journal limits | Low | Checked automatically | Yes |
 | 11 | Ethics and AI use | The publisher permits AI help with design, analysis and drafting only under human oversight; work whose responsibility "has been delegated to AI" is not permitted, even if disclosed. No person has checked this work yet | **High until done** | Disclosed in Methods and the letter; `manuscript/author_verification.md` lists what to check | **No, authors only** |
-| 12 | Regulation changes | EPA proposals of May 2026 were still proposals in the Federal Register on 22 December 2026 | Medium | Check again on the day of submission | Authors |
+| 12 | Regulation changes | Two EPA proposals of May 2026 (deadline; removal of limits for four PFAS). A Federal Register search on 24 December 2026 showed no final rule. The second would cut the trigger levels we compare with; without them misses rise by at most 0.3 points, now in the paper | Medium | Check again on the day of submission | Authors |
 | 13 | Time to acceptance | Publisher median 74 days (2025), above the 72-day limit; 65 days measured for 2026; 88 days for machine-learning titles | Medium | None possible; no measured journal had a median within 72 days | **No** |
 
 ## 6. For the authors before submitting

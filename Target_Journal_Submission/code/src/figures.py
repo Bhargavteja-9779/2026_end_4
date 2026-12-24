@@ -148,6 +148,9 @@ def practice_tables():
 def treatment_table():
     O = J('x_treatment.json'); N = {'all': 'All', 'never': 'Never reported', 'always': 'Reported with every sample', 'changed': 'Reported with some samples', 'never, same treatment at all events': 'Never reported, all treatment identical'}; q = lambda v: f"{100*v['est']:.1f} ({100*v['ci'][0]:.1f} to {100*v['ci'][1]:.1f})".replace('-', '−')
     pd.DataFrame([[t, N[k], f"{r['n']:,}", f"{r['first_over']:,}", q(r['unconfirmed']), f"{r['later_over']:,}", q(r['missed']), q(r['rule_minus_random'])] for t in C for k in N for r in [O[t][k]]], columns=['Compound','Treatment that removes PFAS','Entry points','First over','Not confirmed (%)','Later over','Missed (%)','Any-PFAS rule minus random']).to_csv(TAB/'Table_S19.csv', index=False)
+def later_table():
+    O = J('x_describe.json')['later_samples']; q = lambda v: f"{100*v['est']:.1f} ({100*v['ci'][0]:.1f} to {100*v['ci'][1]:.1f})"
+    pd.DataFrame([[t, {1: '1', 2: '2', 3: '3 or more'}[r['later']], f"{r['n']:,}", f"{100*r['surface']:.0f}", f"{r['first_over']:,}", q(r['unconfirmed']), f"{r['later_over']:,}", q(r['missed'])] for t in C for r in O[t]], columns=['Compound','Later samples','Entry points','Surface water (%)','First over','Not confirmed (%)','Later over','Missed (%)']).to_csv(TAB/'Table_S20.csv', index=False)
 def trigger_table():
     O = J('x_trigger.json'); G = {'california': 'California wells', 'france': 'France', 'states': 'Five states'}; N = {'PFOA or PFOS at UCMR 5 limits': ('PFOA or PFOS detected', '4'), 'any PFAS at UCMR 5 limits': ('Any PFAS detected (this study)', '3–5'), 'federal trigger': ('Federal trigger levels', '2'), 'trigger or any PFAS': ('Federal trigger or any PFAS detected', '2 or lower')}
     pd.DataFrame([[G[g], n, l, f"{100*O[g]['followup'][k]:.0f}", *[f"{100*v['est']:.1f} ({100*v['ci'][0]:.1f}–{100*v['ci'][1]:.1f})" for t in C for v in [O[g][t]['miss'][k]]]] for g in G for k, (n, l) in N.items()], columns=['Data','Followed up when','Reporting limit needed (ng/L)','Followed up (%)','PFOS exceedances missed (%)','PFOA exceedances missed (%)']).to_csv(TAB/'Table_2.csv', index=False)
@@ -211,5 +214,5 @@ def summaries():
     (RES/'metrics.json').write_text(json.dumps(m, indent=1)); (RES/'statistics.json').write_text(json.dumps({'method_comparison': J('e2_statistics.json'), 'ablation': J('e3_ablation.json'), 'matched_workload': J('e11_matched_workload.json'), 'random_follow_up': J('e12_rule_checks.json'), 'source_water': J('e13_source_water.json'), 'trigger': J('e8_trigger.json'), 'external_tests': J('x_confirmatory.json'), 'five_states': J('x_states.json'), 'external_estimates': J('x_estimates.json'), 'france': J('x_france.json'), 'mechanism': J('x_mechanism.json'), 'practice': J('x_practice.json')}, indent=1))
 def main():
     FIG.mkdir(exist_ok=True); TAB.mkdir(exist_ok=True)
-    for g in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, figS, ext_tables, mech_table, practice_tables, trigger_table, treatment_table, test_tables, tables, table_s7, table_s8, summaries): g()
+    for g in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, figS, ext_tables, mech_table, practice_tables, trigger_table, treatment_table, later_table, test_tables, tables, table_s7, table_s8, summaries): g()
 if __name__ == '__main__': main()
