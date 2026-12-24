@@ -12,7 +12,7 @@ The main strength of the study is that we then tested this rule on independent d
 
 The work fits the journal's interest in the measurement and monitoring of regulated water quality parameters and emerging contaminants. It should be useful to readers outside the United States: the French results show the same problem in another country and in water as it is distributed. We report openly that a statistical model we had proposed did not improve on standard methods, that a machine learning gain did not transfer, and that averaging more recent samples did not improve decisions in regularly monitored wells.
 
-Several recent preprints and data deposits use the same national data set. The manuscript cites those we found and explains how our question differs.
+The closest earlier work is a study of repeat arsenic tests in wells (Mailloux et al., Groundwater, 2020), which recommended how often to retest from the current concentration. Several recent preprints and data deposits use the same national PFAS data as ours. One of them, deposited in December 2026 (doi 10.5281/zenodo.25413179), already reports how often one sampling round misses points that reached 4 ng/L in any round, which overlaps with one of our findings. The manuscript says so. What we believe is new is how often a first exceedance is contradicted, and the test of follow-up rules against equal random effort in independent programmes.
 
 All seven analysis protocols, code and processed data accompany the submission. The study used public data without information on individuals, so ethical approval was not required. A large language model was used extensively in the work, and its use is described in the Methods.
 

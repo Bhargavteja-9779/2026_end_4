@@ -16,7 +16,7 @@ The publisher's AI policy (nature.com/nature-portfolio/editorial-policies/ai, re
 
 ## Checks that take little time and matter most
 
-- Open five references that carry an argument: 1 and 9 to 12 (variation over time) and the 2026 works on the same data.
+- Open the references that carry an argument: 10 (the arsenic precedent), 1 and 13 to 18 (variation over time) and 27 to 33 (2026 works on the same data; 33 overlaps with our first question).
 - Look for new papers on repeat sampling in UCMR 5 on the day you submit.
 - Check whether EPA has finalised its proposal of May 2026.
 

@@ -70,3 +70,9 @@ def test_place_in_the_federal_rule():
 def test_negative_results_stay_in_the_main_text():
     r = T[T.index('# Results'):T.index('# Discussion')]
     for s in ('brought no improvement', 'This gain did not transfer', 'did not pass its planned test', 'were not clear', 'not confirmed as a prompt', 'Averaging more recent samples did not help', 'No concentration gave a safe lower cut-off', 'clear only in Massachusetts', 'remained hard to foresee', 'but not for PFOA', 'miss rates exceeded the target', 'laboratory batches could contribute', 'it made no difference'): assert s in r, s
+def test_prior_work_and_novelty():
+    """The closest precedent, the overlapping deposit and EPA's assumption are stated; the novelty claim does not rest on risk control."""
+    i, d = T[T.index('# Introduction'):T.index('# Results')], T[T.index('# Discussion'):T.index('# Methods')]
+    for s in ('closest precedent concerns arsenic', 'overlaps directly with our first question', "EPA's simulations treat entry-point concentrations as constant", 'no study has measured nationally', 'judged monthly sampling of little use'): assert s in i, s
+    assert 'miss rate is controlled' not in i and 'variability built into EPA' not in d and 'The idea is not new' in d and '40 CFR 141.24' in d
+    assert not pd.read_csv(R/'tables/Table_2.csv').astype(str).apply(lambda c: c.str.contains('this study')).any().any()

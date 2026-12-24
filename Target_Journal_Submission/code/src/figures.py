@@ -167,7 +167,7 @@ def outcome_table():
 G = {'national': 'National', 'california': 'California wells', 'france': 'France', 'states': 'Five states'}
 def trigger_table():
     """Table 2: rules by reporting limit; the first three rows of each data set are the exploratory comparison of protocol 7."""
-    O, B = J('x_trigger.json'), J('x_baseline.json'); c = lambda v: f"{100*v['est']:.1f} ({100*v['ci'][0]:.1f}–{100*v['ci'][1]:.1f})"; K = {'over': ('PFOA or PFOS above 4.0 ng/L', '4'), 'baseline': ('PFOA or PFOS detected', '4'), 'random': ('The same, plus random points', '4'), 'any': ('Any PFAS detected (this study)', '3–5')}; N = {'federal trigger': ('Federal trigger levels', '2'), 'trigger or any PFAS': ('Federal trigger or any PFAS detected', '2 or lower')}; R = []
+    O, B = J('x_trigger.json'), J('x_baseline.json'); c = lambda v: f"{100*v['est']:.1f} ({100*v['ci'][0]:.1f}–{100*v['ci'][1]:.1f})"; K = {'over': ('PFOA or PFOS above 4.0 ng/L', '4'), 'baseline': ('PFOA or PFOS detected', '4'), 'random': ('The same, plus random points', '4'), 'any': ('Any PFAS detected', '3–5')}; N = {'federal trigger': ('Federal trigger levels', '2'), 'trigger or any PFAS': ('Federal trigger or any PFAS detected', '2 or lower')}; R = []
     for g in G:
         for k, (n, l) in K.items():
             if k != 'over' or g == 'national': R.append([G[g], n, l, f"{100*B[g]['followup']['any' if k == 'random' else k]:.0f}", *[c(B[g][t]['miss'][k]) for t in C]])
