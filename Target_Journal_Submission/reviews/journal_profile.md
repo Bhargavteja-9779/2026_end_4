@@ -75,8 +75,8 @@ F = full text read or searched, A = abstract only. Figures/tables/references mea
 |---|---|---|
 | Independent data | California, five states, France | none |
 | Intervals and corrected tests | yes, protocols fixed in advance | minority |
-| Main figures / tables / references | 8 / 3 / 60 | 4 to 8 / 0 to 5 / 23 to 71 |
-| Results length | about 5,900 words with captions and tables, counted the same way | 1,500 to 3,800: **ours is long** |
+| Main figures / tables / references | 4 / 2 / 60 after round 1 (was 8 / 3 / 60) | 4 to 8 / 0 to 5 / 23 to 71 |
+| Results length | about 4,200 words with captions and tables after round 6 (was 5,900); target 3,300 | 1,500 to 3,800 |
 | New algorithm | proposed, gave no gain | often claimed |
 | Physical explanation | indirect | varies |
 
