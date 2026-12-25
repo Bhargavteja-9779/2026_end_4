@@ -4,7 +4,7 @@ These are AI-assisted internal reviews. They are not peer review and no reviewer
 
 - [x] Step 1: `reviews/journal_profile.md` (18 papers in full text, 5 as abstracts; reviewer guide and peer-review reports not available)
 - [x] Step 2: agents in `.claude/agents/` (ten reviewers, one reviser)
-- [ ] Step 3: rounds
+- [x] Step 3: rounds (all ten done)
 
 | Round | Reviewer | Recommendation | Review | Response | Backup before revision | Status |
 |---|---|---|---|---|---|---|
@@ -17,6 +17,6 @@ These are AI-assisted internal reviews. They are not peer review and no reviewer
 | 7 | Writing, structure, figures | Major revision (presentation only) | review_07.md | response_07.md | backups/before_response_07 | done |
 | 8 | Alternative explanations | Major revision | review_08.md | response_08.md | backups/before_response_08 | done |
 | 9 | Citations, guidelines, AI policy | Major revision | review_09.md | response_09.md | backups/before_response_09 | done |
-| 10 | Associate editor | Major revision | review_10.md | in progress | backups/before_response_10 | revising |
+| 10 | Associate editor | Major revision | review_10.md | response_10.md | backups/before_response_10 | done |
 
-**Round 10 revision in progress.** Until `reviews/response_10.md` exists, the manuscript may be half revised.
+- [ ] Step 4: final check by reviewers 3, 4 and 10 (cycle 1 running); layout; final audit

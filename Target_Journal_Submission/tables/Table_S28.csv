@@ -1,43 +1,29 @@
-Protocol,Result,PFOS,PFOA,Either compound
-1,"Exceedances missed by boosting when it finds 90%: share with the compound not detected in the first sample, against the share among those found (%)","100, 9","100, 11",–
-1,"Exceedances missed by boosting when it finds 90%: share with no PFAS detected in the first sample, against the share among those found (%)","79, 2","69, 2",–
-1,"Exceedances missed by boosting when it finds 90%: share with a later mean below 6 ng/L, against the share among those found (%)","62, 32","65, 39",–
-1,"Exceedances missed by boosting when it finds 90%: share with one later sample, against the share among those found (%)","78, 80","76, 78",–
-2,"California wells: share sampled again after the compound was detected, only other PFAS, no PFAS (%)","85, 74, 62","82, 79, 62",–
-3,"France: share sampled again after the compound was detected, only other PFAS, no PFAS (%)","50, 39, 28","56, 39, 28",–
-3,"Variation within wells explained by linear trends, and expected by chance (%)","27, 6","25, 6",–
-3,Variation within wells explained by a season common to all wells (%),0.05,0.01,–
-3,Sum of 20 PFAS above 100 ng/L: later exceedances that the first sample missed,–,–,18% of 44
-4,"Share of reversed decisions in the 20% of pairs ranked highest, without and with nitrate (%); difference (percentage points)","61, 68; 7.1 (−1.6 to 12.6)","62, 70; 7.9 (1.4 to 13.1)",–
-5,California wells: missed with the PFOA and PFOS triggers only (%); 25% followed up,3.4,2.9,3.8
-5,France: missed with the PFOA and PFOS triggers only (%); 16% followed up,11.5,7.0,12.0
-5,Five states: missed with the PFOA and PFOS triggers only (%); 42% followed up,2.9,2.3,3.0
-5,"California wells: missed with the trigger, and with the trigger or any PFAS (%)",Table 2,Table 2,"3.7, 3.0"
-5,"France: missed with the trigger, and with the trigger or any PFAS (%)",Table 2,Table 2,"11.8, 7.1"
-5,"Five states: missed with the trigger, and with the trigger or any PFAS (%)",Table 2,Table 2,"2.9, 2.1"
-6,Share of unconfirmed first exceedances at sites where treatment was reported with some samples only (%),4.3,4.0,–
-7,Unconfirmed at sites with one later sample: share with that sample below the reporting limit (%),97 (94 to 99),93 (89 to 96),–
-7,"Median change from first to next result, at least (factor; unreported results as 4 ng/L)",1.15,1.15,–
-8,"Variance of one result (log scale, × 1,000): 1 to 45 days minus two analysis dates on one day",48 (30 to 71),43 (25 to 69),–
-8,The same: two analysis dates minus one,−10 (−26 to 0),−2 (−12 to 4),–
-8,Correlation of PFOS and PFOA differences between samples 1 to 45 days apart,–,–,0.57 (0.51 to 0.62)
-8,"National boosting, predictors as in California: average precision; exceedances missed minus those with all predictors (percentage points)",0.809; 0.5 (−0.1 to 1.1),0.773; 0.3 (−0.3 to 1.0),–
-8,"National boosting, predictors as in France: average precision; exceedances missed minus those with all predictors (percentage points)",0.805; 0.4 (−0.2 to 1.1),0.769; 0.7 (0.1 to 1.4),–
-8,"National boosting, predictors as in California, without Californian sites: average precision; exceedances missed minus those with all predictors (percentage points)",0.802; 0.8 (0.1 to 1.6),0.774; 0.5 (−0.1 to 1.1),–
-8,The last model minus the any-PFAS rule (percentage points),−1.8 (−3.0 to −0.8),−2.9 (−4.1 to −1.7),–
-9,Changes above 30%: 1 to 45 days minus two analysis dates on one day (percentage points),14 (11 to 17),14 (10 to 18),–
-9,"Five states, exceedances missed by the model, before and after correction (%)","4.2, 4.3","4.7, 4.8",–
-9,"Boosting at a reporting limit of 8 ng/L, average precision before and after correction","0.61, 0.57","0.60, 0.56",–
-9,"California, next four quarters as reported, not confirmed and missed before (after) correction (%)","8.5 (8.7), 6.5 (6.5)","10.1 (10.1), 10.6 (11.0)",–
-10,"California wells: first non-detects with a limit above 2 ng/L, and with none given","170, 0 of 4,888","189, 1 of 5,011",–
-10,"California wells: exceedances missed by the trigger, with such a first non-detect",8 of 31,2 of 23,8 of 40
-10,"France: first non-detects with a limit above 2 ng/L, and with none given","453, 0 of 4,955","4, 0 of 5,254",–
-10,"France: exceedances missed by the trigger, with such a first non-detect",7 of 45,0 of 15,7 of 56
-10,"Five states: first non-detects with a limit above 2 ng/L, and with none given","17, 396 of 2,831","15, 342 of 2,545",–
-10,"Five states: exceedances missed by the trigger, with such a first non-detect",7 of 23,10 of 27,13 of 39
-10,France: not confirmed and missed without sites whose first sample was moved by non-detects left out (%),"32.9, 31.6","30.2, 21.7",–
-10,Five states: not confirmed and missed without sites whose first sample was moved by non-detects left out (%),"21.8, 9.3","17.2, 9.0",–
-10,"Michigan: sites with raw and treated results, of 3,408; days with both",–,–,111; 475
-10,California wells: systems that are also in UCMR 5,–,–,"442 of 2,079"
-10,Five states: systems that are also in UCMR 5,–,–,"546 of 2,760"
-10,"National without the six states: missed above the limit, detected, plus random, any PFAS (%)","17.5, 16.0, 14.3, 10.3","16.1, 15.1, 13.4, 8.5","19.7, 18.1, 16.1, 10.7"
+Comparison,Data,Compound,n (systems),Estimate (95% CI),Adjusted P
+CRE-informed boosting minus random forest (average precision),National,PFOS,"26,098 (10,228)",−0.0023 (−0.0076 to 0.0027),0.426
+CRE-informed boosting minus random forest (average precision),National,PFOA,"26,095 (10,228)",0.0011 (−0.0051 to 0.0079),0.727
+"Any-PFAS rule minus random follow-up (exceedances missed, percentage points)",California,PFOS,"6,252 (2,079)",−2.4 (−3.7 to −1.4),0.002
+"Any-PFAS rule minus random follow-up (exceedances missed, percentage points)",California,PFOA,"6,252 (2,079)",−5.9 (−7.9 to −4.1),0.002
+Model minus first result (average precision),California,PFOS,"6,252 (2,079)",0.029 (0.017 to 0.042),0.002
+Model minus first result (average precision),California,PFOA,"6,252 (2,079)",0.033 (0.005 to 0.057),0.020
+"Model minus any-PFAS rule (exceedances missed, percentage points)",California,PFOS,"6,252 (2,079)",0.4 (−0.7 to 1.7),0.960
+"Model minus any-PFAS rule (exceedances missed, percentage points)",California,PFOA,"6,252 (2,079)",0.6 (−0.7 to 2.0),0.960
+"Any-PFAS rule minus random follow-up (exceedances missed, percentage points)",France,PFOS,"6,005 (2,821)",−8.9 (−12.2 to −5.8),0.002
+"Any-PFAS rule minus random follow-up (exceedances missed, percentage points)",France,PFOA,"6,005 (2,821)",−6.0 (−9.5 to −3.0),0.002
+Model minus first result (average precision),France,PFOS,"6,005 (2,821)",0.110 (0.073 to 0.145),0.002
+Model minus first result (average precision),France,PFOA,"6,005 (2,821)",0.038 (−0.012 to 0.084),0.128
+"Model minus any-PFAS rule (exceedances missed, percentage points)",France,PFOS,"6,005 (2,821)",0.8 (−1.6 to 3.6),0.619
+"Model minus any-PFAS rule (exceedances missed, percentage points)",France,PFOA,"6,005 (2,821)",−1.9 (−5.0 to 0.6),0.494
+Rank correlation of change in PFAS with change in nitrate,California,PFOS,"3,665 pairs (118)",0.290 (0.221 to 0.340),0.004
+Rank correlation of change in PFAS with change in nitrate,California,PFOA,"3,341 pairs (110)",0.270 (0.187 to 0.337),0.004
+Rank correlation of change in PFAS with change in conductivity,California,PFOS,938 pairs (44),0.223 (0.134 to 0.296),0.004
+Rank correlation of change in PFAS with change in conductivity,California,PFOA,772 pairs (38),0.187 (0.096 to 0.259),0.004
+Table of first result and other PFAS minus first result (average precision),California,PFOS,"6,252 (2,079)",0.014 (0.004 to 0.023),0.016
+Table of first result and other PFAS minus first result (average precision),California,PFOA,"6,252 (2,079)",0.002 (−0.020 to 0.023),0.823
+Table of first result and other PFAS minus first result (average precision),France,PFOS,"6,005 (2,821)",0.038 (0.010 to 0.065),0.021
+Table of first result and other PFAS minus first result (average precision),France,PFOA,"6,005 (2,821)",−0.015 (−0.045 to 0.016),0.676
+"Reversed decisions, with minus without nitrate (average precision)",California,PFOS,"4,653 pairs (171)",0.060 (−0.004 to 0.118),0.102
+"Reversed decisions, with minus without nitrate (average precision)",California,PFOA,"4,564 pairs (171)",0.050 (0.001 to 0.093),0.102
+"Any PFAS added to federal trigger, minus random addition (exceedances missed, percentage points)",California,PFOS,"6,252 (2,079)",−0.1 (−0.6 to 0.2),0.760
+"Any PFAS added to federal trigger, minus random addition (exceedances missed, percentage points)",California,PFOA,"6,252 (2,079)",−0.4 (−1.0 to 0.1),0.408
+"Any PFAS added to federal trigger, minus random addition (exceedances missed, percentage points)",France,PFOS,"6,005 (2,821)",−2.1 (−3.9 to −0.4),0.064
+"Any PFAS added to federal trigger, minus random addition (exceedances missed, percentage points)",France,PFOA,"6,005 (2,821)",−0.8 (−2.6 to 0.9),0.760

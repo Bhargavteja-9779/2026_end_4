@@ -1,29 +1,11 @@
-Compound,Outcome,Method,AP (95% CI),CRE-GB minus method (95% CI),Holm p
-PFOS,Later mean > 4.0,Censored random effects (CRE),0.797 (0.774 to 0.821),0.0186 (0.0084 to 0.0292),0.008
-PFOS,Later mean > 4.0,First result > 4 ng/L,0.635 (0.607 to 0.662),0.1806 (0.1636 to 0.1972),0.008
-PFOS,Later mean > 4.0,Compound detected,0.638 (0.611 to 0.666),0.1778 (0.1608 to 0.1942),0.008
-PFOS,Later mean > 4.0,Any PFAS detected,0.281 (0.262 to 0.301),0.5345 (0.5156 to 0.5541),0.008
-PFOS,Later mean > 4.0,"Logistic, first result only",0.756 (0.732 to 0.781),0.0596 (0.0474 to 0.0717),0.008
-PFOS,Later mean > 4.0,"Logistic, all predictors",0.803 (0.780 to 0.827),0.0131 (0.0039 to 0.0227),0.015
-PFOS,Later mean > 4.0,Random forest,0.818 (0.795 to 0.841),-0.0023 (-0.0076 to 0.0027),0.426
-PFOS,Later mean > 4.0,Gradient boosting,0.817 (0.795 to 0.840),-0.0016 (-0.0042 to 0.0008),0.426
-PFOS,Later mean > 4.0,CRE-informed boosting,0.816 (0.793 to 0.838),,
-PFOS,Any later >= 12,Censored random effects (CRE),0.718 (0.663 to 0.767),0.0374 (0.0106 to 0.0618),0.028
-PFOS,Any later >= 12,"Logistic, first result only",0.732 (0.679 to 0.782),0.0227 (-0.0015 to 0.0462),0.213
-PFOS,Any later >= 12,"Logistic, all predictors",0.739 (0.687 to 0.786),0.0165 (-0.0057 to 0.0387),0.224
-PFOS,Any later >= 12,Gradient boosting,0.759 (0.707 to 0.801),-0.0035 (-0.0080 to 0.0009),0.224
-PFOS,Any later >= 12,CRE-informed boosting,0.755 (0.704 to 0.799),,
-PFOA,Later mean > 4.0,Censored random effects (CRE),0.760 (0.727 to 0.791),0.0358 (0.0198 to 0.0513),0.008
-PFOA,Later mean > 4.0,First result > 4 ng/L,0.601 (0.570 to 0.631),0.1948 (0.1750 to 0.2156),0.008
-PFOA,Later mean > 4.0,Compound detected,0.606 (0.576 to 0.636),0.1899 (0.1706 to 0.2101),0.008
-PFOA,Later mean > 4.0,Any PFAS detected,0.270 (0.251 to 0.290),0.5254 (0.4999 to 0.5501),0.008
-PFOA,Later mean > 4.0,"Logistic, first result only",0.703 (0.669 to 0.737),0.0929 (0.0741 to 0.1101),0.008
-PFOA,Later mean > 4.0,"Logistic, all predictors",0.775 (0.744 to 0.805),0.0207 (0.0068 to 0.0344),0.012
-PFOA,Later mean > 4.0,Random forest,0.794 (0.765 to 0.821),0.0011 (-0.0051 to 0.0079),0.727
-PFOA,Later mean > 4.0,Gradient boosting,0.793 (0.762 to 0.822),0.0022 (-0.0007 to 0.0050),0.270
-PFOA,Later mean > 4.0,CRE-informed boosting,0.796 (0.766 to 0.822),,
-PFOA,Any later >= 12,Censored random effects (CRE),0.638 (0.541 to 0.723),-0.0222 (-0.0656 to 0.0289),1.000
-PFOA,Any later >= 12,"Logistic, first result only",0.631 (0.540 to 0.722),-0.0155 (-0.0605 to 0.0310),1.000
-PFOA,Any later >= 12,"Logistic, all predictors",0.616 (0.520 to 0.706),-0.0002 (-0.0446 to 0.0498),1.000
-PFOA,Any later >= 12,Gradient boosting,0.620 (0.528 to 0.710),-0.0042 (-0.0159 to 0.0101),1.000
-PFOA,Any later >= 12,CRE-informed boosting,0.616 (0.525 to 0.708),,
+Compound,Compared with,Pairs,Wells,Systems,Size of change,P,"Size, within wells",Signed change
+PFOS,Nitrate,"3,665",378,118,"0.29 [0.22, 0.34]",0.004,"0.22 [0.16, 0.26]","0.03 [-0.06, 0.11]"
+PFOS,Conductivity,938,139,44,"0.22 [0.13, 0.30]",0.004,"0.16 [0.05, 0.26]","0.07 [-0.06, 0.23]"
+PFOS,Chloride,"1,074",165,48,"0.25 [0.15, 0.33]",–,"0.13 [0.04, 0.21]","0.07 [-0.06, 0.26]"
+PFOS,Sulfate,885,130,45,"0.22 [0.13, 0.29]",–,"0.15 [0.10, 0.20]","0.07 [-0.06, 0.21]"
+PFOS,Dissolved solids,"1,394",170,50,"0.15 [0.10, 0.21]",–,"0.14 [0.08, 0.20]","0.07 [-0.02, 0.18]"
+PFOA,Nitrate,"3,341",353,110,"0.27 [0.19, 0.34]",0.004,"0.19 [0.13, 0.25]","0.08 [-0.03, 0.17]"
+PFOA,Conductivity,772,117,38,"0.19 [0.10, 0.26]",0.004,"0.15 [0.05, 0.23]","-0.07 [-0.15, 0.08]"
+PFOA,Chloride,976,131,40,"0.20 [0.08, 0.28]",–,"0.16 [0.04, 0.25]","0.04 [-0.05, 0.20]"
+PFOA,Sulfate,797,109,38,"0.13 [0.07, 0.19]",–,"0.09 [0.03, 0.16]","0.10 [0.02, 0.21]"
+PFOA,Dissolved solids,"1,342",161,45,"0.09 [0.03, 0.14]",–,"0.09 [0.01, 0.16]","0.04 [-0.06, 0.17]"

@@ -1,0 +1,164 @@
+{
+ "PFOS": {
+  "National, all sites": {
+   "sites": 26098,
+   "both": 1303,
+   "first_only": 375,
+   "later_only": 322,
+   "neither": 24098,
+   "same_decision": 0.9732929726415818,
+   "neither_share": 0.9233657751551843,
+   "no_site_exceeds": 0.9377346923135872,
+   "differ_among_any_exceedance": 0.3485,
+   "first_not_detected": 24358,
+   "first_not_detected_later_not_over": 24064
+  },
+  "National, one later sample": {
+   "sites": 19297,
+   "both": 1032,
+   "first_only": 222,
+   "later_only": 263,
+   "neither": 17780,
+   "same_decision": 0.9748665595688449,
+   "neither_share": 0.9213867440534799,
+   "no_site_exceeds": 0.9328911229724828,
+   "differ_among_any_exceedance": 0.3197099538562953
+  },
+  "National, three or more later samples": {
+   "sites": 6390,
+   "both": 239,
+   "first_only": 146,
+   "later_only": 53,
+   "neither": 5952,
+   "same_decision": 0.9688575899843506,
+   "neither_share": 0.9314553990610329,
+   "no_site_exceeds": 0.9543035993740219,
+   "differ_among_any_exceedance": 0.454337899543379
+  },
+  "Five states, all later samples": {
+   "sites": 4786,
+   "both": 713,
+   "first_only": 199,
+   "later_only": 73,
+   "neither": 3801,
+   "same_decision": 0.9431675720852486,
+   "neither_share": 0.7941913915587129,
+   "no_site_exceeds": 0.8357709987463435,
+   "differ_among_any_exceedance": 0.27614213197969545
+  },
+  "France, all later samples": {
+   "sites": 6005,
+   "both": 251,
+   "first_only": 122,
+   "later_only": 115,
+   "neither": 5517,
+   "same_decision": 0.9605328892589509,
+   "neither_share": 0.9187343880099916,
+   "no_site_exceeds": 0.9390507910074938,
+   "differ_among_any_exceedance": 0.48565573770491804
+  },
+  "California wells, all later samples": {
+   "sites": 6252,
+   "both": 801,
+   "first_only": 97,
+   "later_only": 93,
+   "neither": 5261,
+   "same_decision": 0.9696097248880359,
+   "neither_share": 0.84149072296865,
+   "no_site_exceeds": 0.8570057581573897,
+   "differ_among_any_exceedance": 0.1917255297679112
+  },
+  "California wells, each of the next four quarters": {
+   "sites": 778,
+   "both": 250,
+   "first_only": 36,
+   "later_only": 9,
+   "neither": 483,
+   "same_decision": 0.9421593830334191,
+   "neither_share": 0.6208226221079691,
+   "no_site_exceeds": 0.6670951156812339,
+   "differ_among_any_exceedance": 0.15254237288135594
+  }
+ },
+ "PFOA": {
+  "National, all sites": {
+   "sites": 26095,
+   "both": 1199,
+   "first_only": 397,
+   "later_only": 333,
+   "neither": 24166,
+   "same_decision": 0.9720252922015712,
+   "neither_share": 0.9260777926805902,
+   "no_site_exceeds": 0.9412914351408316,
+   "differ_among_any_exceedance": 0.3784344219803007,
+   "first_not_detected": 24438,
+   "first_not_detected_later_not_over": 24134
+  },
+  "National, one later sample": {
+   "sites": 19293,
+   "both": 927,
+   "first_only": 261,
+   "later_only": 265,
+   "neither": 17840,
+   "same_decision": 0.9727362255740424,
+   "neither_share": 0.9246877105686,
+   "no_site_exceeds": 0.9382159332400353,
+   "differ_among_any_exceedance": 0.3620096352374398
+  },
+  "National, three or more later samples": {
+   "sites": 6392,
+   "both": 245,
+   "first_only": 129,
+   "later_only": 59,
+   "neither": 5959,
+   "same_decision": 0.9705882352941176,
+   "neither_share": 0.9322590738423029,
+   "no_site_exceeds": 0.9524405506883604,
+   "differ_among_any_exceedance": 0.4341801385681293
+  },
+  "Five states, all later samples": {
+   "sites": 4786,
+   "both": 1023,
+   "first_only": 215,
+   "later_only": 100,
+   "neither": 3448,
+   "same_decision": 0.9341830338487255,
+   "neither_share": 0.7204346009193481,
+   "no_site_exceeds": 0.765357292101964,
+   "differ_among_any_exceedance": 0.23542600896860988
+  },
+  "France, all later samples": {
+   "sites": 6005,
+   "both": 162,
+   "first_only": 70,
+   "later_only": 45,
+   "neither": 5728,
+   "same_decision": 0.980849292256453,
+   "neither_share": 0.953871773522065,
+   "no_site_exceeds": 0.9655287260616153,
+   "differ_among_any_exceedance": 0.4151624548736462
+  },
+  "California wells, all later samples": {
+   "sites": 6252,
+   "both": 623,
+   "first_only": 128,
+   "later_only": 91,
+   "neither": 5410,
+   "same_decision": 0.9649712092130518,
+   "neither_share": 0.8653230966090851,
+   "no_site_exceeds": 0.8857965451055663,
+   "differ_among_any_exceedance": 0.26009501187648454
+  },
+  "California wells, each of the next four quarters": {
+   "sites": 777,
+   "both": 183,
+   "first_only": 34,
+   "later_only": 13,
+   "neither": 547,
+   "same_decision": 0.9395109395109396,
+   "neither_share": 0.703989703989704,
+   "no_site_exceeds": 0.7477477477477478,
+   "differ_among_any_exceedance": 0.20434782608695654
+  }
+ }
+}

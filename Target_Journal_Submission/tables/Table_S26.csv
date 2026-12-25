@@ -1,9 +1,12 @@
-Data,Compound,Sites,Systems,First samples,"Later dates, median (range)",Detected in first sample (%),"Detected results, median (interquartile range), ng/L","Maximum, ng/L","Not detected, with a limit of 2 ng/L or less (%)"
-"United States, national",PFOS,"26,098","10,228",2023–2026,1 (1–3),6.7,6.9 (5.0–11.0),490,0
-"United States, national",PFOA,"26,095","10,228",2023–2026,1 (1–3),6.3,6.2 (4.9–8.9),188,0
-California wells,PFOS,"6,252","2,079",2019–2026,2 (1–92),21.8,6.2 (3.2–16.0),350,97
-California wells,PFOA,"6,252","2,079",2019–2026,2 (1–92),19.8,5.0 (2.9–10.0),310,96
-Five states,PFOS,"4,786","2,760",2016–2022,4 (1–34),40.8,3.8 (2.0–7.1),740,85
-Five states,PFOA,"4,786","2,760",2016–2022,4 (1–34),46.8,4.6 (2.6–8.6),670,86
-France,PFOS,"6,005","2,821",2022–2026,1 (1–46),17.5,3.0 (2.0–6.9),446,91
-France,PFOA,"6,005","2,821",2022–2026,1 (1–46),12.5,3.0 (2.0–5.3),686,100
+Protocol,Date,Commit,Already known,Planned tests,Other analyses,Status,Reported late
+1. National analysis,22,75bdd99f55,Counts of agreement between the first sample and the four-sample mean,Censored random-effects boosting against each other method,Disagreement; ablation; risk control; left-out regions and states; later period; robustness; 12 ng/L trigger,Planned,error analysis
+2. California,23,7cd69b86c1,"All national results; structure of the California files, no concentration or outcome",Any-PFAS rule against random follow-up; model against first result; model against any-PFAS rule,"Variation over time, reporting limits, number of samples, cut-offs, transfer of thresholds; five other states: first test and disagreement only",Planned,share sampled again
+3. France; other constituents,23,dfde67eb2b,Results of protocol 2; structure of the French files and of other Californian chemistry; press reports of PFOS in about 19% of tap samples in a separate French campaign,France: any-PFAS rule against random follow-up; model against first result; model against any-PFAS rule. California: changes in PFAS with changes in nitrate and conductivity,French limit; transfer of thresholds; direction of change,Planned,"share sampled again, trend and season, French limit, missed"
+4. Use in practice,23,96beb024b1,"Results of protocols 1 to 3, including the outcomes used",Table of first result and other PFAS against first result; nitrate as a prompt for testing again,Local calibration of risk control,"Planned, weaker evidence","nitrate, pairs ranked highest"
+5. Federal trigger levels,23,f1affcdace,All results of protocols 1 to 4; none for the trigger levels,"Any PFAS added to the federal trigger, against random addition",All rules of Table 2 and Supplementary Table 11 that use the trigger,"Planned, weaker evidence","two triggers alone, either compound"
+6. Treatment,24,ca2708db5f,All results of protocols 1 to 5; none by treatment,None,Disagreement by reported treatment,Descriptive,changed treatment
+7. Stronger baseline,24,9a29bab2d8,All results of protocols 1 to 6,None,Random follow-up starting from PFOA or PFOS; later results of unconfirmed exceedances,Exploratory,"later results, change"
+8. Analysis dates; restricted models,24,ae24cdf85e,All results of protocols 1 to 7,None,Same-day pairs by analysis date; national models limited to predictors available elsewhere; correction of predictors,Exploratory,"differences in variance, correlation over 45 days, restricted national models"
+9. Typical and large changes,24,d8811d9d4d,"All results of protocols 1 to 8, and most of the new numbers on variation, computed in an internal review by a language model",None,"Median well, share of variance, pairs differing by more than 30%; corrections",Exploratory,"large changes, values before corrections"
+"10. Unmeasured PFAS, weights, concentrations",24,8a454bdf2a,All results of protocols 1 to 9,None,Sites with all PFAS measured; weighted trigger comparison; equal concentrations; reporting limits; raw and treated water; overlap with national data,Exploratory,"reporting limits, raw and treated water, overlap, national rows without six states"
+11. Within systems; federal average,25,d5ca2ad5e6,All results of protocols 1 to 10,None,Gain between and within systems; values below 4 ng/L as zero; size of the fall; time between samples; results missing from the paper,Exploratory,–

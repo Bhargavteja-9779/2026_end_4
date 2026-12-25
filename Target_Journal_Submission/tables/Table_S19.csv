@@ -1,25 +1,13 @@
-Compound,Data,"AP, first result only","AP, model",AUROC,Brier,Slope
-PFOS,California wells,"0.894 [0.864, 0.919]","0.923 [0.897, 0.943]",0.966,0.026,1.02
-PFOS,"California wells, weighted","0.864 [0.829, 0.894]","0.898 [0.867, 0.923]",0.966,0.026,1.02
-PFOS,"California, other sites","0.751 [0.660, 0.840]","0.750 [0.652, 0.845]",0.936,0.023,0.93
-PFOS,France,"0.570 [0.503, 0.638]","0.680 [0.621, 0.733]",0.924,0.031,0.79
-PFOS,"France, weighted","0.467 [0.401, 0.539]","0.580 [0.519, 0.645]",0.924,0.031,0.79
-PFOS,"California wells, all 13 PFAS measured","0.779 [0.721, 0.838]","0.820 [0.771, 0.867]",0.930,0.022,0.94
-PFOS,"Five states, pooled","0.842 [0.803, 0.876]","0.866 [0.828, 0.896]",0.963,0.043,0.91
-PFOS,Massachusetts,"0.793 [0.739, 0.844]","0.815 [0.759, 0.863]",0.947,0.061,0.85
-PFOS,New Jersey,"0.901 [0.858, 0.934]","0.923 [0.882, 0.954]",0.975,0.039,1.01
-PFOS,Vermont,"0.820 [0.642, 0.963]","0.853 [0.695, 0.968]",0.963,0.008,1.31
-PFOS,Michigan,"0.585 [0.380, 0.822]","0.735 [0.536, 0.913]",0.898,0.032,0.79
-PFOS,Illinois,"0.676 [0.377, 0.870]","0.648 [0.382, 0.839]",0.897,0.056,0.71
-PFOA,California wells,"0.849 [0.812, 0.884]","0.883 [0.848, 0.913]",0.969,0.028,1.02
-PFOA,"California wells, weighted","0.828 [0.789, 0.867]","0.867 [0.831, 0.898]",0.969,0.028,1.02
-PFOA,"California, other sites","0.662 [0.547, 0.764]","0.702 [0.583, 0.795]",0.909,0.024,0.88
-PFOA,France,"0.663 [0.588, 0.732]","0.701 [0.623, 0.773]",0.960,0.015,1.01
-PFOA,"France, weighted","0.560 [0.483, 0.650]","0.626 [0.544, 0.715]",0.960,0.015,1.01
-PFOA,"California wells, all 13 PFAS measured","0.760 [0.700, 0.817]","0.805 [0.752, 0.855]",0.956,0.023,0.98
-PFOA,"Five states, pooled","0.875 [0.844, 0.903]","0.890 [0.864, 0.914]",0.965,0.051,0.93
-PFOA,Massachusetts,"0.843 [0.806, 0.878]","0.858 [0.815, 0.899]",0.946,0.072,0.82
-PFOA,New Jersey,"0.922 [0.885, 0.949]","0.934 [0.904, 0.958]",0.972,0.047,1.03
-PFOA,Vermont,"0.673 [0.461, 0.904]","0.857 [0.705, 0.964]",0.971,0.011,1.09
-PFOA,Michigan,"0.744 [0.583, 0.891]","0.773 [0.609, 0.926]",0.964,0.038,1.02
-PFOA,Illinois,"0.493 [0.225, 0.838]","0.554 [0.242, 0.816]",0.903,0.049,0.68
+Compound,Follow-up rule,Followed up (%),Missed (%),"Boosting, same workload (%)",Difference (percentage points)
+PFOS,First result > 4 ng/L,6.4,19.8 (17.7 to 22.0),19.1,-0.7 (-1.5 to 0.0)
+PFOS,Compound detected,6.7,18.1 (15.9 to 20.2),18.3,0.2 (-0.3 to 0.7)
+PFOS,Any PFAS detected,18.4,9.8 (8.3 to 11.5),7.4,-2.4 (-3.6 to -1.3)
+PFOS,Any PFAS detected here or at another site of the system,26.1,5.8 (4.6 to 7.1),5.3,-0.6 (-1.4 to 0.2)
+PFOS,Any PFAS detected; boosting as in California,18.4,9.8 (8.3 to 11.5),7.9,-1.9 (-3.1 to -0.8)
+PFOS,Any PFAS detected; boosting as in France,18.2,9.8 (8.3 to 11.5),8.0,-1.8 (-3.0 to -0.7)
+PFOA,First result > 4 ng/L,6.1,21.7 (19.4 to 24.1),21.2,-0.5 (-1.5 to 0.5)
+PFOA,Compound detected,6.3,19.8 (17.6 to 22.2),19.8,0.0 (-0.8 to 0.7)
+PFOA,Any PFAS detected,18.4,8.9 (7.4 to 10.4),5.9,-2.9 (-4.1 to -1.7)
+PFOA,Any PFAS detected here or at another site of the system,25.5,4.8 (3.7 to 6.0),4.2,-0.7 (-1.5 to 0.2)
+PFOA,Any PFAS detected; boosting as in California,18.4,8.9 (7.4 to 10.4),6.3,-2.6 (-3.8 to -1.4)
+PFOA,Any PFAS detected; boosting as in France,18.2,8.9 (7.4 to 10.5),6.7,-2.2 (-3.5 to -0.9)

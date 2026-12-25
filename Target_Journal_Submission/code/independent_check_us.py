@@ -20,7 +20,7 @@ def run(t,quick=[]):
         if not L: continue
         a=round(mean(D[i][t]),6)>=4.05; b=round(mean(L),6)>=4.05; td=mean(D[i][t])>0; an=any(max(v)>0 for v in D[i].values()); P.append((a,b,td,an)); u.add(k[0])
     N=len(P); A=sum(p[0] for p in P); B=sum(p[1] for p in P); nd=[p for p in P if not p[2]]; ex=sum(p[3] for p in nd); mt=sum(p[1] and not p[2] for p in P)
-    print(t,'points',N,'systems',len(u),'first over',A,'unconfirmed',round(100*sum(p[0] and not p[1] for p in P)/A,1),'later over',B,'missed',round(100*sum(p[1] and not p[0] for p in P)/B,1),'any PFAS workload',round(100*sum(p[3] for p in P)/N,1),'misses',round(100*sum(p[1] and not p[3] for p in P)/B,1),'random',round(100*mt/B*(1-ex/len(nd)),1))
+    print(t,'points',N,'systems',len(u),'first over',A,'unconfirmed',round(100*sum(p[0] and not p[1] for p in P)/A,1),'later over',B,'missed',round(100*sum(p[1] and not p[0] for p in P)/B,1),'same decision',round(100*sum(p[0]==p[1] for p in P)/N,1),'never over',round(100*sum(not p[0] and not p[1] for p in P)/N,1),'any PFAS workload',round(100*sum(p[3] for p in P)/N,1),'misses',round(100*sum(p[1] and not p[3] for p in P)/B,1),'random',round(100*mt/B*(1-ex/len(nd)),1))
 run('PFOS'); run('PFOA')
 def both():
     """Entry points with a later result for both compounds; a detection in the first sample of either compound counts (Table 2, national rows)."""
@@ -37,3 +37,11 @@ def both():
         D=[q[t][2] for q in R]; m=lambda f:100*sum(d and not g for d,g in zip(D,f))/sum(D); print(' ',t,'misses: above limit',round(m(ov),1),'detected',round(m(ba),1),'plus random',round(m(ba)*(1-add),1),'any PFAS',round(m(an),1))
         for n,c in (('one later sample',lambda v:v==1),('two or more',lambda v:v>1)): U=[q[t][1] for q in R if q[t][0]>=4.05 and not q[t][2] and c(len(q[t][1]))]; print('    unconfirmed,',n,len(U),'with no later reportable result',round(100*sum(max(v)==0 for v in U)/len(U),1))
 both()
+def two(t):
+    """Sites with four samples: decision from the second sample, or from the mean of the first two, against the mean of the last two."""
+    R=[]
+    for D in S.values():
+        ds=sorted(d for d in D if t in D[d]); ds=ds[:1]+[d for d in ds[1:] if (d-ds[0]).days>=30]
+        if len(ds)==4: v=[mean(D[d][t]) for d in ds]; R.append((round(v[1],6)>=4.05,round((v[0]+v[1])/2,6)>=4.05,round((v[2]+v[3])/2,6)>=4.05))
+    for i,n in ((0,'one sample'),(1,'mean of two')): print(t,'four samples, sites',len(R),n,'not confirmed',round(100*sum(r[i] and not r[2] for r in R)/sum(r[i] for r in R),1),'missed',round(100*sum(r[2] and not r[i] for r in R)/sum(r[2] for r in R),1))
+two('PFOS'); two('PFOA')
