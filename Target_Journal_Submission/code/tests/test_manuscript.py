@@ -109,7 +109,7 @@ def test_unmeasured_pfas_and_weights():
     for k in ('california','states','france'):
         for t in ('PFOS','PFOA','either'): assert abs(x['planned'][k][t]['G1']['est']-g[k][t]['G1']['est']) < 1e-12 and x['planned'][k][t]['later'] == g[k][t]['later'] and x['complete'][k]['points'] < x['planned'][k]['points']
     f = {k: [x[v][k][t]['G1']['ci'][1] < 0 for v in ('planned','weighted','complete','complete, weighted') for t in ('PFOS','PFOA','either')] for k in ('california','france')}; assert all(any(v) and not all(v) for v in f.values()) and 'but not after weighting, so the question is unresolved' in r and 'a substitute for a low reporting limit' not in r
-    a = x['mix']; assert a['PFOS']['california']['standardized_minus_national']['ci'][1] < 0 < a['PFOA']['california']['standardized_minus_national']['ci'][1] and 'groundwater changed less' not in d and 'higher first concentrations explain a large part' in d and 'with higher exceedances' in T[:T.index('# Introduction')]
+    a = x['mix']; assert a['PFOS']['california']['standardized_minus_national']['ci'][1] < 0 < a['PFOA']['california']['standardized_minus_national']['ci'][1] and 'groundwater changed less' not in d and 'higher first concentrations explain a large part' in d and 'with higher concentrations' in T[:T.index('# Introduction')]
     assert 'Three separate monitoring programmes' in d and 'ndependent sources' not in T and 'EPA warns against comparisons between states' in r and 'only Michigan labels' in d
     for t in ('PFOS','PFOA'): assert abs(x['model, complete points'][t]['all']['C3']['est']-c[t]['wells']['C3']['est']) < 1e-9
 def test_first_sample_limits():
