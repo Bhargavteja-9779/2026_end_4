@@ -19,4 +19,4 @@ These are AI-assisted internal reviews. They are not peer review and no reviewer
 | 9 | Citations, guidelines, AI policy | Major revision | review_09.md | response_09.md | backups/before_response_09 | done |
 | 10 | Associate editor | Major revision | review_10.md | response_10.md | backups/before_response_10 | done |
 
-- [ ] Step 4: final check by reviewers 3, 4 and 10 (cycle 1 running); layout; final audit
+- [x] Step 4: final check by reviewers 3, 4 and 10 (cycle 1: `final_check_03`, `04`, `10_cycle1.md`; reply `response_final_cycle1.md`; backup `backups/before_response_12_final_cycle1`). No second cycle: no fatal or major problem remained. The reviewers have not read the corrected version. Layout checked (Word and PDF). Verdict in `REVIEW/final_audit.md`: ready for author review, not ready to submit.

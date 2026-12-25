@@ -9,8 +9,8 @@ France,PFOS,"6,005",399,24.1,21.9,13.3,-10.8 (-14.3 to -7.5),-8.6 (-11.8 to -5.7
 France,PFOA,"6,005",213,13.1,12.0,9.4,-3.8 (-6.7 to -1.2),-2.6 (-5.3 to -0.3),-1.0 (-2.8 to 0.6)
 France,Either,"6,005",476,24.4,22.2,14.3,-10.1 (-13.3 to -7.0),-7.9 (-10.8 to -5.2),-2.5 (-4.0 to -1.2)
 Five states,PFOS,"4,786",876,6.5,6.1,5.3,-1.3 (-2.2 to -0.5),-0.9 (-1.7 to -0.2),-0.1 (-0.5 to 0.3)
-Five states,PFOA,"4,786","1,232",8.5,8.0,7.3,-1.2 (-1.9 to -0.6),-0.7 (-1.3 to -0.1),-0.3 (-0.6 to 0.0)
-Five states,Either,"4,786","1,355",9.9,9.3,8.4,-1.5 (-2.2 to -0.9),-0.9 (-1.5 to -0.3),-0.3 (-0.6 to 0.0)
+Five states,PFOA,"4,786","1,232",8.5,8.0,7.3,-1.2 (-1.9 to -0.6),-0.7 (-1.3 to -0.1),-0.3 (-0.6 to 0.01)
+Five states,Either,"4,786","1,355",9.9,9.3,8.4,-1.5 (-2.2 to -0.9),-0.9 (-1.5 to -0.3),-0.3 (-0.6 to 0.03)
 "National, 814 systems with both kinds of sites",PFOS,"5,802",435,26.2,19.2,13.1,-13.1 (-16.4 to -10.3),–,-6.0 (-8.4 to -4.0)
 "National, 814 systems with both kinds of sites",PFOA,"5,802",421,25.2,16.7,10.2,-15.0 (-18.8 to -11.6),–,-6.4 (-8.9 to -4.4)
 "National, 814 systems with both kinds of sites",Either,"5,802",616,28.9,20.1,12.7,-16.2 (-19.6 to -13.5),–,-7.4 (-9.6 to -5.5)
@@ -27,10 +27,10 @@ Five states,Either,"4,786","1,355",9.9,9.3,8.4,-1.5 (-2.2 to -0.9),-0.9 (-1.5 to
 "California wells, below 4 ng/L as zero",PFOA,"6,252",714,8.0,7.3,4.6,–,-2.7 (-4.1 to -1.5),-1.2 (-2.0 to -0.4)
 "California wells, below 4 ng/L as zero",Either,"6,252","1,029",10.2,9.3,6.5,–,-2.8 (-4.1 to -1.8),-1.4 (-2.2 to -0.7)
 "France, below 4 ng/L as zero",PFOS,"6,005",366,22.7,20.7,13.1,–,-7.5 (-10.4 to -4.8),-2.7 (-4.3 to -1.2)
-"France, below 4 ng/L as zero",PFOA,"6,005",207,11.1,10.1,8.2,–,-1.9 (-4.0 to 0.0),-0.8 (-2.2 to 0.6)
+"France, below 4 ng/L as zero",PFOA,"6,005",207,11.1,10.1,8.2,–,-1.9 (-4.0 to -0.01),-0.8 (-2.2 to 0.6)
 "France, below 4 ng/L as zero",Either,"6,005",445,22.2,20.3,13.5,–,-6.8 (-9.5 to -4.2),-2.4 (-4.0 to -1.0)
-"Five states, below 4 ng/L as zero",PFOS,"4,786",786,5.3,5.0,4.5,–,-0.6 (-1.3 to 0.0),0.0 (-0.4 to 0.3)
-"Five states, below 4 ng/L as zero",PFOA,"4,786","1,123",6.6,6.2,5.8,–,-0.4 (-0.9 to 0.0),-0.2 (-0.5 to 0.1)
+"Five states, below 4 ng/L as zero",PFOS,"4,786",786,5.3,5.0,4.5,–,-0.6 (-1.3 to 0.04),-0.01 (-0.4 to 0.3)
+"Five states, below 4 ng/L as zero",PFOA,"4,786","1,123",6.6,6.2,5.8,–,-0.4 (-0.9 to 0.04),-0.2 (-0.5 to 0.1)
 "Five states, below 4 ng/L as zero",Either,"4,786","1,250",7.8,7.3,6.6,–,-0.7 (-1.3 to -0.2),-0.2 (-0.5 to 0.1)
 National without California,PFOS,"22,777","1,374",14.9,13.3,9.7,-5.2 (-6.5 to -4.0),-3.6 (-4.7 to -2.5),–
 National without California,PFOA,"22,777","1,356",14.5,12.9,8.6,-5.9 (-7.3 to -4.6),-4.3 (-5.5 to -3.1),–
@@ -39,7 +39,7 @@ National without California,Either,"22,777","1,897",17.2,15.3,10.5,-6.7 (-7.9 to
 "California wells, all 13 PFAS measured",PFOA,"3,968",291,15.1,13.9,6.9,–,-7.1 (-10.4 to -4.1),–
 "California wells, all 13 PFAS measured",Either,"3,968",417,19.7,18.1,10.8,–,-7.3 (-10.1 to -4.8),–
 "Five states, eight PFAS measured",PFOS,"3,628",624,7.5,7.0,6.2,–,-0.7 (-1.7 to 0.1),–
-"Five states, eight PFAS measured",PFOA,"3,628",864,9.3,8.6,8.0,–,-0.6 (-1.3 to 0.0),–
+"Five states, eight PFAS measured",PFOA,"3,628",864,9.3,8.6,8.0,–,-0.6 (-1.3 to 0.04),–
 "Five states, eight PFAS measured",Either,"3,628",968,10.7,9.9,9.1,–,-0.9 (-1.7 to -0.1),–
 "Five states, nine PFAS measured",PFOS,"2,208",318,9.1,8.5,7.2,–,-1.3 (-3.2 to 0.1),–
 "Five states, nine PFAS measured",PFOA,"2,208",427,11.9,11.2,9.8,–,-1.3 (-2.6 to -0.2),–

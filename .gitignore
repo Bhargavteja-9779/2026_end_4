@@ -1,3 +1,4 @@
 __pycache__/
 .pytest_cache/
 Target_Journal_Submission/code/data/raw/
+Target_Journal_Submission/results/quick/

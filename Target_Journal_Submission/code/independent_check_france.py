@@ -1,6 +1,6 @@
 """Independent recomputation of the French numbers from the raw ministry files. Uses only the standard library and none of the project code."""
 from pathlib import Path
-import zipfile,csv,io,re,datetime as dt,collections as C,sys
+import zipfile,csv,io,os,re,datetime as dt,collections as C,sys
 from concurrent.futures import ProcessPoolExecutor
 D=str(Path(__file__).resolve().parent/'data/raw/dis-%d.zip')
 K={'6561':'PFOS','5347':'PFOA','6830':'a','6025':'b','5978':'c','5979':'d','5980':'e','5977':'f','6508':'g','8738':'h','6509':'i','8847':'sum'}; MRL={'PFOS':4,'PFOA':4,'a':3,'b':3,'c':3,'d':3,'e':5,'f':3,'g':4,'h':4,'i':3}
@@ -26,7 +26,7 @@ def year(y):
     return O
 if __name__=='__main__':
     P=C.defaultdict(lambda:C.defaultdict(lambda:C.defaultdict(list)))
-    with ProcessPoolExecutor(4) as e:
+    with ProcessPoolExecutor(int(os.environ.get('JOBS',4))) as e:
         for O in e.map(year,range(2021,2027)):
             for p,d,v in O.values():
                 for k,x in v.items(): P[p][dt.date.fromisoformat(d)][k]+=x

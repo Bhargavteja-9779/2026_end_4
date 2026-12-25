@@ -1,5 +1,5 @@
 """PFAS in French distributed water (Ministry of Health, regulatory monitoring, data.gouv.fr, licence ouverte 2.0): compact point-by-date table."""
-import csv, hashlib, io, re, urllib.request, zipfile
+import csv, hashlib, io, os, re, urllib.request, zipfile
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd
 from .data import RAW, PROC, PFAS
@@ -22,7 +22,7 @@ def build(raw=RAW, out=PROC):
         p = raw/f'dis-{y}.zip'; Z.append(p)
         if not p.exists(): urllib.request.urlretrieve(f'{BASE}{s}/dis-{y}.zip', p)
         print(y, hashlib.sha256(p.read_bytes()).hexdigest())
-    with ProcessPoolExecutor(4) as e: O = list(e.map(_year, Z))
+    with ProcessPoolExecutor(int(os.environ.get('JOBS', 4))) as e: O = list(e.map(_year, Z))
     R, P = pd.concat([o[0] for o in O]), pd.concat([o[1] for o in O]).drop_duplicates('referenceprel'); R = R.reset_index(drop=True); R['a'] = R.a.map(CODE); q = R.rq.str.strip().str.replace(',', '.'); t = q.str.extract(r'^(<)?\s*(\d*\.?\d+)$'); R['x'] = 1000*pd.to_numeric(t[1]); below = (R.a == 'sum20')&q.isin(BELOW); R['nd'] = t[0].notna()|below; sg = R.a.isin(['PFOS','PFOA'])
     L = counts.label(q, R.nd, [(R.nd&sg&(R.x > 4), 'limit above 4 ng/L'), (R.unit != '133', 'other unit'), (~R.ref.isin(P.referenceprel), 'no sampling record'), *[(~below&(q == k), v) for k, v in TEXT.items()]])      # unit 133 is micrograms per litre
     for k, i in (('France, single PFAS', R.a != 'sum20'), ('France, sum of 20 PFAS', R.a == 'sum20')): counts.save(k, L[i], out)

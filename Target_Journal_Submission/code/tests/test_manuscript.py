@@ -59,7 +59,7 @@ def test_later_samples_and_proposal():
 def test_rule_is_reported_with_workload_and_stronger_baseline():
     """The abstract gives the workload and the random comparison with the gain, and the exploratory baseline is labelled so."""
     b = json.loads((R/'results/x_baseline.json').read_text()); n = b['national']; a = T[T.index('# Abstract'):T.index('# Introduction')]; r = lambda k: [f"{100*n[t]['miss'][k]['est']:.0f}" for t in ('PFOA','PFOS')]
-    assert f"from {r('over')[0]}% to {'–'.join(r('any'))}% but doubled visits; as many visits, partly at random, left {'–'.join(r('random'))}%" in a and 1.9 < n['followup']['any']/n['followup']['over'] < 2.2
+    assert f"from {r('over')[0]}% to {'–'.join(r('any'))}% but doubled visits; as many partly random visits left {'–'.join(r('random'))}%" in a and 1.9 < n['followup']['any']/n['followup']['over'] < 2.2
     assert not re.search(r'halv(ed|ing) ', T) and 'exploratory comparison' in T and (R/'supplementary/PROTOCOL_7_baseline_and_later_results.md').exists()
 def test_stronger_baseline_agrees_with_other_stages():
     b, x, e = (json.loads((R/f'results/{f}.json').read_text()) for f in ('x_baseline', 'x_trigger', 'e9_errors'))
@@ -73,7 +73,7 @@ def test_place_in_the_federal_rule():
     d = T[T.index('# Discussion'):T.index('# Methods')]; assert "starts with quarterly sampling unless all its results are below the trigger levels, which 'less than 4 ng/L' does not show" in d and 'does not fill a gap in the federal rule' in d and 'whatever the first one shows' in d
 def test_negative_results_stay_in_the_main_text():
     r = T[T.index('# Results'):T.index('# Discussion')]
-    for s in ('brought no improvement', 'This gain did not transfer', 'did not pass its planned test', 'neither compound showed a clear difference', 'not confirmed as a prompt', 'averaging more recent samples did not help', 'No concentration gave a safe lower cut-off', 'clear only in Massachusetts', 'remained hard to foresee', 'but not for PFOA', 'miss rates exceeded all three targets', 'slower laboratory drift could contribute', 'date and method cannot be separated'): assert s in r, s
+    for s in ('brought no improvement', 'This gain was not confirmed elsewhere', 'did not pass its planned test', 'neither compound showed a clear difference', 'not confirmed as a prompt', 'averaging more recent samples did not help', 'No concentration gave a safe lower cut-off', 'clear only in Massachusetts', 'remained hard to foresee', 'but not for PFOA', 'miss rates exceeded all three targets', 'slower laboratory drift could contribute', 'date and method cannot be separated'): assert s in r, s
     assert 'it made no difference' in supplement() and 'so this says nothing about the cause' in supplement()      # low results and a tenth of the wells followed up
 def test_like_for_like_models_and_weighting():
     """The transfer claim rests on the restricted national models; weighted misses are given for both sources; no result is called 'next year'."""
@@ -81,14 +81,14 @@ def test_like_for_like_models_and_weighting():
     for t in ('PFOS','PFOA'):
         for k in ('as in California','as in France'): assert m[t][k]['minus_rule']['ci'][1] < 0
         for n, o in (('California wells, weighted', c[t]['wells_ipw']), ('France, weighted', f[t]['weighted'])): q = S11.loc[(t, n)]; assert o['C1']['ci'][1] < 0 and q['Missed: any PFAS'] == f"{100*o['miss_any']['est']:.1f}" and q['Missed: plus random'] == f"{100*o['miss_random']:.1f}"
-    g = [-100*m[t][k]['minus_rule']['est'] for t in m for k in ('as in California','as in France')]; assert f"{min(g):.1f} to {max(g):.1f} fewer with only the predictors available in California or France" in r and 'kept the advantage but raised the misses' in r and 'next year' not in T and 'probably understate the misses' in r and 'This baseline is weaker' in r and 'also beat random visits in California and France' in T[:T.index('# Introduction')]
+    g = [-100*m[t][k]['minus_rule']['est'] for t in m for k in ('as in California','as in France')]; assert f"{min(g):.1f} to {max(g):.1f} fewer with only the predictors available in California or France" in r and 'kept the advantage but raised the misses' in r and 'next year' not in T and 'probably understate the misses' in r and 'a weaker baseline' in r and 'This rule beat random visits in California, France and, less clearly, five states' in T[:T.index('# Introduction')]
 def test_batches():
     """Same-day results against results weeks apart: large changes, median well, the confounding of date and method, and the withdrawn arguments."""
     b = json.loads((R/'results/x_batches.json').read_text()); r = T[T.index('# Results'):T.index('# Discussion')]; assert (R/'supplementary/PROTOCOL_8_batches_and_matched_models.md').exists()
     K = ('same day, one analysis date','same day, two analysis dates','1 to 45 days apart'); a, d = T[T.index('# Abstract'):T.index('# Introduction')], T[T.index('# Discussion'):T.index('# Methods')]; s2 = (R/'tables/Table_S15.csv').read_text()
     for t in ('PFOS','PFOA'):
         q = b[t]['typical']['primary']; assert q['45 days minus two dates']['large_wells']['ci'][0] > 0 and f"{100*q[K[2]]['top5_share']:.0f}%" in r and f"{100*q[K[1]]['two_methods']/b[t]['primary']['n'][K[1]]['pairs']:.0f}%" in r and f"{100*q[K[2]]['large_wells']['est']:.0f}% of pairs" in r and all(f"{100*q[k]['median_sd']['est']:.1f} (" in s2 and f"{100*q[k]['large_wells']['est']:.1f} (" in s2 for k in K)
-    assert b['PFOS']['typical']['primary']['45 days minus two dates']['median_sd']['ci'][0] < 0 and 'date and method cannot be separated' in r and 'the median well varied little more over weeks than within a day' in r and 'came from a minority' in r and 'minority of wells' in d and 'Fig. 4a' in d and 'the two parts are not one series' in r and 'Two methods (%)' in s2
+    assert b['PFOS']['typical']['primary']['45 days minus two dates']['median_sd']['ci'][0] < 0 and 'date and method cannot be separated' in r and all(f"{min(v):.0f} to {max(v):.0f}% {w}" in r for v, w in (([100*b[t]['typical']['primary'][k]['median_sd']['est'] for t in ('PFOS','PFOA')], w) for k, w in zip(K, ('with one', 'within a day with two analysis dates', 'over weeks')))) and all(f"{100*b[t]['typical']['primary'][K[2]]['large_pairs']:.0f}% of all pairs" in r for t in ('PFOS','PFOA')) and 'averaged over wells' in s2.splitlines()[0] and 'came from a minority' in r and 'minority of wells' in d and 'Fig. 4a' in d and 'the two parts are not one series' in r and 'Two methods (%)' in s2
     assert 'ame-day' not in a and 'A plausible cause is' in d and not re.search(r'agreed within about a tenth|suggesting the water', T)
     assert b['together']['same day, two analysis dates']['ci'][0] > 0 and 'but not between same-day results' not in T
 def test_prior_work_and_novelty():
@@ -128,7 +128,10 @@ def test_cost_and_workload():
     assert f'raised follow-up from {100*f:.0f}% to {100*w:.0f}% of sites' in r and 'about one in twelve' in supplement() and round(n/p['systems_with_exceedance']) == 12 and 'about half of all sites' in d and 'retrained with our code' in d
 def test_run_time():
     L = [json.loads(f.read_text()) for f in (R/'results/experiment_logs').glob('*.json')]; g = next(x['seconds'] for x in json.loads((R/'results/e10_runtime.json').read_text())['runtime'] if x['model'] == 'gbm')
-    assert len(L) == 29 and {(x['mode'], x['cores'], x['jobs']) for x in L} == {('full', 4, 3)} and 25 < sum(x['seconds'] for x in L)/60 < 40 and .5 < g < 1.5 and 'about half an hour with three processes on four CPU cores' in T and 'about a second' in T
+    assert len(L) == 30 and {x['mode'] for x in L} == {'full'}
+    import pytest
+    if {(x.get('processor'), x['cores'], x['jobs']) for x in L} != {('Intel(R) Xeon(R) Processor @ 2.10GHz', 4, 3)}: pytest.skip('logs are not those of the run described in the paper; times on other hardware may differ')
+    assert 25 < sum(x['seconds'] for x in L)/60 < 40 and .5 < g < 1.5 and 'about half an hour with three processes on four CPU cores' in T and 'about a second' in T
 def test_rule_is_defined_with_its_limits():
     """The 13 PFAS and their limits in the text are those in the code and, where the raw file is present, those in UCMR 5, which used Method 533 for all of them."""
     import zipfile, pytest; from src.california import MRL; from src.data import PFAS, RAW; s = T[T.index('The any-PFAS rule follows up a site if'):]; s = s[s.index(': ')+2:s.index('. ')]
@@ -143,14 +146,14 @@ def test_terms_and_labels():
     assert all(not re.search(r'points\b', c.replace('percentage points', '')) and c not in ('Points','Entry points','Target') for i in ('1', '2', *[f'S{k}' for k in range(1, 30)]) for c in pd.read_csv(R/f'tables/Table_{i}.csv').columns if i not in ('S18','S22','S23','S25','S4'))
 def test_two_sets_of_rates_are_explained():
     """Round 7: the rule has other percentages in Table 2 than in the planned tests, and the text says why."""
-    r = T[T.index('## The rule beat random follow-up in California and France, less clearly in five states'):T.index('## Results change between dates')]; assert 'differ from those in Table 2 for two reasons' in r and 'also censored at UCMR 5 limits' in r and 'compound in question only' in r
+    r = T[T.index('## The rule beat random follow-up in California and France, less clearly in five states'):T.index('## Results change between dates')]; assert 'Unlike in Table 2, later results were also censored at UCMR 5 limits' in r and 'compound in question only, a weaker baseline' in r
 def test_every_protocol_is_in_the_table():
     d = pd.read_csv(R/'tables/Table_S26.csv', dtype=str, keep_default_na=False); f = list((R/'supplementary').glob('PROTOCOL*.md')); assert len(d) == len(f) == 11 and list(d.Status[:3]) == ['Planned']*3 and all(d.Status[6:] == 'Exploratory')
     for k in range(2, 12): h = next(x for x in f if x.name.startswith(f'PROTOCOL_{k}_')).read_text(); assert f'Date: {d.Date[k-1]} December 2026' in h
 def test_gain_within_systems():
     """Review 8: the part of the gain that is left for a utility choosing among its own sites, with every data set that does not show it."""
     w = json.loads((R/'results/x_within.json').read_text())['systems']; a, r, d = T[T.index('# Abstract'):T.index('# Introduction')], T[T.index('# Results'):T.index('# Discussion')], T[T.index('# Discussion'):T.index('# Methods')]; e = w['national']['either']; b = json.loads((R/'results/x_baseline.json').read_text())
-    assert e['within']['ci'][0] > 0 and e['share_within']['est'] < .5 and abs(e['whole']['est']-e['within']['est']-e['between']['est']) < 1e-9 and 'More than half of the gain came from finding affected systems' in r and 'Most of this gain came from finding affected systems' in d
+    assert e['within']['ci'][0] > 0 and e['share_within']['est'] < .5 and abs(e['whole']['est']-e['within']['est']-e['between']['est']) < 1e-9 and f"An estimated {100-100*e['share_within']['est']:.0f}% (95% CI {100-100*e['share_within']['ci'][1]:.0f} to {100-100*e['share_within']['ci'][0]:.0f}%) of the national gain came from finding affected systems" in r and f"An estimated {100-100*e['share_within']['est']:.0f}% of the national gain" in d and not re.search('(More than half|Most) of (the|this) gain', T)
     assert w['france']['PFOA']['within']['ci'][0] < 0 and all(w['states'][t]['within']['ci'][0] <= 0 for t in ('PFOS','PFOA','either')) and 'except for PFOA alone, in France, but not in the five states' in r and 'the five states showed no clear gain' in d
     for g in w:
         for t in ('PFOS','PFOA'): assert abs(w[g][t]['whole']['est']-(b[g][t]['miss']['random']['est']-b[g][t]['miss']['any']['est'])) < 1e-9
@@ -162,7 +165,7 @@ def test_split_of_the_gain():
 def test_federal_average():
     """Review 8: Table 1 and the abstract use zero for values below 4 ng/L, the values as reported are given too, and most falls end above 2 ng/L."""
     x = json.loads((R/'results/x_within.json').read_text()); q = [x['four quarters'][t]['next four quarters, below 4 ng/L as zero'] for t in ('PFOS','PFOA')]; n = [x['four quarters'][t]['next four quarters, as reported'] for t in ('PFOS','PFOA')]; p = lambda v, k: [f"{100*u[k]:.0f}" for u in v]; a, r, m = T[T.index('# Abstract'):T.index('# Introduction')], T[T.index('# Results'):T.index('# Discussion')], T[T.index('# Methods'):]
-    assert f"these shares were {'–'.join(p(q, 'unconfirmed'))}% and {'–'.join(p(q, 'missed'))}%" in a and f"with values as reported, {p(n, 'unconfirmed')[0]}% and {p(n, 'unconfirmed')[1]}% were not confirmed" in r
+    assert f"these shares were {'–'.join(p(q, 'unconfirmed'))}% and {'–'.join(p(q, 'missed'))}%" in a and f"With values as reported, {p(n, 'unconfirmed')[0]}% and {p(n, 'unconfirmed')[1]}% were not confirmed" in r
     assert all(x['fall'][t]['below 4 ng/L as zero']['mean_at_least_2']['ci'][0] > .5 for t in ('PFOS','PFOA')) and 'only to calculate the running annual average (40 CFR 141.903(f)(1)(iv))' in m and 'as fixed in the fifth protocol' in m
 def test_late_results_are_given():
     """Results named in protocols 1 to 10 that had been left out: all in Table S28, season and trend also in the text."""
@@ -208,7 +211,7 @@ def test_wording_after_review_10():
     """Two samples lower one error and raise the other; France is reported at equal concentrations; the closing practices are bounded; the protocols' four days are stated; Table 2 leaves France and the five states to the supplement."""
     a, r, d, m = T[T.index('# Abstract'):T.index('# Introduction')], T[T.index('# Results'):T.index('# Discussion')], T[T.index('# Discussion'):T.index('# Methods')], T[T.index('# Methods'):]; k = {t: json.loads((R/'results/x_extra.json').read_text())[t]['samples_national']['by_k'] for t in ('PFOS','PFOA')}; z = json.loads((R/'results/x_coverage.json').read_text())['mix']
     for t in k: assert f"from {100*k[t]['1']['unconfirmed']:.0f}% to {100*k[t]['2']['unconfirmed']:.0f}%" in r and f"from {100*k[t]['1']['missed']:.0f}% to {100*k[t]['2']['missed']:.0f}%" in r and k[t]['2']['missed'] > k[t]['1']['missed']
-    assert 'cut unconfirmed exceedances but raised misses' in d and all(f"{100*z[t]['france']['standardized_minus_national']['est']:.0f} (" in r for t in k) and 'above all at equal concentrations' in d and 'A machine-learning gain did not transfer' in a and 'are provisional' in a and 'Treat a first result near the limit, or a non-detect accompanied by other PFAS, as provisional' in d and 'Where affordable' in d and 'penalis' not in T
+    assert 'cut unconfirmed exceedances but raised misses' in d and all(f"{100*z[t]['france']['standardized_minus_national']['est']:.0f} (" in r for t in k) and 'above all at equal concentrations' in d and 'A machine-learning gain was not confirmed elsewhere' in a and 'First results near the limit are provisional' in a and 'Treat a first result just above the limit as provisional' in d and 'sample first where other PFAS listed in Methods were detected' in d and 'Where affordable' in d and 'penalis' not in T
     assert 'written between 22 and 25 December 2026' in m and 'took four days' in m and set(pd.read_csv(R/'tables/Table_2.csv').Data) == {'National','California wells'} and set(pd.read_csv(R/'tables/Table_S11.csv').Data) == {'France','Five states'} and 'Elsewhere the result was mixed (Supplementary Table 11)' in r
 def test_references():
     """Review 9: corrected entries, abbreviated journal names, no web pages in the list."""
@@ -218,3 +221,21 @@ def test_references():
 def test_codes_are_explained_with_their_tables():
     """Review 9: codes are defined in the legend of each table that uses them."""
     s = supplement(); C = {k: re.search(rf'Supplementary Table {k}\. (.*)', s).group(1) for k in (4, 18, 22, 23, 25)}; assert all(x in C[4] for x in ('ND', 'GW', 'SW', 'GU', 'MX', 'n_later')) and all('CRE-GB, CRE-informed boosting' in C[k] for k in (18, 22, 23, 25)) and all('LR-1' in C[k] for k in (18, 22, 23, 25))
+def test_unconfirmed_california_wells():
+    """Final check: the wells whose later mean stayed at 2 ng/L or more are all California wells over all later samples, with their numbers, not those of the four quarters."""
+    w, g = (json.loads((R/f'results/{k}.json').read_text()) for k in ('x_within','x_agreement')); r, d = T[T.index('# Results'):T.index('# Discussion')], T[T.index('# Discussion'):T.index('# Methods')]; f = {t: w['fall'][t]['below 4 ng/L as zero'] for t in ('PFOS','PFOA')}; s29 = pd.read_csv(R/'tables/Table_S29.csv', dtype=str); s29 = s29[(s29.Protocol == '11')]
+    assert [f[t]['n'] for t in f] == [97, 128] and all(f[t]['n'] == g[t]['California wells, all later samples']['first_only'] != g[t]['California wells, each of the next four quarters']['first_only'] for t in f)
+    assert f"Of all California wells whose first exceedance was not confirmed over all later samples ({f['PFOS']['n']} for PFOS, {f['PFOA']['n']} for PFOA; values below 4 ng/L as zero), {100*f['PFOS']['mean_at_least_2']['est']:.0f}% (95% CI" in r and f"and {100*f['PFOA']['mean_at_least_2']['est']:.0f}% (" in r and 'Most contradicted California wells, over all later samples, stayed at levels' in d and 'four-quarter wells' not in T
+    assert len(s29) == 2 and s29.Result.str.startswith('California wells, all later samples').all() and all(s29[t].iloc[i].endswith(f"n = {w['fall'][t][k]['n']}") for t in f for i, k in enumerate(('below 4 ng/L as zero','as reported')))
+def test_sampling_dates():
+    """Final check: sampling events dated after the end of sampling given by EPA are counted, kept, and do not move the main shares."""
+    d = json.loads((R/'results/x_dates.json').read_text()); e = json.loads((R/'results/e1_summary.json').read_text()); m = T[T.index('# Methods'):]; q = []
+    for t in ('PFOS','PFOA'): a, b = d[t]['all dates'], d[t]['without events after the end']; assert a['sites'] == e[t]['eps'] and abs(a['unconfirmed']-e[t]['unconfirmed']) < 1e-12 and b['sites'] < a['sites']; q += [100*abs(a[k]-b[k]) for k in ('unconfirmed','missed','same_decision')]
+    assert f"{d['events_after_end']} of {d['sampling_events']:,} sampling events, at {d['sites_with_events_after_end']} sites, carry later dates. We kept them" in m and f'changed by at most {max(q):.1f} percentage points' in m and 'EPA gives December 2025 as the end of sampling' in m and 'The check of sampling dates was added last' in m
+def test_labels_after_final_check():
+    """Final check: planned tests are called planned with their adjusted p values, the trigger comparison is called a description, and weak results in the five states and California are stated."""
+    r, d, a = T[T.index('# Results'):T.index('# Discussion')], T[T.index('# Discussion'):T.index('# Methods')], T[T.index('# Abstract'):T.index('# Introduction')]; J = lambda k: json.loads((R/f'results/{k}.json').read_text()); c, f, p, w, v = (J(k) for k in ('x_confirmatory','x_france','x_practice','x_within','x_coverage')); h = lambda x: f"{x['p_holm']:.2f}"
+    assert 'planned as a description, not a test' in r and f"adjusted p = {h(c['PFOS']['wells']['C3'])} for both" in r and f"adjusted p = {h(f['PFOA']['censored']['C2'])})" in r and f"adjusted p = {h(f['PFOS']['censored']['C3'])} and {h(f['PFOA']['censored']['C3'])}" in r and f"beat the first result alone for PFOS but not for PFOA (adjusted p = {h(p['PFOA']['california']['T1'])} and {h(p['PFOA']['france']['T1'])}" in r and r.count('n planned tests in') == 2 and 'passed its planned tests' in r
+    z = lambda o: [o[t]['any5_minus_random']['ci'][1] >= 0 for t in ('PFOS','PFOA')]; assert [z(w['rules, below 4 ng/L as zero']['states']), z(v['complete']['states']), z(v['complete']['states with HFPO-DA'])] == [[True, True], [True, True], [True, False]] and 'in all three sensitivity analyses for PFOS and in two for PFOA' in r and 'though not clearly for single compounds in the five states' in d
+    q = v['model, complete points']['PFOS']['complete']['C3']; assert q['ci'][0] > 0 and f"missed more for PFOS where all 13 PFAS were measured ({100*q['est']:.1f}, {100*q['ci'][0]:.1f} to {100*q['ci'][1]:.1f}; exploratory)" in r and 'did not transfer' not in T+(M/'cover_letter.md').read_text()
+    x = pd.read_csv(R/'results/e5_state_risk.csv'); x = x[(x.model == 'gbm')&(x.unit == 'system')].groupby(['target','alpha'])[['missed','pos']].sum(); x = 100*x.missed/x.pos; assert f"{x['PFOS', .05]:.1f}, {x['PFOS', .1]:.1f} and {x['PFOS', .2]:.1f}% (PFOS)" in supplement()

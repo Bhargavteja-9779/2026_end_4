@@ -1,6 +1,6 @@
 """Independent check of protocol 8, part B: boosting with the predictors of the external models, national data. Predictors are rebuilt from the raw UCMR 5 file with none of the project code; only LightGBM and its published settings are shared.
 Folds are drawn separately, so results should be close to the paper, not identical. Usage: python independent_check_models.py"""
-import zipfile, json, math, datetime as dt, collections as C
+import zipfile, json, math, os, datetime as dt, collections as C
 from pathlib import Path
 import numpy as np
 from lightgbm import LGBMClassifier
@@ -24,5 +24,5 @@ for t in ('PFOS','PFOA'):
         c=[2+i for i,p in enumerate(P) if p!=t and p not in drop]; B=X[:,c]; Z=np.column_stack([X[:,:2],(B>0).sum(1),B.max(1),B.sum(1),B,X[:,15:19],X[:,19:] if not drop else X[:,21:]]); rule=(X[:,0]>0)|(B>0).any(1); s=np.zeros(len(D))
         for seed in range(100,105):
             g=(np.random.default_rng(seed).permutation(u.max()+1)%5)[u]
-            for i in range(5): s[g==i]+=LGBMClassifier(random_state=seed,n_jobs=4,verbose=-1,**SET).fit(Z[g!=i],D[g!=i]).predict_proba(Z[g==i])[:,1]
+            for i in range(5): s[g==i]+=LGBMClassifier(random_state=seed,n_jobs=int(os.environ.get('JOBS',4)),verbose=-1,**SET).fit(Z[g!=i],D[g!=i]).predict_proba(Z[g==i])[:,1]
         top=np.zeros(len(D),bool); top[np.argsort(-s,kind='mergesort')[:rule.sum()]]=True; print(f'{t}, {name}: points {len(D)}, followed up {100*rule.mean():.1f}%, missed by rule {100*(D&~rule).sum()/D.sum():.1f}%, by boosting {100*(D&~top).sum()/D.sum():.1f}%',flush=True)

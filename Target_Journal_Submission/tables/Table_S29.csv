@@ -55,5 +55,5 @@ Protocol,Result,PFOS,PFOA,Either compound,Why here
 9,"Median well, pairs by one method: s.d. with two dates on one day (number of pairs), and 1 to 45 days apart (%)","4 (41), 8","4 (45), 8",–,Detail
 9,Share of same-day pairs with two analysis dates that came from three systems (%),56,53,–,Detail
 10,National groundwater: first exceedances not confirmed at the national mix of concentrations (%),18.1 (15.6 to 20.5),22.5 (19.7 to 25.4),–,Detail
-11,"California, next four quarters, not confirmed with values below 4 ng/L as zero: share with any later result of at least 2 ng/L (%)",88 (80 to 94),88 (80 to 93),–,Detail
-11,"The same, not confirmed with values as reported: share with a later mean of at least 2 ng/L (%)",68 (55 to 79),68 (57 to 78),–,Detail
+11,"California wells, all later samples, not confirmed with values below 4 ng/L as zero: share with any later result of at least 2 ng/L (%)",88 (80 to 94); n = 97,88 (80 to 93); n = 128,–,Detail
+11,"California wells, all later samples, not confirmed with values as reported: share with a later mean of at least 2 ng/L (%)",68 (55 to 79); n = 77,68 (57 to 78); n = 88,–,Detail

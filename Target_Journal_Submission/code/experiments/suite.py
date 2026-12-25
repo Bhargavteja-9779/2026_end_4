@@ -238,3 +238,4 @@ from experiments.matched import e14; STAGES.update(e14=e14)      # protocol 8 B,
 from experiments.coverage import x13; STAGES.update(x13=x13)      # protocol 10, exploratory
 from experiments.within import x14; STAGES.update(x14=x14)      # protocol 11, exploratory
 from experiments.agreement import x15; STAGES.update(x15=x15)      # restatement of saved counts after review 10; needs e1, x2, x3, x5, x8, x14
+from experiments.dates import x16; STAGES.update(x16=x16)      # check of the data dates, added in the final check

@@ -21672,5 +21672,78 @@
     "differ_among_any_exceedance": 0.20434782608695654
    }
   }
+ },
+ "dates": {
+  "end": "2025-12-31",
+  "sampling_events": 66445,
+  "events_after_end": 472,
+  "sites": 26704,
+  "sites_with_events_after_end": 413,
+  "first_date": "2023-01-03",
+  "last_date": "2026-06-17",
+  "PFOS": {
+   "all dates": {
+    "first_over": 1678,
+    "later_over": 1625,
+    "unconfirmed": 0.2234803337306317,
+    "missed": 0.19815384615384615,
+    "sites": 26098,
+    "both": 1303,
+    "first_only": 375,
+    "later_only": 322,
+    "neither": 24098,
+    "same_decision": 0.9732929726415818,
+    "neither_share": 0.9233657751551843,
+    "no_site_exceeds": 0.9377346923135872,
+    "differ_among_any_exceedance": 0.3485
+   },
+   "without events after the end": {
+    "first_over": 1661,
+    "later_over": 1612,
+    "unconfirmed": 0.22215532811559302,
+    "missed": 0.19851116625310175,
+    "sites": 25840,
+    "both": 1292,
+    "first_only": 369,
+    "later_only": 320,
+    "neither": 23859,
+    "same_decision": 0.9733359133126935,
+    "neither_share": 0.9233359133126935,
+    "no_site_exceeds": 0.9376160990712075,
+    "differ_among_any_exceedance": 0.34780413932357396
+   }
+  },
+  "PFOA": {
+   "all dates": {
+    "first_over": 1596,
+    "later_over": 1532,
+    "unconfirmed": 0.2487468671679198,
+    "missed": 0.21736292428198434,
+    "sites": 26095,
+    "both": 1199,
+    "first_only": 397,
+    "later_only": 333,
+    "neither": 24166,
+    "same_decision": 0.9720252922015712,
+    "neither_share": 0.9260777926805902,
+    "no_site_exceeds": 0.9412914351408316,
+    "differ_among_any_exceedance": 0.3784344219803007
+   },
+   "without events after the end": {
+    "first_over": 1584,
+    "later_over": 1523,
+    "unconfirmed": 0.24936868686868688,
+    "missed": 0.21930400525279053,
+    "sites": 25837,
+    "both": 1189,
+    "first_only": 395,
+    "later_only": 334,
+    "neither": 23919,
+    "same_decision": 0.9717846499206564,
+    "neither_share": 0.9257653752370631,
+    "no_site_exceeds": 0.9410535278863645,
+    "differ_among_any_exceedance": 0.3800834202294056
+   }
+  }
  }
 }

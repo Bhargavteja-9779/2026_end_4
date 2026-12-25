@@ -45,3 +45,9 @@ def two(t):
         if len(ds)==4: v=[mean(D[d][t]) for d in ds]; R.append((round(v[1],6)>=4.05,round((v[0]+v[1])/2,6)>=4.05,round((v[2]+v[3])/2,6)>=4.05))
     for i,n in ((0,'one sample'),(1,'mean of two')): print(t,'four samples, sites',len(R),n,'not confirmed',round(100*sum(r[i] and not r[2] for r in R)/sum(r[i] for r in R),1),'missed',round(100*sum(r[2] and not r[i] for r in R)/sum(r[2] for r in R),1))
 two('PFOS'); two('PFOA')
+def dated(end=dt.date(2025,12,31)):
+    """Main shares without collection dates after December 2025, the end of sampling given by EPA (stage x16)."""
+    P={p.upper() for p in ('PFOS','PFOA','PFHxS','PFBS','PFHxA','PFPeA','PFBA','PFHpA','PFNA','6:2 FTS','HFPO-DA','PFPeS','PFDA')}; e=[(k,d) for k,D in S.items() for d,v in D.items() if P&{c.upper() for c in v}]; l=[k for k,d in e if d>end]; print('sampling events with any of the 13 PFAS',len(e),'after',end,len(l),'at sites',len(set(l)))
+    for k in list(S): S[k]={d:v for d,v in S[k].items() if d<=end}
+    run('PFOS'); run('PFOA')
+dated()

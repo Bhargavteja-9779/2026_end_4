@@ -10,7 +10,7 @@ Python 3.13; CPU only (no GPU is needed or used).
 
 ## Data
 
-Compact tables built from EPA files are included in `data/processed/`, so nothing needs downloading. To rebuild them from the public sources:
+Compact tables built from EPA files are included in `data/processed/`, so nothing needs downloading. All but two files (see below) can be rebuilt from the public sources:
 
     python -m src.data                       # UCMR 5 and UCMR 3 (about 22 MB)
     python -m src.california                 # California results (several hundred MB unzipped, about 2 minutes)
@@ -18,6 +18,13 @@ Compact tables built from EPA files are included in `data/processed/`, so nothin
     python -c "from src import california; california.build_chemistry()"   # nitrate, conductivity and salts in California wells
     python -c "from src import california; california.build_records()"     # single PFOS and PFOA results with analysis date, laboratory and method
     python -m src.states data/source/epa_states_export.csv.gz        # other states: "Drinking Water (State) Data", exported by hand from EPA PFAS Analytic Tools; the export used is stored here because EPA updates it
+
+Two stored files cannot be rebuilt by code in this repository:
+
+- `data/processed/sdwis_population.csv.gz` (type, population served and wholesaler flag of the 10,307 systems with PFAS results in UCMR 5). It was extracted once from `SDWA_PUB_WATER_SYSTEMS.csv` in EPA's `sdwa.zip` (SDWIS data set, third quarter 2026), columns `PWSID`, `PWS_TYPE_CODE`, `POPULATION_SERVED_COUNT` and `IS_WHOLESALER_IND`, without change. No script for this step is in the repository; on 25 December 2026 the stored values were compared with that file and were identical.
+- `data/source/epa_states_export.csv.gz`. EPA offers the state data only through a button, as an Excel file, which was exported by hand and saved as text. No script for this step is in the repository. Everything after this step can be rebuilt with `python -m src.states`.
+
+Both source files are in `data/input_files.csv` with address, size and SHA-256; neither is in this repository.
 
 Each reader writes what became of every record (number, non-detect, or left out and why) to `data/processed/reader_counts.json`; unknown text is counted and printed.
 
@@ -28,13 +35,13 @@ UCMR data are US Government works.
 
 ## Run
 
-    python -m pytest tests                   # about 5 s
-    python run_all.py --mode quick           # one seed, 200 bootstrap samples; writes to ../results/quick
+    python -m pytest tests                   # about 20 s
+    python run_all.py --mode quick           # one seed, 200 bootstrap samples; writes to ../results/quick, which is not under version control
     python run_all.py --mode full            # five seeds, 2,000 bootstrap samples; writes to ../results, ../figures, ../tables
     python run_all.py --mode full --stages e8,e11    # selected stages (e9, e11 and e14 need e2 first)
     python ../manuscript/build.py            # needs pandoc and LibreOffice
 
-The full run took 33 minutes with `JOBS=3` on 4 cores of an Intel Xeon at 2.10 GHz with 16 GB of memory (`results/experiment_logs`, which also record the hardware; e3, e5 and e7 take most of it). Other machines, or a busy one, may need an hour. `JOBS=3` limits the number of parallel processes. Settings, seeds and thresholds are in `config/default.json`.
+The full run took 33 minutes with `JOBS=3` on 4 cores of an Intel Xeon at 2.10 GHz with 16 GB of memory (`results/experiment_logs`, which also record the hardware; e3, e5 and e7 take most of it). Other machines, or a busy one, may need an hour. `JOBS=3` limits the number of parallel processes of the experiments and of the French reader (default 4) and does not change results. Settings, seeds and thresholds are in `config/default.json`.
 
 ## Layout
 
@@ -51,7 +58,7 @@ The full run took 33 minutes with `JOBS=3` on 4 cores of an Intel Xeon at 2.10 G
 | `src/limits.py` | reporting limits of PFOS and PFOA by point and date |
 | `src/stats.py` | metrics, cluster bootstrap, Holm correction |
 | `src/figures.py` | figures and tables, read only from `results/` |
-| `experiments/suite.py` | experiments e1 to e14 and external stages x1 to x15 |
+| `experiments/suite.py` | experiments e1 to e14 and stages x1 to x16 |
 | `experiments/external.py` | external validation and the analyses of state data |
 | `src/california.py`, `src/states.py`, `src/france.py` | tables of state and French results |
 
@@ -86,6 +93,7 @@ The full run took 33 minutes with `JOBS=3` on 4 cores of an Intel Xeon at 2.10 G
 | x13 | PFAS that were not measured, weights for the trigger comparison, concentration mix, limits, raw and treated water, overlap with UCMR 5 (protocol 10, exploratory; about 4 minutes) | `x_coverage.json` |
 | x14 | gain of the any-PFAS rule within and between systems, values below 4 ng/L as zero as in the federal average, size of the falls, time between samples (protocol 11, exploratory) | `x_within.json` |
 | x15 | share of sites where first and later decisions agree, restated from saved counts (added after review 10, no new analysis; needs e1, x2, x3, x5, x8, x14) | `x_agreement.json` |
+| x16 | main national counts without the sampling events dated after December 2025, the end of sampling given by EPA (check of dates, added in the final check) | `x_dates.json` |
 
 Tables are numbered in the order in which the paper cites them: `tables/Table_1.csv` and `Table_2.csv` in the main text, `Table_S1.csv` to `Table_S29.csv` in the supplement. Figures follow the same scheme (`Figure_1` to `Figure_4`, `Figure_S1` to `Figure_S7`).
 
