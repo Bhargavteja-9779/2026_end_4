@@ -16,3 +16,6 @@ These are AI-assisted internal reviews. They are not peer review and no reviewer
 | 6 | Cost and scalability | Minor revision | review_06.md | response_06.md | backups/before_response_06 | done |
 | 7 | Writing, structure, figures | Major revision (presentation only) | review_07.md | response_07.md | backups/before_response_07 | done |
 | 8 | Alternative explanations | Major revision | review_08.md | response_08.md | backups/before_response_08 | done |
+| 9 | Citations, guidelines, AI policy | Major revision | review_09.md | in progress | backups/before_response_09 | revising |
+
+**Round 9 revision in progress.** Until `reviews/response_09.md` exists, the manuscript may be half revised.
