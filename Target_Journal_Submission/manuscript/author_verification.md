@@ -4,6 +4,8 @@ Fill in this record while you check the paper. It gives you what you need to wri
 
 ## A. Numbers (run the command, compare with the paper)
 
+The programs `independent_check_*.py` do not use the project code, but the same language model wrote both. They can reveal coding errors; they are not a human check.
+
 | # | Statement in the paper | How to check | Expected | Agrees? | Name, date |
 |---|---|---|---|---|---|
 | 1 | 22% and 25% of first exceedances not confirmed | `python code/independent_check_us.py` | 22.3% and 24.9% | | |
@@ -29,7 +31,7 @@ Fill in this record while you check the paper. It gives you what you need to wri
 |---|---|---|---|
 | 24 December 2026 | Author, name to be added | Items 1 to 3: read the output of the check, which the AI system ran, and judged the classification of three example systems fair (Ukiah CA2310003, Port Wentworth GA0510002, Thomasville AL0000262) from figures shown by the AI system | Values not reported as looked up at EPA; check not reported as run by the author |
 | 24 December 2026 | Author, name to be added | Items 4, 5 and 5a: read the output of the checks, which the AI system ran, and two example wells shown by the AI system (CA1910003_011_011, CA3400229_001_001). Agreed that it is fair to say the any-PFAS rule is useful only where results stop at about 4 ng/L | Values not reported as looked up in the California files; checks not reported as run by the author |
-| 24 December 2026 | Author, name to be added | Items 6 and 9: read the output of the check, which the AI system ran, and three example wells shown by the AI system (CA3010022_019_019, CA1910212_005_005, CA1910013_022_022). Chose the more cautious wording for the cause | Values not reported as looked up in the California files; reference 43 (now 44) not reported as read |
+| 24 December 2026 | Author, name to be added | Items 6 and 9: read the output of the check, which the AI system ran, and three example wells shown by the AI system (CA3010022_019_019, CA1910212_005_005, CA1910013_022_022). Chose the more cautious wording for the cause | Values not reported as looked up in the California files; reference 43 not reported as read |
 | 24 December 2026 | Author, name to be added | Item 7: read the split by number of later samples and one example (Ukiah CA2310003), both shown by the AI system. Chose to state near the start of the Results that most entry points had one later sample | Methods section not reported as read |
 
 ## B. Judgements (these need your expertise)
@@ -40,7 +42,7 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | 8 | Is random follow-up the right comparison for the rule? | Results, "Other PFAS help when reporting limits are high; lower limits help more in California"; Table 2 also shows a stronger comparison | | |
 | 9 | Is a shift in the water drawn by the well the best explanation, and is the wording cautious enough? | Discussion, second paragraph | | |
 | 10 | Would a utility act on the table of first result and other PFAS as intended? | Supplementary Table 8 | | |
-| 11 | Is the reading of EPA's 12 ng/L proposal correct? | Discussion, paragraph on 12 ng/L; reference 41 | | |
+| 11 | Is the reading of EPA's 12 ng/L proposal correct? | Discussion, paragraph on 12 ng/L; reference 40 | | |
 | 12 | Are the five states and France described fairly? | Results, "The rule holds in other monitoring programmes"; Discussion, limits | | |
 
 ## C. Sources (open and read the passage)
@@ -48,12 +50,16 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | # | Reference | Claim to confirm | Agrees? | Name, date |
 |---|---|---|---|---|
 | 13 | 1, 14 to 19 | How PFAS results vary over time | | |
-| 14 | 26 to 33 | What other work on UCMR 5 has and has not done; this carries the novelty claim | | |
-| 15 | 34, 35 | The two figures of 18% | | |
-| 16 | 41, 42 | Date and content of the two EPA proposals of May 2026 (deadline; removal of the limits for four PFAS), and that both are still proposals on the day of submission | | |
-| 17 | 44 | Pumping and water mixing in Modesto | | |
-| 17a | 47 | That California's orders of 2019 to 2021 directed sampling to wells near airports, landfills, military sites and earlier detections | | |
+| 14 | 26 to 32 | What other work on UCMR 5 has and has not done; this carries the novelty claim | | |
+| 15 | 33, 34 | The two figures of 18% | | |
+| 16 | 40, 41 | Date and content of the two EPA proposals of May 2026 (deadline; removal of the limits for four PFAS), and that both are still proposals on the day of submission | | |
+| 17 | 43 | Pumping and water mixing in Modesto | | |
+| 17a | https://www.waterboards.ca.gov/pfas/drinking_water.html (Discussion) | That California's orders of 2019 to 2021 directed sampling to wells near airports, landfills, military sites and earlier detections | | |
 | 17b | 40 CFR 141.902(a)(7) and 141.903(f)(1)(iv) | That a result below 4.0 ng/L becomes zero only for the running annual average, and that sampling frequency uses the reported value | | |
+| 17c | 16 | That the authors warn that infrequent sampling may miss contamination (section 3.2 of the full text, PMC10529814) | | |
+| 17d | 19 | That the authors warn about random variation in a single annual measurement, and judge monthly sampling not useful from the data of the second base (Pease) | | |
+| 17e | 28 | Standard deviations within 120 days: Massachusetts 0.18 to 0.28, Wisconsin 0.37 to 0.43, at 2 to 20 ng/L (Table S45 of the deposit; file method_precision_v9.json) | | |
+| 17f | EPA pages: UCMR occurrence data; UCMR 5 Data Finder | That the final UCMR 5 data set was released in August 2026; that an average counts as above the limit from 0.00405 µg/L | | |
 | 18 | 40 CFR 141.902(a)(5) to (b)(2), and reference 7 | Trigger levels; that a State may accept results reported down to the MCL as initial monitoring ((b)(1)(vi)); that three-yearly monitoring needs all samples below the trigger levels ((b)(1)(vi) and (b)(2)(i)), so that a result of "less than 4 ng/L" leads to quarterly sampling; and that the any-PFAS rule therefore only helps to order or speed up sampling | | |
 
 ## D. Changes made by the authors
@@ -61,5 +67,5 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | Date | Name | What was changed and why |
 |---|---|---|
 | 24 December 2026 | Author, name to be added | Discussion, second paragraph: "The likely cause" changed to "A plausible cause", because there are no pumping or water-level records and a wrong tap would look the same. Suggested by the AI system, decided by the author |
-| 24 December 2026 | Author, name to be added | Results, first section: explanation of what "not confirmed" means when there is one later sample, with Supplementary Table 20 (now Supplementary Table 1). Suggested by the AI system, decided by the author. The AI system then added the result for four later quarters, the words "usually one" in the abstract, the paragraph on the proposed removal of trigger levels, and corrected wording for references 28 and 30 (now 32 and 34); the author approved these four additions from a summary |
+| 24 December 2026 | Author, name to be added | Results, first section: explanation of what "not confirmed" means when there is one later sample, with Supplementary Table 20 (now Supplementary Table 1). Suggested by the AI system, decided by the author. The AI system then added the result for four later quarters, the words "usually one" in the abstract, the paragraph on the proposed removal of trigger levels, and corrected wording for references 28 and 30 (now 30 and 33); the author approved these four additions from a summary |
 | | | |

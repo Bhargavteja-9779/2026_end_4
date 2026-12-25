@@ -59,7 +59,7 @@ def test_later_samples_and_proposal():
 def test_rule_is_reported_with_workload_and_stronger_baseline():
     """The abstract gives the workload and the random comparison with the gain, and the exploratory baseline is labelled so."""
     b = json.loads((R/'results/x_baseline.json').read_text()); n = b['national']; a = T[T.index('# Abstract'):T.index('# Introduction')]; r = lambda k: [f"{100*n[t]['miss'][k]['est']:.0f}" for t in ('PFOA','PFOS')]
-    assert f"from {r('over')[0]}% to {'–'.join(r('any'))}% but doubled the workload" in a and f"random follow-up missed {'–'.join(r('random'))}%" in a and 1.9 < n['followup']['any']/n['followup']['over'] < 2.2
+    assert f"from {r('over')[0]}% to {'–'.join(r('any'))}% but doubled the workload" in a and f"PFOA or PFOS detections plus random sites to equal workload missed {'–'.join(r('random'))}%" in a and 1.9 < n['followup']['any']/n['followup']['over'] < 2.2
     assert not re.search(r'halv(ed|ing) ', T) and 'exploratory comparison' in T and (R/'supplementary/PROTOCOL_7_baseline_and_later_results.md').exists()
 def test_stronger_baseline_agrees_with_other_stages():
     b, x, e = (json.loads((R/f'results/{f}.json').read_text()) for f in ('x_baseline', 'x_trigger', 'e9_errors'))
@@ -81,7 +81,7 @@ def test_like_for_like_models_and_weighting():
     for t in ('PFOS','PFOA'):
         for k in ('as in California','as in France'): assert m[t][k]['minus_rule']['ci'][1] < 0
         for n, o in (('California wells, weighted', c[t]['wells_ipw']), ('France, weighted', f[t]['weighted'])): q = S11.loc[(t, n)]; assert o['C1']['ci'][1] < 0 and q['Missed: any PFAS'] == f"{100*o['miss_any']['est']:.1f}" and q['Missed: plus random'] == f"{100*o['miss_random']:.1f}"
-    g = [-100*m[t][k]['minus_rule']['est'] for t in m for k in ('as in California','as in France')]; assert f"{min(g):.1f} to {max(g):.1f} fewer with only the predictors available in California or France" in r and 'kept the advantage but raised the misses' in r and 'next year' not in T and 'probably understate the misses' in r and 'weaker random baselines' in T[:T.index('# Introduction')]
+    g = [-100*m[t][k]['minus_rule']['est'] for t in m for k in ('as in California','as in France')]; assert f"{min(g):.1f} to {max(g):.1f} fewer with only the predictors available in California or France" in r and 'kept the advantage but raised the misses' in r and 'next year' not in T and 'probably understate the misses' in r and 'weaker baselines' in T[:T.index('# Introduction')]
 def test_batches():
     """Same-day results against results weeks apart: large changes, median well, the confounding of date and method, and the withdrawn arguments."""
     b = json.loads((R/'results/x_batches.json').read_text()); r = T[T.index('# Results'):T.index('# Discussion')]; assert (R/'supplementary/PROTOCOL_8_batches_and_matched_models.md').exists()
@@ -94,7 +94,7 @@ def test_batches():
 def test_prior_work_and_novelty():
     """The closest precedent, the overlapping deposit and EPA's assumption are stated; the novelty claim does not rest on risk control."""
     i, d = T[T.index('# Introduction'):T.index('# Results')], T[T.index('# Discussion'):T.index('# Methods')]
-    for s in ('closest precedent concerns arsenic', 'overlaps directly with our first question', "EPA's simulations treat entry-point concentrations as constant", 'no study has measured nationally', 'judged monthly sampling of little use'): assert s in i, s
+    for s in ('closest precedent concerns arsenic', 'overlaps directly with our first question', "EPA's simulations treat entry-point concentrations as constant", 'no study has measured nationally', 'warned about random variation in a single annual measurement', 'data from a second base led them to judge monthly sampling not useful'): assert s in i, s
     assert 'miss rate is controlled' not in i and 'variability built into EPA' not in d and 'The idea is not new' in d and 'already starts quarterly monitoring of all of them' in d
     assert not pd.read_csv(R/'tables/Table_2.csv').astype(str).apply(lambda c: c.str.contains('this study')).any().any()
 def test_corrections_after_review_4():
@@ -168,3 +168,39 @@ def test_late_results_are_given():
     """Results named in protocols 1 to 10 that had been left out: all in Table S28, season and trend also in the text."""
     v = {t: json.loads((R/'results/x_mechanism.json').read_text())[t]['variance'] for t in ('PFOS','PFOA')}; assert max(u['season_share'] for u in v.values()) < .001 and 'explained less than 0.1% of the variation within wells, and linear trends about a quarter' in T and 'earlier versions of this paper had left out' in T
     d = pd.read_csv(R/'tables/Table_S28.csv', dtype=str); assert set(d.Protocol) == {str(k) for k in range(1, 11)} and 'Reported late' in pd.read_csv(R/'tables/Table_S25.csv').columns
+def test_variation_against_other_studies():
+    """Review 9: well averages are compared with well or pair averages of other studies, the median well is given separately, and Wisconsin is not left out."""
+    x = json.loads((R/'results/x_estimates.json').read_text()); b = [z for t in ('PFOS','PFOA') for z in x[t]['X3']['by_lag'] if z['lag'][1] <= 135]; d = T[T.index('# Discussion'):T.index('# Methods')]; v = [100*z['sd_log'] for z in b]; assert len(b) == 4
+    assert f'a single result varied by {min(v):.0f} to {max(v):.0f}% within 4.5 months' in d and '18–28% in Massachusetts and 37–43% in Wisconsin at 2 to 20 ng/L' in d and all(z['median_sd'] < z['sd_log'] for z in b) and 'The median California well varied by about' in d
+def test_use_of_the_language_model_is_complete():
+    """Review 9: every use is named, the separate code is said to come from the same model, and nothing is said about checks by people except in a placeholder."""
+    a = T[T.index('## Use of a large language model'):T.index('# Data availability')]; p, q = a.split('\n\n[', 1); c = (M/'cover_letter.md').read_text()
+    for s in ('literature', 'study design', 'protocols', 'code', 'separate recalculation', 'tables and figures', 'interpreted', 'corrections', 'internal reviews', 'manuscript', 'cover letter'): assert s in p, s
+    assert q.rstrip().endswith(']') and 'model versions and dates' in q and 'full responsibility' in q and not re.search(r'human|checked|verified|approved|responsib', p) and 'The same language model wrote both programs' in T and 'written by the same language model' in supplement() and 'Claude, Anthropic' in c and 'accompany the submission' not in c
+def test_protocols_and_their_commits():
+    """Supplementary Table 25 gives the commit that added each protocol; later text may only be a dated note at the end. Needs the version history."""
+    import subprocess, pytest; d = pd.read_csv(R/'tables/Table_S25.csv', dtype=str); g = lambda *a: subprocess.run(['git', *a], cwd=R, capture_output=True, text=True); assert d.Commit.str.fullmatch('[0-9a-f]{10}').all() and d.Commit.is_unique and 'not registered with an independent service' in T
+    if g('cat-file', '-e', d.Commit[0]).returncode: pytest.skip('version history not present')
+    for k, c in enumerate(d.Commit, 1):
+        f = R/'supplementary/PROTOCOL.md' if k == 1 else next((R/'supplementary').glob(f'PROTOCOL_{k}_*.md')); o = g('show', f'{c}:./supplementary/{f.name}'); n = g('show', '--name-status', '--format=', c, '--', f'supplementary/{f.name}').stdout; assert o.returncode == 0 and n.startswith('A') and f.read_text().startswith(o.stdout)
+        r = f.read_text()[len(o.stdout):]; assert not r or (k == 1 and '**Note added on 25 December 2026' in r)
+def test_input_files():
+    """Checksums in the list are those in the code, files that are present agree, and the national file is dated as in the text."""
+    import zipfile, pytest; from src import data, california; from src.inputs import check; d = pd.read_csv(R/'code/data/input_files.csv').set_index('File'); assert d.loc['ucmr5.zip', 'SHA-256'] == data.SRC['ucmr5'][1] and d.loc['ucmr3.zip', 'SHA-256'] == data.SRC['ucmr3'][1] and all(d.loc[f'{k}.zip', 'SHA-256'] == v for k, v in california.SHA.items()) and len(d) == 14 and d['SHA-256'].str.len().eq(64).all()
+    assert 'released in August 2026, in the file dated 15 October 2026' in T and 'October 2026 release' not in T
+    r = check(); assert 'DIFFERENT' not in r.values() and r['epa_states_export.csv.gz'] == 'same'
+    if not (data.RAW/'ucmr5.zip').exists(): pytest.skip('raw UCMR 5 file not present')
+    assert zipfile.ZipFile(data.RAW/'ucmr5.zip').getinfo('UCMR5_All.txt').date_time[:3] == (2026, 10, 15)
+def test_methods_hold_the_details():
+    """Review 9: settings, bands, weights and prices are in the Methods, because the journal allows no Supplementary Methods."""
+    m = T[T.index('# Methods'):T.index('# Data availability')]; c = json.loads((R/'code/config/default.json').read_text()); g, f = c['lgbm'], c['rf']
+    assert f"Boosting used {g['n_estimators']} trees, a learning rate of {g['learning_rate']}, {g['num_leaves']} leaves, at least {g['min_child_samples']} samples per leaf" in m and f"The forest used {f['n_estimators']} trees with at least {f['min_samples_leaf']} samples per leaf" in m
+    for s in ('4.05 to 5, 5 to 6, 6 to 8, 8 to 12, and 12 ng/L or more', 'the time available for later samples', '$309 per sample', 'listed in the repository'): assert (s in m) == (s != 'listed in the repository'), s
+def test_references():
+    """Review 9: corrected entries, abbreviated journal names, no web pages in the list."""
+    r = T[T.index('# References'):]
+    for s in ('Barnett, A. G., van der Pols, J. C. & Dobson, A. J.', '**34**, 215–220 (2005)', 'Lin, H.-Y.', 'National Academies of Sciences, Engineering, and Medicine', 'International Conference on Learning Representations 2024', '10.5281/zenodo.25014674', '10.5281/zenodo.25413180'): assert s in r, s
+    assert 'Data Finder' not in r and 'waterboards.ca.gov/pfas' not in r and not re.search(r'\*(Environmental|Journal of|International Journal)', r)
+def test_codes_are_explained_with_their_tables():
+    """Review 9: codes are defined in the legend of each table that uses them."""
+    s = supplement(); C = {k: re.search(rf'Supplementary Table {k}\. (.*)', s).group(1) for k in (3, 17, 21, 22, 24)}; assert all(x in C[3] for x in ('ND', 'GW', 'SW', 'GU', 'MX', 'n_later')) and all('CRE-GB, CRE-informed boosting' in C[k] for k in (17, 21, 22, 24)) and all('LR-1' in C[k] for k in (17, 21, 22, 24))

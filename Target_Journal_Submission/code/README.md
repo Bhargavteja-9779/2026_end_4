@@ -21,7 +21,9 @@ Compact tables built from EPA files are included in `data/processed/`, so nothin
 
 Each reader writes what became of every record (number, non-detect, or left out and why) to `data/processed/reader_counts.json`; unknown text is counted and printed.
 
-EPA replaces the UCMR 5 file from time to time. The script checks the SHA-256 of the release analysed (October 2026) and warns if yours differs; results may then change.
+EPA replaces the UCMR 5 file from time to time. We used the final data set (released in August 2026 according to EPA; data file dated 15 October 2026; downloaded on 22 December 2026). The script checks its SHA-256 and warns if yours differs; results may then change. California and France also replace their files.
+
+`data/input_files.csv` lists every source file with its size, SHA-256, download date and address. `python -m src.inputs` compares the files in `data/raw` and `data/source` with that list. The raw files are not in this repository (about 3 GB).
 UCMR data are US Government works.
 
 ## Run
@@ -39,6 +41,7 @@ The full run took 33 minutes with `JOBS=3` on 4 cores of an Intel Xeon at 2.10 G
 | Path | Content |
 |---|---|
 | `src/california.py` (`MRL`) | the 13 PFAS of the any-PFAS rule with their limits, as in UCMR 5 |
+| `src/inputs.py` | check of the source files against `data/input_files.csv` |
 | `src/data.py` | download, checksum, entry-point-by-event table |
 | `src/features.py` | index-sample predictors, later-sample outcomes, training-only location rates |
 | `src/cre.py` | censored random-effects model |
@@ -85,7 +88,9 @@ The full run took 33 minutes with `JOBS=3` on 4 cores of an Intel Xeon at 2.10 G
 
 Tables are numbered in the order in which the paper cites them: `tables/Table_1.csv` and `Table_2.csv` in the main text, `Table_S1.csv` to `Table_S28.csv` in the supplement. Figures follow the same scheme (`Figure_1` to `Figure_4`, `Figure_S1` to `Figure_S7`).
 
-Protocols, each committed before the calculations it describes were run (overview in `../tables/Table_S25.csv`): `../supplementary/PROTOCOL_2_external.md` (California), `../supplementary/PROTOCOL_3_france_and_mechanism.md` , `../supplementary/PROTOCOL_4_use_in_practice.md` (written after those outcomes had been used for other tests), `../supplementary/PROTOCOL_5_federal_trigger.md`, `../supplementary/PROTOCOL_6_treatment.md`, `../supplementary/PROTOCOL_7_baseline_and_later_results.md` and `../supplementary/PROTOCOL_8_batches_and_matched_models.md` (both exploratory, written after all other results were known) and `../supplementary/PROTOCOL_9_corrections_after_review_4.md` (typical and large changes in wells, corrections after an internal review) and `../supplementary/PROTOCOL_10_measured_compounds_and_weights.md` and `../supplementary/PROTOCOL_11_within_systems_and_federal_average.md` (both exploratory). `../tables/Table_S28.csv` holds results named in protocols 1 to 10 that earlier versions of the paper had left out. `../results/correction_before.json` keeps the values from before the corrections described in the Methods.
-Independent recalculation from the raw files, without project code: `python independent_check_us.py`, `python independent_check_france.py` , `python independent_check_states.py data/source/epa_states_export.csv.gz`, `python independent_check_trigger.py`, `python independent_check_treatment.py`, `python independent_check_batches.py`, `python independent_check_coverage.py`, `python independent_check_within.py` and `python independent_check_models.py` (one to two minutes each, the last several minutes; the raw files must have been downloaded).
+Protocols, each committed before the calculations it describes were run, not registered with an independent service (overview with commit identifiers in `../tables/Table_S25.csv`): `../supplementary/PROTOCOL_2_external.md` (California), `../supplementary/PROTOCOL_3_france_and_mechanism.md` , `../supplementary/PROTOCOL_4_use_in_practice.md` (written after those outcomes had been used for other tests), `../supplementary/PROTOCOL_5_federal_trigger.md`, `../supplementary/PROTOCOL_6_treatment.md`, `../supplementary/PROTOCOL_7_baseline_and_later_results.md` and `../supplementary/PROTOCOL_8_batches_and_matched_models.md` (both exploratory, written after all other results were known) and `../supplementary/PROTOCOL_9_corrections_after_review_4.md` (typical and large changes in wells, corrections after an internal review) and `../supplementary/PROTOCOL_10_measured_compounds_and_weights.md` and `../supplementary/PROTOCOL_11_within_systems_and_federal_average.md` (both exploratory). `../tables/Table_S28.csv` holds results named in protocols 1 to 10 that earlier versions of the paper had left out. `../results/correction_before.json` keeps the values from before the corrections described in the Methods.
+Figures use Arial or Helvetica where installed and otherwise Liberation Sans, which has the same letter widths as Arial; the figures in this repository use Liberation Sans.
+
+Recalculation from the raw files, without project code (the `independent_check_*.py` programs were written and run by the same language model that wrote the project code, so they can reveal coding errors but are not an independent check by a person): `python independent_check_us.py`, `python independent_check_france.py` , `python independent_check_states.py data/source/epa_states_export.csv.gz`, `python independent_check_trigger.py`, `python independent_check_treatment.py`, `python independent_check_batches.py`, `python independent_check_coverage.py`, `python independent_check_within.py` and `python independent_check_models.py` (one to two minutes each, the last several minutes; the raw files must have been downloaded).
 
 The protocol, committed before any model was fitted, is `../supplementary/PROTOCOL.md`.

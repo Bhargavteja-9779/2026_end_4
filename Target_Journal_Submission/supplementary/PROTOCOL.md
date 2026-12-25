@@ -31,3 +31,7 @@ Hyperparameters fixed in config or chosen inside training folds.
 **Primary contrast.** CRE-GB minus the best baseline in AP. PWS-cluster bootstrap (2000 draws) 95% CI on seed-averaged out-of-fold predictions.
 Holm correction over methods, separately per target. Seeds 0-4 fixed now.
 **Negative results are reported.** If CRE-GB does not beat a simpler model, the simpler model is recommended.
+
+---
+
+**Note added on 25 December 2026, after all analyses. The text above is unchanged.** "Release of October 2026" is not accurate. EPA's page (last updated on 15 October 2026, read on 25 December 2026) says that the final UCMR 5 data set was released in August 2026. The data file inside the archive that we downloaded on 22 December 2026 (`UCMR5_All.txt`) is dated 15 October 2026; the data summary beside it is named "Jul2026". We do not know whether the data changed between August and October. The archive analysed has the SHA-256 checksum 313c88a247ab41c7e0c5da9487241a96f1cb03418c79db50261d6e4e74158f2a.

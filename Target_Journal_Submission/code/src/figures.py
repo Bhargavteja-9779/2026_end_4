@@ -2,11 +2,13 @@
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.patches import FancyBboxPatch
+FONT = next(n for n in ('Arial','Helvetica','Liberation Sans','DejaVu Sans') if n in {f.name for f in font_manager.fontManager.ttflist})      # the journal asks for Arial or Helvetica; Liberation Sans has the widths of Arial
 R = Path(__file__).resolve().parents[2]; RES, FIG, TAB = R/'results', R/'figures', R/'tables'
 NM = {'gbm': 'gradient boosting', 'rf': 'random forest'}; C = {'PFOS': '#257de0', 'PFOA': '#f47230'}; MC = {'gbm': '#191919', 'logit_full': '#8a8a8a', 'logit_index': '#8a8a8a'}; ML = {'gbm': '-', 'logit_full': '--', 'logit_index': ':'}; INK, MUT = '#191919', '#666666'
 N = {'index_over_mcl': 'First result > 4 ng/L', 'target_detect': 'Compound detected', 'any_pfas': 'Any PFAS detected', 'any_pfas_or_sibling': 'Any PFAS detected here or at another site of the system', 'logit_index': 'Logistic, first result only', 'logit_full': 'Logistic, all predictors', 'rf': 'Random forest', 'gbm': 'Gradient boosting', 'cre': 'Censored random effects (CRE)', 'cre_gb': 'CRE-informed boosting'}
-plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 7, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.edgecolor': '#bbbbbb', 'axes.labelcolor': INK, 'text.color': INK, 'xtick.color': MUT, 'ytick.color': INK, 'axes.titlesize': 7.5, 'axes.titleweight': 'bold', 'axes.titlelocation': 'left', 'legend.frameon': False, 'savefig.dpi': 400, 'savefig.bbox': 'tight', 'pdf.fonttype': 42})
+plt.rcParams.update({'font.family': FONT, 'font.size': 7, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.edgecolor': '#bbbbbb', 'axes.labelcolor': INK, 'text.color': INK, 'xtick.color': MUT, 'ytick.color': INK, 'axes.titlesize': 7.5, 'axes.titleweight': 'bold', 'axes.titlelocation': 'left', 'legend.frameon': False, 'savefig.dpi': 400, 'savefig.bbox': 'tight', 'pdf.fonttype': 42})
 J = lambda f: json.loads((RES/f).read_text())
 def save(f, n):
     """Save, after checking that every text is at least 6 pt at the width used in the document (6.5 in; supplement 6.4 in, map 4.6 in)."""
@@ -180,10 +182,10 @@ def protocol_table():
         ['6. Treatment', '24', A+'5; none by treatment', 'None', 'Disagreement by reported treatment', 'Descriptive'],
         ['7. Stronger baseline', '24', A+'6', 'None', 'Random follow-up starting from PFOA or PFOS; later results of unconfirmed exceedances', 'Exploratory'],
         ['8. Analysis dates; restricted models', '24', A+'7', 'None', 'Same-day pairs by analysis date; national models limited to predictors available elsewhere; correction of predictors', 'Exploratory'],
-        ['9. Typical and large changes', '24', A+'8, and most of the new numbers on variation, computed in an internal, AI-assisted review', 'None', 'Median well, share of variance, pairs differing by more than 30%; corrections', 'Exploratory'],
+        ['9. Typical and large changes', '24', A+'8, and most of the new numbers on variation, computed in an internal review by a language model', 'None', 'Median well, share of variance, pairs differing by more than 30%; corrections', 'Exploratory'],
         ['10. Unmeasured PFAS, weights, concentrations', '24', A+'9', 'None', 'Sites with all PFAS measured; weighted trigger comparison; equal concentrations; reporting limits; raw and treated water; overlap with national data', 'Exploratory'],
         ['11. Within systems; federal average', '25', A+'10', 'None', 'Gain between and within systems; values below 4 ng/L as zero; size of the fall; time between samples; results missing from the paper', 'Exploratory']],
-        columns=['Protocol','Date','Already known','Planned tests','Other analyses','Status']); m = late_results(); d['Reported late'] = [', '.join(dict.fromkeys(r[1] for r in m if r[0] == str(k))) or '–' for k in range(1, 12)]; d.to_csv(TAB/'Table_S25.csv', index=False)
+        columns=['Protocol','Date','Already known','Planned tests','Other analyses','Status']); m = late_results(); d.insert(2, 'Commit', ['75bdd99f55', '7cd69b86c1', 'dfde67eb2b', '96beb024b1', 'f1affcdace', 'ca2708db5f', '9a29bab2d8', 'ae24cdf85e', 'd8811d9d4d', '8a454bdf2a', 'd5ca2ad5e6']); d['Reported late'] = [', '.join(dict.fromkeys(r[1] for r in m if r[0] == str(k))) or '–' for k in range(1, 12)]; d.to_csv(TAB/'Table_S25.csv', index=False)
     pd.DataFrame([[r[0], r[2], *r[3:]] for r in m], columns=['Protocol','Result','PFOS','PFOA','Either compound']).to_csv(TAB/'Table_S28.csv', index=False)
 def late_results():
     """Results named in protocols 1 to 10 that were missing from the paper until protocol 11 (Supplementary Table 28). Each row: protocol, topic, result, PFOS, PFOA, either."""

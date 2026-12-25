@@ -3,22 +3,33 @@
 ## Fill in (search the manuscript for square brackets)
 
 1. Names, affiliations, corresponding author, ORCID.
-2. Funding. If there was none: "This research received no specific funding."
+2. Funding. If there was none: "This study received no funding." If there was, name the funder and state its role; the manuscript holds the journal's wording.
 3. Contributions, by initials. List only what each person really did.
-4. Competing interests. Use "The authors declare no competing interests" only if it is true.
-5. Repository URL and DOI. Zenodo can archive a GitHub release and gives a DOI. Choose a licence for the code before the release.
-6. The AI-use sentence. Do the checks first, then adapt this text to what you did:
+4. Competing interests. The journal's wording is "All authors declare no financial or non-financial competing interests." Use it only if it is true for every author.
+5. Repository, persistent link and licence, in the manuscript (Data availability, Code availability) and the cover letter. See the deposit checklist below. Nothing has been deposited.
+6. The AI-use statement (Methods). It lists what the language model did; correct it if anything is wrong. Add the model versions and dates of use, and what each of you checked. Do the checks first, then adapt this text to what you did:
    "[Initials] reviewed the analysis code and reran [which parts], compared the reported numbers with the result files, read the cited sources for [which statements], and edited the text. All authors take full responsibility for the content."
+
+## Deposit checklist
+
+The journal requires a persistent link for data and code. These are your decisions; nothing has been deposited or licensed.
+
+- [ ] Choose the repository and a licence for the code and one for the processed data. There is no licence file in the project. The French data are under Licence Ouverte 2.0; check the terms for the California and EPA files before you deposit copies.
+- [ ] Deposit the exact input files (about 3 GB). EPA, California and France replace theirs. `code/data/input_files.csv` lists name, size, SHA-256, download date and address of each; `python -m src.inputs` checks those in `data/raw` and `data/source`. **Save them soon:** they are not under version control. The two UCMR archives are in `code/data/raw`; the files for California, France and the populations served, and the original state export (.xlsx), are only in the temporary folder of the AI session and may be lost. The state export is also stored as text in `code/data/source`, and all processed tables are in `code/data/processed`.
+- [ ] Deposit code, tests, tables, results and all eleven protocols.
+- [ ] Keep the full commit history (for example as a git bundle or an archived public repository). Without it nobody can check that each protocol came before its analysis. The commit identifiers are in Supplementary Table 25; do not rewrite the history, because that changes them. Read the history first: commit messages contain links to AI sessions, and it includes the internal reviews.
+- [ ] Say in the paper what is true: the protocols were not registered with an independent service (Methods). A deposit made now cannot show that they were written earlier than the results; only the version history does.
+- [ ] Put link, DOI and licence into the manuscript and the cover letter, then rebuild.
 
 ## Human review is a condition, not a courtesy
 
-The publisher's AI policy (nature.com/nature-portfolio/editorial-policies/ai, read 23 December 2026) permits AI help with design, analysis and drafting only "with human oversight, verification, and transparency through disclosure". It does not permit work in which author responsibility "has been delegated to AI", even if this is disclosed. As delivered, no person has checked this paper. **Do not submit it until at least one author has worked through `author_verification.md`, changed what they disagree with, and can answer reviewers from their own understanding.** Every author listed must have made a real contribution.
+The publisher's AI policy (nature.com/nature-portfolio/editorial-policies/ai, read 23 December 2026) permits AI help with design, analysis and drafting only "with human oversight, verification, and transparency through disclosure". It does not permit work in which author responsibility "has been delegated to AI", even if this is disclosed. As delivered, the record shows only that an unnamed author read the output of some checks run by the AI system and decided some wording; nobody is recorded as having run a check, read a source or read the Methods. The "separate code" of the recalculation was written by the same language model, so it is not a human check. **Do not submit it until at least one author has worked through `author_verification.md`, changed what they disagree with, and can answer reviewers from their own understanding.** Every author listed must have made a real contribution.
 
 ## Checks that take little time and matter most
 
-- Open the references that carry an argument: 11 (the arsenic precedent), 1 and 14 to 19 (variation over time) and 26 to 33 (2026 works on the same data; 33 overlaps with our first question).
+- Open the references that carry an argument: 11 (the arsenic precedent), 1 and 14 to 19 (variation over time) and 26 to 32 (2026 works on the same data; 32 overlaps with our first question).
 - Look for new papers on repeat sampling in UCMR 5 on the day you submit.
-- Check whether EPA has finalised its proposal of May 2026.
+- Check whether EPA has finalised its two proposals of May 2026 (references 40 and 41).
 
 ## Money
 
