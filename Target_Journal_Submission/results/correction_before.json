@@ -196,6 +196,19 @@
      0.15306122448979592
     ]
    }
+  },
+  "raised_limit_ap": {
+   "note": "Average precision of boosting at a raised reporting limit (ng/L) that applied to the site alone; copied from results/e7_robustness.csv of commit c454139",
+   "PFOS": {
+    "5.0": 0.7631189079077063,
+    "6.0": 0.707275569193751,
+    "8.0": 0.6071248416625038
+   },
+   "PFOA": {
+    "5.0": 0.7529334723765695,
+    "6.0": 0.6990237255580931,
+    "8.0": 0.5957225853358393
+   }
   }
  }
 }

@@ -16,7 +16,7 @@ The publisher's AI policy (nature.com/nature-portfolio/editorial-policies/ai, re
 
 ## Checks that take little time and matter most
 
-- Open the references that carry an argument: 11 (the arsenic precedent), 1 and 14 to 19 (variation over time) and 27 to 34 (2026 works on the same data; 34 overlaps with our first question).
+- Open the references that carry an argument: 11 (the arsenic precedent), 1 and 14 to 19 (variation over time) and 26 to 33 (2026 works on the same data; 33 overlaps with our first question).
 - Look for new papers on repeat sampling in UCMR 5 on the day you submit.
 - Check whether EPA has finalised its proposal of May 2026.
 
@@ -38,10 +38,13 @@ The article charge is £2,990 / US$4,090 / €3,290 plus tax (publisher page, 23
 | Is the gain only more sampling, or detection of the other regulated compound? | Partly. Against detections of PFOA or PFOS plus random sites, about 4 percentage points remain in the national data (Table 2; Supplementary Table 6; exploratory) |
 | Why does the machine learning model not help? | It ranks better but misses no fewer exceedances at equal workload. Limiting it to the predictors available elsewhere does not remove its gain in the national data; Fig. 3b, Supplementary Table 18 |
 | Most sites have one later sample. Is the outcome reliable? | Limits paragraph; sites with three or more later samples are in Supplementary Table 1 |
+| Does the rule help a utility choose among its own sites? | Less than it helps a programme choose among systems. In the national data 2.1 of the 5.0 percentage points remain within systems, and only 814 of 10,228 systems offer the choice. California agrees; France does except for PFOA alone; the five states show no clear gain (Supplementary Table 6; exploratory) |
+| Does the outcome follow the federal average? | Table 1 and the planned tests count values below 4 ng/L as zero, as 40 CFR 141.903(f)(1)(iv) does. Table 2 keeps values as reported, because protocol 5 fixed that; the same comparisons with zeros are in Supplementary Tables 6 and 10 |
+| Were planned results left out? | Yes, until review 8. They are in Supplementary Table 28, and Supplementary Table 25 names them by protocol |
 | What does the rule cost? | 14 visits per later exceedance flagged, against 58 at random. Laboratory costs with and without field blanks, and what is not priced (Method 533, lower reporting limits, labour), are in the notes to Supplementary Table 7. Where all samples are required, the rule only changes their order |
 | Were sites with detections sampled again more often? | Yes in California and France. Weighting keeps the advantage of the rule but raises the misses (Supplementary Table 11) |
 | Could laboratory batches explain the changes? | Partly open. PFAS changed with nitrate and conductivity, measured by other methods (Fig. 4b; planned test). Large changes were rarer within a day than over weeks, but most same-day pairs with two analysis dates also used two methods, and slower drift is not excluded (Supplementary Table 13; exploratory) |
-| Were the tests chosen after seeing the data? | Supplementary Table 25 lists what was known when each of the ten protocols was written; Methods, "Study design and protocols" and "Departures from the protocols" |
+| Were the tests chosen after seeing the data? | Supplementary Table 25 lists what was known when each of the eleven protocols was written; Methods, "Study design and protocols" and "Departures from the protocols" |
 | Why does the rule have other percentages in Table 2 than in the planned tests? | The planned tests also censored later results at UCMR 5 limits, and their random baseline starts from the compound in question only (Results, start of the third section) |
 
 Fast, complete answers are the part of the review time that you control.

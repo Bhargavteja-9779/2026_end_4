@@ -15,11 +15,12 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | 5 | France: rule 13.1% and 8.2%, random 22.0% and 14.3% | `python code/independent_check_france.py` | same values | | |
 | 5a | California: federal trigger misses 3.3% and 2.9%, our rule 7.4% and 5.1% (Table 2) | `python code/independent_check_trigger.py` | same values | | |
 | 5b | Without treatment that removes PFAS, 21% and 23% of first exceedances not confirmed | `python code/independent_check_treatment.py` | 21.0% and 22.9% | | |
-| 5c | California: with the PFOA and PFOS triggers only, 3.4% and 2.9% missed; with the next four quarters, 9% and 10% not confirmed, 6% and 11% missed | `python code/independent_check_trigger.py` | 3.4%, 2.9%; 8.7%, 10.1%; 6.5%, 11.0% | | |
+| 5c | California: with the PFOA and PFOS triggers only, 3.4% and 2.9% missed; with the next four quarters and values as reported (Supplementary Table 2), 9% and 10% not confirmed, 6% and 11% missed | `python code/independent_check_trigger.py` | 3.4%, 2.9%; 8.7%, 10.1%; 6.5%, 11.0% | | |
 | 5d | California: 16% of pairs 1 to 45 days apart differ by more than 30%, against 1% (PFOS) and 3% (PFOA) of same-day pairs with two analysis dates; median well 8.4% and 8.6% against 7.7% and 6.4% (Supplementary Table 13; the text gives the differences); 5% of wells hold 71% and 69% of the variance; 92% and 86% of the pairs with two dates used two methods; same-day PFOS and PFOA differences correlate at 0.31 (one date) and 0.58 (two dates) | `python code/independent_check_batches.py` | 15.7% and 16.2%, 1.4% and 2.5%; the other values as in the paper; 0.313 and 0.578 | | |
 | 5e | National models limited to the predictors shared with California or France still miss fewer exceedances than the rule | `python code/independent_check_models.py` (other folds, so close but not identical) | Missed by the rule 9.8% (PFOS) and 8.9% (PFOA); by the California version 7.8% and 6.3%, by the French version 8.2% and 6.7% (paper: 7.9% and 6.3%, 8.0% and 6.7%) | | |
 | 5f | France: 90 first results above 100 ng/L for the sum of 20 PFAS, 60% not confirmed | `python code/independent_check_france.py` | 90, 60.0% | | |
 | 5g | Four or more of the 13 PFAS were not measured in 36% of California first samples. In the 3,968 California wells with all 13 measured, the trigger misses 5.4% (PFOS) and 4.5% (PFOA), and other PFAS on top of it change misses of either compound by −0.96 percentage points; France, all sites: −2.1 percentage points, 22 found at 1,087 extra sites (all in Supplementary Table 10). At the national mix of concentrations, 18% and 23% of California's first exceedances are not confirmed | `python code/independent_check_coverage.py` | 36.1%; 5.4%, 4.5%; −0.96; −2.10, 22 in 1,087; 17.7%, 23.3%. Weighted values use a simpler method there: trigger misses 4.8% and 4.0% in California (paper 4.6%, 3.8%) and 18.9% and 15.0% in France (paper 19.3%, 14.3%) | | |
+| 5h | California, next four quarters, values below 4 ng/L as zero (Table 1): 13% and 16% not confirmed, 3% and 7% missed; in 74% and 78% of the wells not confirmed the later mean was at least 2 ng/L. National gain within systems 2.1 of 5.0 percentage points; 814 systems offered a choice; 13 visits per exceedance found against 24 at random | `python code/independent_check_within.py` | 12.6%, 15.7%; 3.5%, 6.6%; 74%, 78%; 2.1, 5.0; 814; 13, 24 | | |
 | 6 | Changes in PFAS follow changes in nitrate (0.29 and 0.27) | `python code/independent_check_states.py` | 0.290 and 0.270 | | |
 
 ### Log of what has been checked
@@ -28,7 +29,7 @@ Fill in this record while you check the paper. It gives you what you need to wri
 |---|---|---|---|
 | 24 December 2026 | Author, name to be added | Items 1 to 3: read the output of the check, which the AI system ran, and judged the classification of three example systems fair (Ukiah CA2310003, Port Wentworth GA0510002, Thomasville AL0000262) from figures shown by the AI system | Values not reported as looked up at EPA; check not reported as run by the author |
 | 24 December 2026 | Author, name to be added | Items 4, 5 and 5a: read the output of the checks, which the AI system ran, and two example wells shown by the AI system (CA1910003_011_011, CA3400229_001_001). Agreed that it is fair to say the any-PFAS rule is useful only where results stop at about 4 ng/L | Values not reported as looked up in the California files; checks not reported as run by the author |
-| 24 December 2026 | Author, name to be added | Items 6 and 9: read the output of the check, which the AI system ran, and three example wells shown by the AI system (CA3010022_019_019, CA1910212_005_005, CA1910013_022_022). Chose the more cautious wording for the cause | Values not reported as looked up in the California files; reference 43 (now 45) not reported as read |
+| 24 December 2026 | Author, name to be added | Items 6 and 9: read the output of the check, which the AI system ran, and three example wells shown by the AI system (CA3010022_019_019, CA1910212_005_005, CA1910013_022_022). Chose the more cautious wording for the cause | Values not reported as looked up in the California files; reference 43 (now 44) not reported as read |
 | 24 December 2026 | Author, name to be added | Item 7: read the split by number of later samples and one example (Ukiah CA2310003), both shown by the AI system. Chose to state near the start of the Results that most entry points had one later sample | Methods section not reported as read |
 
 ## B. Judgements (these need your expertise)
@@ -39,7 +40,7 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | 8 | Is random follow-up the right comparison for the rule? | Results, "Other PFAS help when reporting limits are high; lower limits help more in California"; Table 2 also shows a stronger comparison | | |
 | 9 | Is a shift in the water drawn by the well the best explanation, and is the wording cautious enough? | Discussion, second paragraph | | |
 | 10 | Would a utility act on the table of first result and other PFAS as intended? | Supplementary Table 8 | | |
-| 11 | Is the reading of EPA's 12 ng/L proposal correct? | Discussion, paragraph on 12 ng/L; reference 42 | | |
+| 11 | Is the reading of EPA's 12 ng/L proposal correct? | Discussion, paragraph on 12 ng/L; reference 41 | | |
 | 12 | Are the five states and France described fairly? | Results, "The rule holds in other monitoring programmes"; Discussion, limits | | |
 
 ## C. Sources (open and read the passage)
@@ -47,10 +48,12 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | # | Reference | Claim to confirm | Agrees? | Name, date |
 |---|---|---|---|---|
 | 13 | 1, 14 to 19 | How PFAS results vary over time | | |
-| 14 | 27 to 34 | What other work on UCMR 5 has and has not done; this carries the novelty claim | | |
-| 15 | 35, 36 | The two figures of 18% | | |
-| 16 | 42, 43 | Date and content of the two EPA proposals of May 2026 (deadline; removal of the limits for four PFAS), and that both are still proposals on the day of submission | | |
-| 17 | 45 | Pumping and water mixing in Modesto | | |
+| 14 | 26 to 33 | What other work on UCMR 5 has and has not done; this carries the novelty claim | | |
+| 15 | 34, 35 | The two figures of 18% | | |
+| 16 | 41, 42 | Date and content of the two EPA proposals of May 2026 (deadline; removal of the limits for four PFAS), and that both are still proposals on the day of submission | | |
+| 17 | 44 | Pumping and water mixing in Modesto | | |
+| 17a | 47 | That California's orders of 2019 to 2021 directed sampling to wells near airports, landfills, military sites and earlier detections | | |
+| 17b | 40 CFR 141.902(a)(7) and 141.903(f)(1)(iv) | That a result below 4.0 ng/L becomes zero only for the running annual average, and that sampling frequency uses the reported value | | |
 | 18 | 40 CFR 141.902(a)(5) to (b)(2), and reference 7 | Trigger levels; that a State may accept results reported down to the MCL as initial monitoring ((b)(1)(vi)); that three-yearly monitoring needs all samples below the trigger levels ((b)(1)(vi) and (b)(2)(i)), so that a result of "less than 4 ng/L" leads to quarterly sampling; and that the any-PFAS rule therefore only helps to order or speed up sampling | | |
 
 ## D. Changes made by the authors
@@ -58,5 +61,5 @@ Fill in this record while you check the paper. It gives you what you need to wri
 | Date | Name | What was changed and why |
 |---|---|---|
 | 24 December 2026 | Author, name to be added | Discussion, second paragraph: "The likely cause" changed to "A plausible cause", because there are no pumping or water-level records and a wrong tap would look the same. Suggested by the AI system, decided by the author |
-| 24 December 2026 | Author, name to be added | Results, first section: explanation of what "not confirmed" means when there is one later sample, with Supplementary Table 20 (now Supplementary Table 1). Suggested by the AI system, decided by the author. The AI system then added the result for four later quarters, the words "usually one" in the abstract, the paragraph on the proposed removal of trigger levels, and corrected wording for references 28 and 30 (now 33 and 35); the author approved these four additions from a summary |
+| 24 December 2026 | Author, name to be added | Results, first section: explanation of what "not confirmed" means when there is one later sample, with Supplementary Table 20 (now Supplementary Table 1). Suggested by the AI system, decided by the author. The AI system then added the result for four later quarters, the words "usually one" in the abstract, the paragraph on the proposed removal of trigger levels, and corrected wording for references 28 and 30 (now 32 and 34); the author approved these four additions from a summary |
 | | | |

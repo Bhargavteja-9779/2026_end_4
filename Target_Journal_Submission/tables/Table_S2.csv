@@ -23,6 +23,8 @@ PFOS,"California wells, all 13 PFAS measured, national limits","3,968",284,296,"
 PFOS,"California wells, first sample not moved, national limits","5,996",871,866,"11.1 [8.7, 13.9]","10.6 [8.1, 13.6]",–,–,–
 PFOS,"Michigan, raw water, national limits",244,15,18,"26.7 [5.9, 50.0]","38.9 [15.8, 60.9]",–,–,–
 PFOS,"Michigan, treated water, national limits",141,6,6,16.7,16.7,–,–,–
+PFOS,"California wells, next four quarters, below 4 ng/L as zero",778,286,259,"12.6 [8.2, 17.7]","3.5 [1.5, 5.7]",–,–,–
+PFOS,"California wells, first sample and next three quarters, below 4 ng/L as zero","1,714",458,436,"7.4 [4.8, 10.7]","2.8 [1.1, 4.7]",–,–,–
 PFOA,"California wells, native","6,252",751,788,"11.7 [9.1, 14.8]","15.9 [12.4, 19.4]",–,–,–
 PFOA,"California wells, national limits","6,252",751,714,"17.0 [13.5, 20.7]","12.7 [9.8, 16.0]",33,"23.3 [19.5, 27.2]","-1.6 [-5.9, 2.8]"
 PFOA,"California wells, native, 13 months","5,212",713,719,"12.3 [9.7, 15.6]","13.1 [9.9, 16.5]",–,–,–
@@ -47,3 +49,5 @@ PFOA,"California wells, all 13 PFAS measured, national limits","3,968",278,258,"
 PFOA,"California wells, first sample not moved, national limits","5,996",732,696,"16.8 [13.4, 20.6]","12.5 [9.7, 15.8]",–,–,–
 PFOA,"Michigan, raw water, national limits",244,30,29,"23.3 [8.8, 40.0]","20.7 [4.2, 37.9]",–,–,–
 PFOA,"Michigan, treated water, national limits",141,6,5,33.3,20.0,–,–,–
+PFOA,"California wells, next four quarters, below 4 ng/L as zero",777,217,196,"15.7 [10.7, 21.5]","6.6 [3.4, 10.6]",–,–,–
+PFOA,"California wells, first sample and next three quarters, below 4 ng/L as zero","1,713",380,348,"11.6 [8.1, 15.5]","3.4 [1.6, 5.8]",–,–,–
